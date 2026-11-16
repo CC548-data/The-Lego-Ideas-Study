@@ -16,7 +16,7 @@ export const id = 'h1';
 export function mount(app) {
   const g1 = B.gate1_cohort, g2 = B.gate2_approval_among_decided;
   const sec = document.createElement('section');
-  sec.id = 'h1'; sec.dataset.hunch = '1'; sec.className = 'h1 scrolly wrap';
+  sec.id = 'h1'; sec.dataset.hunch = '1'; sec.dataset.verdict = 'yes,no'; sec.className = 'h1 scrolly wrap';
   const pair = (a, b, note) => `<div class="pair">
       <div class="num">${a}<small><i class="sw" style="background:var(--s1)"></i>Original</small></div>
       <div class="num">${b}<small><i class="sw" style="background:var(--s2)"></i>Third-party IP</small></div>

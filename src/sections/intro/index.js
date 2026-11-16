@@ -1,0 +1,76 @@
+// Intro: Tina's v1.0 words, with one simple brick visual per beat.
+import './intro.css';
+import { paras, viz, numbers as N } from '../../../content/intro.js';
+import { makeScrolly, t, num, hover } from '../../lib/section.js';
+import { svgEl, stud, brickTop, brickSide } from '../../lib/brick.js';
+
+export const id = 'intro';
+// [stage directions] in the draft become margin notes, visible in draft mode only.
+export const notes = (s) => s.replace(/<i>\s*\[(.+?)\]\s*<\/i>/g, '<span class="note">$1</span>');
+
+export function mount(app) {
+  const { stage, start } = makeScrolly(app, { id, steps: paras.map((ps) => ps.map((p) => `<p>${notes(p)}</p>`).join('')) });
+  const W = 448, H = 300;
+  const svg = svgEl('svg', { class: 'viz', viewBox: `0 0 ${W} ${H}`, role: 'img',
+    'aria-label': `Major redesigns in fifty years: cars 7 to 10, packaged goods 5 to 7, electronics 20 to 25, the brick none since ${N.patentYear}. ${num(N.setsAllTime)} sets since 1949, ${num(N.setsSince2008)} of them (${N.pctSince2008}%) since 2008.` }, stage);
+  const views = [];
+  const view = () => { const g = svgEl('g', { class: 'view off' }, svg); views.push(g); return g; };
+  const label = (g, x, y, text, cls = 'axis-lab', anchor = 'middle') => { const e = svgEl('text', { x, y, class: cls, 'text-anchor': anchor }, g); e.textContent = text; return e; };
+
+  // V0: redesign stacks. One side-on brick per redesign, solid to the low estimate, dashed to the high.
+  const v0 = view();
+  const bh = 9, bw = 62, base = 262, fills = ['var(--blue)', 'var(--green)', 'var(--red)', 'var(--yellow)'];
+  viz.cols.forEach((name, c) => {
+    const x = 26 + c * 104, [lo, hi] = viz.ranges[c];
+    svgEl('line', { x1: x - 8, x2: x + bw + 8, y1: base, y2: base, class: 'axis-line' }, v0);
+    for (let i = 0; i < hi; i++) {
+      const b = brickSide(v0, x, base - (i + 1) * bh, bw, bh - 1.5, i < lo ? fills[c] : 'transparent', i < lo ? 4 : 0);
+      b.classList.add('rise'); b.style.setProperty('--d', (c * 120 + i * 45) + 'ms');
+      if (i >= lo) b.classList.add('maybe');
+    }
+    if (hi === 0) { const w = svgEl('g', { class: 'rise' }, v0); w.style.setProperty('--d', '500ms'); brickTop(w, x + bw / 2 - 20, base - 23, 4, 2, 10, fills[c]); }
+    label(v0, x + bw / 2, base + 14, name);
+    label(v0, x + bw / 2, base + 27, hi ? `${lo} to ${hi}` : 'none', 'val intro-val');
+    hover(svgEl('rect', { class: 'hit', x: x - 8, y: 20, width: bw + 16, height: base - 20 }, v0), `${name}<br>${hi ? `${lo} to ${hi} major redesigns in fifty years` : `No change to the stud and tube since ${N.patentYear}`}`);
+  });
+  svgEl('foreignObject', { x: 0, y: 0, width: W, height: 34 }, v0).innerHTML = t(viz.redesigns, 'p', 'vizcap');
+
+  // V1: the brick.
+  const v1 = view();
+  brickTop(v1, W / 2 - 120, 70, 4, 2, 60, 'var(--red)');
+  label(v1, W / 2, 232, String(N.patentYear), 'val intro-big');
+  label(v1, W / 2, 262, viz.brick.text, 'rowlab');
+
+  // V2: all-time sets.
+  const v2 = view();
+  label(v2, W / 2, 160, num(N.setsAllTime), 'val intro-huge');
+  label(v2, W / 2, 196, viz.sets.text, 'rowlab');
+
+  // V3: kuso.
+  const v3 = view();
+  label(v3, W / 2, 150, '空想', 'val intro-huge');
+  label(v3, W / 2, 196, viz.kuso.text, 'rowlab');
+
+  // V4: share of sets since 2008, 100 studs.
+  const v4 = view();
+  const P = 22, x0 = W / 2 - 5 * P - 60, lit = Math.round(N.pctSince2008), studs = [];
+  svgEl('rect', { class: 'plate', x: x0 - 3, y: 37, width: 10 * P + 6, height: 10 * P + 6, rx: 4 }, v4);
+  for (let i = 0; i < 100; i++) { const s = stud(v4, x0 + (i % 10) * P, 40 + (9 - Math.floor(i / 10)) * P, P); if (i < lit) { s.style.setProperty('--d', i * 8 + 'ms'); studs.push(s); } }
+  label(v4, x0 + 10 * P + 18, 120, N.pctSince2008 + '%', 'val intro-big', 'start');
+  svgEl('foreignObject', { x: x0 + 10 * P + 18, y: 130, width: 120, height: 120 }, v4).innerHTML = `<p class="vizcap ph">${num(N.setsSince2008)} ${viz.era.text}</p>`;
+
+  // V5: the box, dated.
+  const v5 = view();
+  svgEl('rect', { x: W / 2 - 110, y: 90, width: 220, height: 150, rx: 4, fill: 'var(--yellow)', stroke: 'var(--ink)', 'stroke-width': 2 }, v5);
+  svgEl('rect', { x: W / 2 - 122, y: 72, width: 244, height: 24, rx: 3, fill: 'var(--yellow)', stroke: 'var(--ink)', 'stroke-width': 2 }, v5);
+  svgEl('rect', { x: W / 2 - 78, y: 138, width: 156, height: 58, rx: 3, fill: 'var(--page)', stroke: 'var(--ink)', 'stroke-width': 1.5 }, v5);
+  label(v5, W / 2, 160, viz.box.text, 'axis-lab');
+  label(v5, W / 2, 183, N.snapshot, 'val intro-mid');
+
+  const MAP = [0, 0, 1, 2, 3, 4, 5]; // step -> view
+  start((i) => {
+    views.forEach((v, k) => v.classList.toggle('off', k !== MAP[i]));
+    v0.classList.toggle('built', i >= 1);
+    studs.forEach((s) => { s.classList.toggle('lit', i === 5); s.classList.toggle('s1', i === 5); });
+  });
+}
