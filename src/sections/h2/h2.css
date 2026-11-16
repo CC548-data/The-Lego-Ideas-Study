@@ -1,0 +1,25 @@
+.sec-h2 .hit{fill:transparent}
+.sec-h2 svg.viz [data-g]{transition:opacity .2s}
+.sec-h2 svg.viz.hl [data-g]{opacity:.25}
+.sec-h2 svg.viz.hl [data-g].hot{opacity:1}
+.sec-h2 .stud.lit.nz .tile{fill:var(--c)}
+.sec-h2 .stud.lit.nz .knob{fill:color-mix(in srgb,var(--c) 86%,#fff);stroke:color-mix(in srgb,var(--c) 72%,#000)}
+.sec-h2 .mixrow .after{opacity:0;transition:opacity .4s .3s}
+.sec-h2 .mixrow.on .after{opacity:1}
+.sec-h2 .mixrow:not(.on) .hit{pointer-events:none}
+.sec-h2 .rowhead{font-family:var(--hand)!important;font-size:15px;font-weight:600}
+.sec-h2 .glab{font-size:11px;font-weight:600;fill:var(--ink)}
+.sec-h2 .glab.hot,.sec-h2 [data-g].hot .glab{font-weight:800}
+.sec-h2 .gname{font-size:11px;font-weight:600;fill:var(--ink-2)!important}
+.sec-h2 .gval{font-size:12px;text-anchor:end}
+.sec-h2 .whisk{stroke:var(--ink-3);stroke-width:1.4;stroke-linecap:round}
+.sec-h2 .dot{fill:var(--ink-2);stroke:var(--page);stroke-width:1.5}
+.sec-h2 [data-g="0"] .dot{fill:var(--s1)}
+.sec-h2 [data-g="0"] .whisk{stroke:var(--s1)}
+.sec-h2 .refline{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 3}
+.sec-h2 .tick{font-size:10.5px;font-weight:600;text-anchor:middle;fill:var(--ink-2)!important}
+.sec-h2 .reftext{font-size:11px;font-weight:700;text-anchor:middle}
+.sec-h2 .late{opacity:0;transition:opacity .45s}
+.sec-h2 .late.on{opacity:1}
+.sec-h2 .hand-note{font-family:var(--hand)!important;font-size:15px;font-weight:600;fill:var(--ink-2)!important}
+.sec-h2 .pair .num small .sw.neutral{background:var(--ink-3)}

@@ -1,0 +1,23 @@
+// Copy for hypothesis 2. src 'tina' = Tina's own words, verbatim. Everything else is a placeholder.
+export const h2 = {
+  kicker: { src: 'placeholder', text: 'Hunch 2 of 5' },
+  title: { src: 'tina', text: 'The subject matters.' },
+  line: { src: 'tina', text: 'Some themes find a crowd, and a reviewer, more easily than others.' },
+  introCap: { src: 'placeholder', text: 'Every idea was sorted into one of eight groups. Labels for expired ideas are model estimates.' },
+  gate1Kicker: { src: 'tina', text: 'Gate 1 · The Crowd' },
+  gate1Q: { src: 'tina', text: 'Does it change the odds of reaching 10,000 supporters?' },
+  gate2Kicker: { src: 'tina', text: 'Gate 2 · Lego Review' },
+  gate2Q: { src: 'tina', text: "Once Lego has made a decision, does it change the odds of 'Approved'?" },
+  expiredHead: { src: 'placeholder', text: 'of expired ideas are Screen & media franchises.' },
+  expiredCap: { src: 'placeholder', text: 'Each stud is 1% of that stage. Expired labels are model estimates.' },
+  decided: { src: 'placeholder', text: 'of decided ideas' },
+  approved: { src: 'placeholder', text: 'of approved ideas' },
+  mixCap: { src: 'placeholder', text: 'Each stud is 1% of that stage. Blue studs are Screen & media franchises.' },
+  gate1Head: { src: 'placeholder', text: 'Screen & media ideas reach 10,000 at about 1.5 times the average.' },
+  gate1Cap: { src: 'placeholder', text: 'Index of 1.0 is the average. Places and fantasy builds sit well below it. Dot is the estimate, line is the likely range.' },
+  gate2Cap: { src: 'placeholder', text: 'Approval rate among decided ideas, by group. Dot is the estimate, line is the likely range.' },
+  gate2Head: { src: 'placeholder', text: 'Every range crosses the line.' },
+  gate2Cap2: { src: 'placeholder', text: 'The likely range on 52.6% runs from 41% to 64%. No group stands apart from the overall rate.' },
+  verdict1: { src: 'placeholder', text: 'What you build changes whether a crowd shows up.' },
+  verdict2: { src: 'placeholder', text: "Can't tell the groups apart with 78 approvals." },
+};

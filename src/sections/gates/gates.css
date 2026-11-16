@@ -1,0 +1,14 @@
+.sec-gates svg.viz .gate-lab{font-family:var(--display);font-weight:var(--display-w);font-size:13px;text-anchor:middle;letter-spacing:var(--track)}
+.sec-gates .ground{fill:var(--plate);stroke:var(--rule);stroke-width:.8}
+.sec-gates .gstud{fill:var(--stud-off);stroke:var(--stud-off-ring);stroke-width:.6}
+.sec-gates .tag{fill:var(--page);stroke:var(--ink);stroke-width:1.2;transition:fill .4s}
+.sec-gates .turn .arms{transition:transform 1.4s ease-in-out}
+.sec-gates .turn.hi .arms{transform:rotate(240deg)}
+.sec-gates .turn .arm{transition:fill .4s}
+.sec-gates .turn.hi .arm{fill:var(--hi)}
+.sec-gates .turn.hi .tag{fill:var(--hi)}
+.sec-gates .turn:not(.hi){opacity:.9}
+.sec-gates .joiner{transition:transform 1.4s ease-out,opacity .6s}
+.sec-gates .joiner.out{transform:translateX(-90px);opacity:0}
+.sec-gates .arrow{stroke:var(--ink-3);stroke-width:1.5;fill:none;stroke-dasharray:3 3}
+@media (prefers-reduced-motion:reduce){.sec-gates .turn .arms{transition:none}.sec-gates .joiner{transition:none}}

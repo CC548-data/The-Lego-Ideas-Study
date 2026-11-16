@@ -1,0 +1,147 @@
+// History: monthly idea submissions 2011 to 2026, revealed era by era.
+import './history.css';
+import * as d3 from 'd3';
+import monthlyRaw from '../../../data/stats_pack/beat2_monthly.csv?raw';
+import yearlyRaw from '../../../data/stats_pack/beat2_yearly.csv?raw';
+import nums from '../../../data/stats_pack/beats_1_3_numbers.json';
+import { history as C } from '../../../content/history.js';
+import { svgEl, brickSide } from '../../lib/brick.js';
+import { makeScrolly, t, num, hover } from '../../lib/section.js';
+import { tip } from '../../lib/tip.js';
+
+export const id = 'history';
+
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const label = (m) => `${MON[+m.slice(5) - 1]} ${m.slice(0, 4)}`;
+
+export function mount(app) {
+  const data = d3.csvParse(monthlyRaw, (r) => ({ month: r.month, n: +r.ideas_submitted })).filter((d) => d.month >= '2011-01');
+  const yearly = d3.csvParse(yearlyRaw, (r) => ({ year: r.year, n: +r.ideas_submitted, pm: +r.per_month }));
+  const idx = (m) => data.findIndex((d) => d.month === m);
+  const N = data.length, last = N - 1;
+  const B2 = nums.beat2;
+  const steady = yearly.filter((y) => y.year >= '2014' && y.year <= '2019').map((y) => y.pm);
+  const y2019 = yearly.find((y) => y.year === '2019'), y2020 = yearly.find((y) => y.year === '2020');
+  const era = (k) => B2.eras[k].per_month;
+  const topMonths = Object.fromEntries(B2.top_months);
+
+  const steps = [
+    `${t(C.kicker, 'p', 'kicker')}${t(C.title, 'h2')}${t(C.steady, 'p', 'cap')}`,
+    `${t(C.rulesKicker, 'p', 'kicker')}${t(C.rulesTitle, 'h3')}${t(C.rulesCap, 'p', 'cap')}`,
+    `${t(C.y2020Kicker, 'p', 'kicker')}<div class="num ${C.y2020Num.src === 'placeholder' ? 'ph' : ''}">${C.y2020Num.text}<small>${C.y2020Small.text}</small></div>${t(C.y2020Cap, 'p', 'cap')}`,
+    `${t(C.capKicker, 'p', 'kicker')}<div class="num ${C.capNum.src === 'placeholder' ? 'ph' : ''}">${C.capNum.text}<small>${C.capSmall.text}</small></div>${t(C.capCap, 'p', 'cap')}`,
+    `${t(C.nowKicker, 'p', 'kicker')}<div class="num ${C.nowNum.src === 'placeholder' ? 'ph' : ''}">${C.nowNum.text}<small>${C.nowSmall.text}</small></div>${t(C.nowCap, 'p', 'cap')}`,
+    `${t(C.close, 'h2')}`,
+  ];
+  const { sec, stage, start } = makeScrolly(app, { id, steps });
+
+  // ---------- chart ----------
+  const W = 448, H = 322, L = 30, R = 8, TOP = 84, BOT = 290;
+  const ymax = 460;
+  const x = (i) => L + (i / last) * (W - L - R);
+  const y = (v) => BOT - (v / ymax) * (BOT - TOP);
+  const svg = svgEl('svg', {
+    class: 'viz', viewBox: `0 0 ${W} ${H}`, role: 'img',
+    'aria-label': `Monthly ideas submitted, January 2011 to ${label(B2.last_month)}. About ${Math.round(Math.min(...steady))} to ${Math.round(Math.max(...steady))} a month from 2014 to 2019. ${y2020.n} ideas in 2020 against ${y2019.n} in 2019, with ${topMonths['2020-04']}, ${topMonths['2020-05']} and ${topMonths['2020-06']} in April, May and June 2020. About ${Math.round(era('Oct 2024-Sep 2026'))} a month since October 2024 against ${Math.round(era('2022-Sep 2024'))} for 2022 to September 2024. ${Math.round(B2.y2026_per_month)} a month in 2026 so far.`,
+  }, stage);
+  const defs = svgEl('defs', {}, svg);
+  const cp = svgEl('clipPath', { id: 'hist-clip' }, defs);
+  const clipRect = svgEl('rect', { class: 'clip-rect', x: 0, y: 0, height: H }, cp);
+  clipRect.style.width = '0px';
+
+  // grid + axes
+  const grid = svgEl('g', {}, svg);
+  for (const v of [0, 100, 200, 300, 400]) {
+    svgEl('line', { class: 'gridline' + (v === 0 ? ' zero' : ''), x1: L, x2: W - R, y1: y(v), y2: y(v) }, grid);
+    svgEl('text', { class: 'axis-lab', x: L - 5, y: y(v) + 3, 'text-anchor': 'end' }, grid).textContent = v;
+  }
+  svgEl('text', { class: 'axis-lab', x: L - 5, y: y(400) - 12, 'text-anchor': 'start', transform: `translate(-24 0)` }, grid).textContent = 'ideas a month';
+  for (let yr = 2011; yr <= 2026; yr += 3) {
+    svgEl('text', { class: 'axis-lab', x: x(idx(`${yr}-01`)), y: BOT + 15, 'text-anchor': 'middle' }, grid).textContent = yr;
+  }
+
+  const segPath = (a, b) => data.slice(a, b + 1).map((d, k) => `${k ? 'L' : 'M'}${x(a + k).toFixed(1)} ${y(d.n).toFixed(1)}`).join('');
+
+  // steady band (min..max of per-month 2014 to 2019), drawn behind the line
+  const sMin = Math.min(...steady), sMax = Math.max(...steady);
+  const sBand = svgEl('rect', { class: 'steady-band', x: x(idx('2014-01')), y: y(sMax), width: x(idx('2019-12')) - x(idx('2014-01')), height: y(sMin) - y(sMax) }, svg);
+
+  // highlight underlays
+  const band2020 = svgEl('rect', { class: 'band', x: x(idx('2020-04')) - 4, y: TOP - 6, width: x(idx('2020-06')) - x(idx('2020-04')) + 8, height: BOT - TOP + 6 }, svg);
+  const under2026 = svgEl('path', { class: 'under', d: segPath(idx('2026-01'), last) }, svg);
+
+  // ghost (whole series, faint) + drawn line (clipped to the reveal)
+  svgEl('path', { class: 'ghost', d: segPath(0, last) }, svg);
+  svgEl('path', { class: 'main', d: segPath(0, last), 'clip-path': 'url(#hist-clip)' }, svg);
+
+  // 2020 peak dots + label
+  const g2020 = svgEl('g', { class: 'on-step' }, svg);
+  for (const m of ['2020-04', '2020-05', '2020-06']) svgEl('circle', { class: 'peak', cx: x(idx(m)), cy: y(data[idx(m)].n), r: 3 }, g2020);
+  const lx = x(idx('2020-06')) + 12;
+  svgEl('text', { class: 'rowlab', x: lx, y: y(440) + 6 }, g2020).textContent = C.note2020.text;
+  svgEl('text', { class: 'val', x: lx, y: y(440) + 22, 'font-size': 13 }, g2020).textContent =
+    ['2020-04', '2020-05', '2020-06'].map((m) => data[idx(m)].n).join(' / ');
+  svgEl('text', { class: 'axis-lab', x: lx, y: y(440) + 36 }, g2020).textContent = `${num(y2020.n)} in 2020, ${num(y2019.n)} in 2019`;
+
+  // steady-years label
+  const gSteady = svgEl('g', { class: 'on-step' }, svg);
+  svgEl('text', { class: 'rowlab', x: x(idx('2014-01')) + 2, y: y(235) }, gSteady).textContent =
+    `about ${Math.round(sMin / 10) * 10} to ${Math.round(sMax / 10) * 10} a month`;
+
+  // rule-change flags: brick on a pole, pole drops to the data point
+  const flagsEarly = svgEl('g', { class: 'on-step' }, svg), flagsLate = svgEl('g', { class: 'on-step' }, svg);
+  C.flags.forEach((f, k) => {
+    const g = f.late ? flagsLate : flagsEarly;
+    const i = idx(f.month), fx = x(i), fy = f.late ? 14 : 14 + k * 16;
+    svgEl('line', { class: 'pole', x1: fx, x2: fx, y1: fy, y2: y(data[i].n) }, g);
+    brickSide(g, fx, fy - 4, 9, 6, 'var(--ink-3)', 2);
+    const txt = svgEl('text', { class: 'flaglab', x: f.late ? fx - 4 : fx + 13, y: fy + 3, 'text-anchor': f.late ? 'end' : 'start' }, g);
+    txt.textContent = f.label;
+    hover(svgEl('rect', { class: 'hit', x: f.late ? fx - 130 : fx - 3, y: fy - 9, width: f.late ? 136 : 135, height: 15, rx: 2 }, g), f.tip);
+  });
+
+  // era averages (dashed), from the stats pack
+  const gAvg1 = svgEl('g', { class: 'on-step' }, svg), gAvg2 = svgEl('g', { class: 'on-step' }, svg);
+  const avg = (g, a, b, v, text, anchor) => {
+    svgEl('line', { class: 'avg', x1: x(idx(a)), x2: x(idx(b)), y1: y(v), y2: y(v) }, g);
+    const mid = anchor === 'end' ? x(idx(b)) : (x(idx(a)) + x(idx(b))) / 2;
+    svgEl('text', { class: 'avglab', x: mid, y: y(v) + 14, 'text-anchor': anchor || 'middle' }, g).textContent = text;
+  };
+  avg(gAvg1, '2022-01', '2024-09', era('2022-Sep 2024'), `${Math.round(era('2022-Sep 2024'))} a month`);
+  avg(gAvg1, '2024-10', `${B2.last_month}`, era('Oct 2024-Sep 2026'), `${Math.round(era('Oct 2024-Sep 2026'))} a month`, 'end');
+  avg(gAvg2, '2020-01', '2020-12', B2.y2020_per_month, `${Math.round(B2.y2020_per_month)} in 2020`);
+  avg(gAvg2, '2026-01', B2.last_month, B2.y2026_per_month, `${Math.round(B2.y2026_per_month)} a month in 2026`, 'end');
+  // 2026 label sits above its line so it clears the data
+  gAvg2.lastChild.setAttribute('y', y(B2.y2026_per_month) - 22);
+
+  // crosshair + tooltip, limited to the revealed months
+  const T = tip();
+  const xh = svgEl('line', { class: 'xh', y1: TOP - 6, y2: BOT }, svg);
+  const xdot = svgEl('circle', { class: 'xdot', r: 4 }, svg);
+  const overlay = svgEl('rect', { class: 'overlay', x: L, y: 0, width: W - L - R, height: BOT }, svg);
+  let reveal = 0;
+  const off = () => { xh.style.opacity = 0; xdot.style.opacity = 0; T.hide(); };
+  overlay.addEventListener('pointermove', (e) => {
+    const r = svg.getBoundingClientRect(), sx = (e.clientX - r.left) / r.width * W;
+    const i = Math.max(0, Math.min(reveal, Math.round((sx - L) / (W - L - R) * last)));
+    const d = data[i];
+    xh.setAttribute('x1', x(i)); xh.setAttribute('x2', x(i));
+    xdot.setAttribute('cx', x(i)); xdot.setAttribute('cy', y(d.n));
+    xh.style.opacity = 1; xdot.style.opacity = 1;
+    T.show(`${label(d.month)}<br>${num(d.n)} ideas`, e.clientX, e.clientY);
+  });
+  overlay.addEventListener('pointerleave', off);
+
+  // ---------- steps ----------
+  const R_END = [idx('2019-12'), idx('2019-12'), idx('2021-12'), last, last, last];
+  start((i) => {
+    reveal = R_END[i];
+    clipRect.style.width = (R_END[i] >= last ? W : x(R_END[i]) + 2) + 'px';
+    off();
+    const on = (n, v) => n.classList.toggle('show', v);
+    on(sBand, i === 0); on(gSteady, i === 0);
+    on(flagsEarly, i >= 1 && i <= 5); on(flagsLate, i >= 3);
+    on(band2020, i === 2); on(g2020, i === 2);
+    on(gAvg1, i === 3); on(gAvg2, i === 4); on(under2026, i === 4);
+  });
+}

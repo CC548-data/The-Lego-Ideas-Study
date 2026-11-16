@@ -20,3 +20,23 @@
 
 ## To check in Tina's v1.0
 - "93.8% ... being 'Not Approved'": 955 of 1,267 (75.4%) were not approved; 234 (18.5%) are still waiting.
+
+## Status (17 Nov 2026, full draft)
+All sections built except the funnel (slot only). Style locked: prototype brights, Fredoka + Figtree.
+Section code in `src/sections/<id>/`, words in `content/<id>.js` (story.js for hero + H1).
+
+## Polish list for Tina
+- Every dashed-outline block is placeholder copy (numbers and captions only). Toggle bottom right.
+- Funnel copy: "93.8% ... Not Approved" is flagged (75.4% not approved, 18.5% still waiting).
+- Methods: the 67 vs 99 sets note accounts for 14 of the 32-set gap; flagged.
+- Hunch 2: the Claude draft says "about 10 points either way" on 52.6%; the stats pack range is 41% to 64%.
+- Hunch 5: approved ideas have more comments (median 598 vs 457) before adjusting for page age; caption says so.
+- Hero title and subtitle are placeholders ([Title] in v1.0).
+- Personal hook / personal close slots are empty.
+
+## Known rough edges
+- Phone: in-chart labels render at about 8px in history, H3 and "right now"; turnstile figures are small.
+- Hover tooltips and the history crosshair were not exercised by the screenshot tests.
+- Guide animal scales down in the turnstile queue.
+- Hosting not chosen. The repo is private, so GitHub Pages needs a paid plan or a public repo;
+  Netlify or Cloudflare Pages can deploy `dist/` from a private repo for free.

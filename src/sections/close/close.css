@@ -1,0 +1,19 @@
+.sec-close{max-width:none;padding:0;margin-top:6vh}
+.sec-close .panel{max-width:var(--maxw);margin:0 auto;background:var(--ink);color:var(--page);border-radius:10px;padding:clamp(28px,5vw,72px) clamp(20px,4vw,64px);display:flex;flex-direction:column;gap:clamp(22px,3vw,38px)}
+.sec-close .kicker{color:color-mix(in srgb,var(--page) 65%,transparent)}
+.sec-close h2{font-size:clamp(36px,5.5vw,80px);max-width:14ch;text-wrap:balance}
+.sec-close .cards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,28px)}
+.sec-close .card{background:var(--page);color:var(--ink);border:1.5px solid var(--page);border-radius:6px;padding:16px 18px 20px;display:flex;flex-direction:column;gap:10px;box-shadow:5px 5px 0 var(--hi)}
+.sec-close .card .kicker{color:var(--ink-2)}
+.sec-close .card h3{font-size:clamp(22px,2.4vw,34px)}
+.sec-close .card svg{width:100%;max-width:300px;height:auto;display:block}
+.sec-close .card .cap{font-size:15px;color:var(--ink-2)}
+.sec-close .display{font-family:var(--display);font-weight:var(--display-w);letter-spacing:var(--track);line-height:.95;font-size:clamp(48px,10vw,152px);text-wrap:balance}
+.sec-close .odds{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.sec-close .odds .num{font-size:clamp(56px,9vw,128px);color:var(--hi);font-variant-numeric:tabular-nums;line-height:1}
+.sec-close .odds .cap{font-size:clamp(16px,1.6vw,22px);color:color-mix(in srgb,var(--page) 75%,transparent)}
+.sec-close .slot{color:color-mix(in srgb,var(--page) 80%,transparent);font-family:var(--hand);font-size:clamp(22px,2.2vw,30px);font-weight:600;max-width:34em}
+body[data-draft="on"] .sec-close .ph{outline-color:color-mix(in srgb,var(--page) 55%,transparent)}
+body[data-draft="on"] .sec-close .ph::before{background:var(--page);color:var(--ink)}
+@media (max-width:899px){.sec-close .cards{grid-template-columns:1fr}.sec-close{padding:0 12px}}
+body[data-draft="on"] .sec-close .card>.ph,body[data-draft="on"] .sec-close .panel>.ph{margin-top:14px}

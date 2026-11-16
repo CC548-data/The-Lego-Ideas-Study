@@ -1,0 +1,10 @@
+.sec-h5 .tlab{font-size:10.5px;font-weight:600;text-anchor:middle;fill:var(--ink-2)}
+.sec-h5 .tnote{font-size:10px;font-weight:600;fill:var(--ink-2)}
+.sec-h5 .pct{font-family:var(--display);font-weight:var(--display-w);font-size:13px;text-anchor:middle;font-variant-numeric:tabular-nums}
+.sec-h5 .rise{opacity:0;transform:translateY(14px);transition:opacity .4s var(--d,0ms),transform .4s var(--d,0ms)}
+.sec-h5 .on .rise,.sec-h5 .rise.on{opacity:1;transform:none}
+.sec-h5 .dim{opacity:.3;transition:opacity .5s}
+.sec-h5 .bigcorr{font-family:var(--display)!important;font-weight:var(--display-w);font-size:30px}
+.sec-h5 .hand-svg{font-family:var(--hand)!important;font-size:17px;font-weight:600;fill:var(--ink-2)!important}
+.sec-h5 .appear{opacity:0;transition:opacity .5s .3s}.sec-h5 .appear.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.sec-h5 .rise,.sec-h5 .dim,.sec-h5 .appear{transition:none}}

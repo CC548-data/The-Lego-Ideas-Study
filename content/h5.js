@@ -1,0 +1,20 @@
+// Every word for hypothesis 5. src 'tina' = verbatim from Tina; 'placeholder' = stand-in.
+export const h5 = {
+  title: { src: 'tina', text: 'Effort shows.' },
+  line: { src: 'tina', text: 'More tags and more comments mean a better idea.' },
+  kicker: { src: 'placeholder', text: 'Hunch 5 of 5' },
+  gate1Kicker: { src: 'tina', text: 'Gate 1 · The Crowd' },
+  gate1Q: { src: 'tina', text: 'Does it change the odds of reaching 10,000 supporters?' },
+  gate2Kicker: { src: 'tina', text: 'Gate 2 · Lego Review' },
+  gate2Q: { src: 'tina', text: "Once Lego has made a decision, does it change the odds of 'Approved'?" },
+  tagsHead: { src: 'placeholder', text: 'Tags first.' },
+  tagsCap: { src: 'placeholder', text: 'Ideas with 9 or 10 tags reach 1,000 about 18 points more often. Each brick is 5 points.' },
+  tags2Cap: { src: 'placeholder', text: 'Average tags, approved against not approved. A sign the creator cared, not a lever.' },
+  tagsApproved: { src: 'placeholder', text: 'tags, approved' },
+  tagsNot: { src: 'placeholder', text: 'tags, not approved' },
+  commentsLabel: { src: 'placeholder', text: 'correlation with supporters' },
+  commentsCap: { src: 'placeholder', text: 'Comments are a symptom of momentum. Approved ideas have more (median 598 against 457), but their pages have been live longer. Each brick is 50 comments.' },
+  neither: { src: 'placeholder', text: 'Neither predicts the review result.' },
+  verdict1: { src: 'placeholder', text: 'A sign of care, not a lever.' },
+  verdict2: { src: 'placeholder', text: 'No link to approval.' },
+};
