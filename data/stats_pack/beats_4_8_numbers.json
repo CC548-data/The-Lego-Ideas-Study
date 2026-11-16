@@ -1,0 +1,2441 @@
+{
+ "base": {
+  "rows_in_workbook": 33506,
+  "archived_excluded": 527,
+  "base": 32979,
+  "status": {
+   "Expired": 27128,
+   "Still gathering": 4584,
+   "Not approved": 955,
+   "In LEGO Review": 195,
+   "On shelves": 67,
+   "10K reached, awaiting review": 39,
+   "Approved, awaiting release": 11
+  }
+ },
+ "cohort": {
+  "n": 6686,
+  "reached_10k": 467,
+  "dropped_gathering_in_window": 0,
+  "funnel": {
+   "r100": [
+    5216,
+    78.0
+   ],
+   "r1k": [
+    1743,
+    26.1
+   ],
+   "r5k": [
+    544,
+    8.1
+   ],
+   "r10k": [
+    467,
+    7.0
+   ]
+  }
+ },
+ "beat4": {
+  "type_by_status": {
+   "Original": {
+    "10K reached, awaiting review": 13,
+    "Approved, awaiting release": 3,
+    "Expired": 16163,
+    "In LEGO Review": 79,
+    "Not approved": 381,
+    "On shelves": 28,
+    "Still gathering": 2495,
+    "total": 19162
+   },
+   "Third-party IP": {
+    "10K reached, awaiting review": 26,
+    "Approved, awaiting release": 8,
+    "Expired": 10964,
+    "In LEGO Review": 116,
+    "Not approved": 574,
+    "On shelves": 39,
+    "Still gathering": 2089,
+    "total": 13816
+   },
+   "Unknown (not in any listing)": {
+    "10K reached, awaiting review": 0,
+    "Approved, awaiting release": 0,
+    "Expired": 1,
+    "In LEGO Review": 0,
+    "Not approved": 0,
+    "On shelves": 0,
+    "Still gathering": 0,
+    "total": 1
+   }
+  },
+  "third_party_share_pct": {
+   "all_ideas": 41.9,
+   "reached_10k": 60.2,
+   "decided_1033": 60.1,
+   "approved_78": 60.3
+  },
+  "gate2_approval_among_decided": {
+   "Original": {
+    "approved": 31,
+    "decided": 412,
+    "rate": 7.5,
+    "wilson": [
+     5.4,
+     10.5
+    ]
+   },
+   "Third-party IP": {
+    "approved": 47,
+    "decided": 621,
+    "rate": 7.6,
+    "wilson": [
+     5.7,
+     9.9
+    ]
+   },
+   "fisher_p": 1.0
+  },
+  "gate1_cohort": {
+   "Original": {
+    "n": 3682,
+    "r100": {
+     "k": 2757,
+     "rate": 74.9,
+     "wilson": [
+      73.5,
+      76.3
+     ]
+    },
+    "r1k": {
+     "k": 846,
+     "rate": 23.0,
+     "wilson": [
+      21.6,
+      24.4
+     ]
+    },
+    "r5k": {
+     "k": 248,
+     "rate": 6.7,
+     "wilson": [
+      6.0,
+      7.6
+     ]
+    },
+    "r10k": {
+     "k": 207,
+     "rate": 5.6,
+     "wilson": [
+      4.9,
+      6.4
+     ]
+    }
+   },
+   "Third-party IP": {
+    "n": 3003,
+    "r100": {
+     "k": 2458,
+     "rate": 81.9,
+     "wilson": [
+      80.4,
+      83.2
+     ]
+    },
+    "r1k": {
+     "k": 897,
+     "rate": 29.9,
+     "wilson": [
+      28.3,
+      31.5
+     ]
+    },
+    "r5k": {
+     "k": 296,
+     "rate": 9.9,
+     "wilson": [
+      8.8,
+      11.0
+     ]
+    },
+    "r10k": {
+     "k": 260,
+     "rate": 8.7,
+     "wilson": [
+      7.7,
+      9.7
+     ]
+    }
+   }
+  },
+  "rate_ratio_cohort": {
+   "r100": 1.09,
+   "r1k": 1.3,
+   "r5k": 1.48,
+   "r10k": 1.55
+  },
+  "gate1_r10k_by_era": {
+   "2021-06 to 2022": {
+    "Original": {
+     "n": 1832,
+     "r10k": 5.0
+    },
+    "Third-party IP": {
+     "n": 1555,
+     "r10k": 7.1
+    }
+   },
+   "2023 to 2024-06": {
+    "Original": {
+     "n": 1850,
+     "r10k": 6.3
+    },
+    "Third-party IP": {
+     "n": 1448,
+     "r10k": 10.4
+    }
+   }
+  },
+  "logit_r1k_tp_year_adj": {
+   "OR": 1.44,
+   "ci": [
+    1.29,
+    1.61
+   ],
+   "p": 7.490207028898976e-11
+  },
+  "logit_r10k_tp_year_adj": {
+   "OR": 1.61,
+   "ci": [
+    1.33,
+    1.94
+   ],
+   "p": 9.221923407631713e-07
+  },
+  "type_check": {
+   "n": 26,
+   "by_stage_official": {
+    "In Review|Third-party IP": 15,
+    "On Shelves|Original": 2,
+    "On Shelves|Third-party IP": 9
+   }
+  },
+  "sensitivity_all_on_shelves_flags_flip": {
+   "original": {
+    "k": 38,
+    "n": 419,
+    "rate": 9.1
+   },
+   "third_party": {
+    "k": 40,
+    "n": 614,
+    "rate": 6.5
+   }
+  },
+  "in_review_flags": {
+   "in_review_tp": 116,
+   "in_review_orig": 79,
+   "flags": 15
+  }
+ },
+ "beat5": {
+  "label_provenance": {
+   "Approved": {
+    "n": 11,
+    "human_pct": 27.3
+   },
+   "On Shelves": {
+    "n": 67,
+    "human_pct": 29.9
+   },
+   "In Review": {
+    "n": 195,
+    "human_pct": 25.6
+   },
+   "Not Approved": {
+    "n": 955,
+    "human_pct": 4.7
+   },
+   "Gathering Support": {
+    "n": 4685,
+    "human_pct": 6.8
+   },
+   "Expired": {
+    "n": 27066,
+    "human_pct": 0.5
+   }
+  },
+  "mix_by_stage": {
+   "Expired, all years": {
+    "n": 27128,
+    "mix": {
+     "1 Screen & media franchises": [
+      8010,
+      29.5
+     ],
+     "2 Brands & sport": [
+      445,
+      1.6
+     ],
+     "3 Vehicles & machines": [
+      4473,
+      16.5
+     ],
+     "4 Places & buildings": [
+      5229,
+      19.3
+     ],
+     "5 History, science & nature": [
+      3876,
+      14.3
+     ],
+     "6 Fantasy, sci-fi, festive & adventure": [
+      3376,
+      12.4
+     ],
+     "7 Everyday & food": [
+      968,
+      3.6
+     ],
+     "8 Original & LEGO": [
+      751,
+      2.8
+     ]
+    }
+   },
+   "Expired, submitted 2021-06+": {
+    "n": 8495,
+    "mix": {
+     "1 Screen & media franchises": [
+      2245,
+      26.4
+     ],
+     "2 Brands & sport": [
+      182,
+      2.1
+     ],
+     "3 Vehicles & machines": [
+      1167,
+      13.7
+     ],
+     "4 Places & buildings": [
+      1698,
+      20.0
+     ],
+     "5 History, science & nature": [
+      1366,
+      16.1
+     ],
+     "6 Fantasy, sci-fi, festive & adventure": [
+      1195,
+      14.1
+     ],
+     "7 Everyday & food": [
+      437,
+      5.1
+     ],
+     "8 Original & LEGO": [
+      205,
+      2.4
+     ]
+    }
+   },
+   "Still gathering (model estimate)": {
+    "n": 4584,
+    "mix": {
+     "1 Screen & media franchises": [
+      1489,
+      32.5
+     ],
+     "2 Brands & sport": [
+      87,
+      1.9
+     ],
+     "3 Vehicles & machines": [
+      408,
+      8.9
+     ],
+     "4 Places & buildings": [
+      952,
+      20.8
+     ],
+     "5 History, science & nature": [
+      708,
+      15.4
+     ],
+     "6 Fantasy, sci-fi, festive & adventure": [
+      525,
+      11.5
+     ],
+     "7 Everyday & food": [
+      301,
+      6.6
+     ],
+     "8 Original & LEGO": [
+      114,
+      2.5
+     ]
+    }
+   },
+   "Decided and in review (1,228)": {
+    "n": 1228,
+    "mix": {
+     "1 Screen & media franchises": [
+      577,
+      47.0
+     ],
+     "2 Brands & sport": [
+      31,
+      2.5
+     ],
+     "3 Vehicles & machines": [
+      110,
+      9.0
+     ],
+     "4 Places & buildings": [
+      161,
+      13.1
+     ],
+     "5 History, science & nature": [
+      176,
+      14.3
+     ],
+     "6 Fantasy, sci-fi, festive & adventure": [
+      98,
+      8.0
+     ],
+     "7 Everyday & food": [
+      63,
+      5.1
+     ],
+     "8 Original & LEGO": [
+      12,
+      1.0
+     ]
+    }
+   },
+   "Decided (1,033)": {
+    "n": 1033,
+    "mix": {
+     "1 Screen & media franchises": [
+      481,
+      46.6
+     ],
+     "2 Brands & sport": [
+      25,
+      2.4
+     ],
+     "3 Vehicles & machines": [
+      99,
+      9.6
+     ],
+     "4 Places & buildings": [
+      134,
+      13.0
+     ],
+     "5 History, science & nature": [
+      149,
+      14.4
+     ],
+     "6 Fantasy, sci-fi, festive & adventure": [
+      87,
+      8.4
+     ],
+     "7 Everyday & food": [
+      47,
+      4.5
+     ],
+     "8 Original & LEGO": [
+      11,
+      1.1
+     ]
+    }
+   },
+   "Approved and on shelves (78)": {
+    "n": 78,
+    "mix": {
+     "1 Screen & media franchises": [
+      41,
+      52.6
+     ],
+     "2 Brands & sport": [
+      1,
+      1.3
+     ],
+     "3 Vehicles & machines": [
+      7,
+      9.0
+     ],
+     "4 Places & buildings": [
+      6,
+      7.7
+     ],
+     "5 History, science & nature": [
+      16,
+      20.5
+     ],
+     "6 Fantasy, sci-fi, festive & adventure": [
+      3,
+      3.8
+     ],
+     "7 Everyday & food": [
+      4,
+      5.1
+     ],
+     "8 Original & LEGO": [
+      0,
+      0.0
+     ]
+    }
+   }
+  },
+  "gathering_mix_by_tier": {
+   "0-999": {
+    "n": 2704,
+    "mix": {
+     "1 Screen & media franchises": [
+      796,
+      29.4
+     ],
+     "2 Brands & sport": [
+      50,
+      1.8
+     ],
+     "3 Vehicles & machines": [
+      287,
+      10.6
+     ],
+     "4 Places & buildings": [
+      603,
+      22.3
+     ],
+     "5 History, science & nature": [
+      413,
+      15.3
+     ],
+     "6 Fantasy, sci-fi, festive & adventure": [
+      319,
+      11.8
+     ],
+     "7 Everyday & food": [
+      163,
+      6.0
+     ],
+     "8 Original & LEGO": [
+      73,
+      2.7
+     ]
+    }
+   },
+   "1000-4999": {
+    "n": 1699,
+    "mix": {
+     "1 Screen & media franchises": [
+      609,
+      35.8
+     ],
+     "2 Brands & sport": [
+      32,
+      1.9
+     ],
+     "3 Vehicles & machines": [
+      115,
+      6.8
+     ],
+     "4 Places & buildings": [
+      317,
+      18.7
+     ],
+     "5 History, science & nature": [
+      268,
+      15.8
+     ],
+     "6 Fantasy, sci-fi, festive & adventure": [
+      194,
+      11.4
+     ],
+     "7 Everyday & food": [
+      128,
+      7.5
+     ],
+     "8 Original & LEGO": [
+      36,
+      2.1
+     ]
+    }
+   },
+   "5000-9999": {
+    "n": 181,
+    "mix": {
+     "1 Screen & media franchises": [
+      84,
+      46.4
+     ],
+     "2 Brands & sport": [
+      5,
+      2.8
+     ],
+     "3 Vehicles & machines": [
+      6,
+      3.3
+     ],
+     "4 Places & buildings": [
+      32,
+      17.7
+     ],
+     "5 History, science & nature": [
+      27,
+      14.9
+     ],
+     "6 Fantasy, sci-fi, festive & adventure": [
+      12,
+      6.6
+     ],
+     "7 Everyday & food": [
+      10,
+      5.5
+     ],
+     "8 Original & LEGO": [
+      5,
+      2.8
+     ]
+    }
+   }
+  },
+  "success_share_ci": {
+   "1 Screen & media franchises": {
+    "approved_k": 41,
+    "share": 52.6,
+    "boot95": [
+     41.0,
+     64.1
+    ],
+    "decided_share": 46.6
+   },
+   "2 Brands & sport": {
+    "approved_k": 1,
+    "share": 1.3,
+    "boot95": [
+     0.0,
+     3.8
+    ],
+    "decided_share": 2.4
+   },
+   "3 Vehicles & machines": {
+    "approved_k": 7,
+    "share": 9.0,
+    "boot95": [
+     3.8,
+     15.4
+    ],
+    "decided_share": 9.6
+   },
+   "4 Places & buildings": {
+    "approved_k": 6,
+    "share": 7.7,
+    "boot95": [
+     2.6,
+     14.1
+    ],
+    "decided_share": 13.0
+   },
+   "5 History, science & nature": {
+    "approved_k": 16,
+    "share": 20.5,
+    "boot95": [
+     11.5,
+     29.5
+    ],
+    "decided_share": 14.4
+   },
+   "6 Fantasy, sci-fi, festive & adventure": {
+    "approved_k": 3,
+    "share": 3.8,
+    "boot95": [
+     0.0,
+     9.0
+    ],
+    "decided_share": 8.4
+   },
+   "7 Everyday & food": {
+    "approved_k": 4,
+    "share": 5.1,
+    "boot95": [
+     1.3,
+     10.3
+    ],
+    "decided_share": 4.5
+   },
+   "8 Original & LEGO": {
+    "approved_k": 0,
+    "share": 0.0,
+    "boot95": [
+     0.0,
+     0.0
+    ],
+    "decided_share": 1.1
+   }
+  },
+  "group_gates": [
+   {
+    "group": "1 Screen & media franchises",
+    "cohort_n": 1838,
+    "reach_1k_pct": 30.5,
+    "reach_10k_k": 195,
+    "reach_10k_pct": 10.6,
+    "reach_10k_ci": "9.3-12.1",
+    "index_vs_cohort": 1.52,
+    "index_ci": "1.33-1.73",
+    "decided_n": 481,
+    "approved_k": 41,
+    "approval_pct": 8.5,
+    "approval_ci": "6.3-11.4"
+   },
+   {
+    "group": "2 Brands & sport",
+    "cohort_n": 153,
+    "reach_1k_pct": 26.8,
+    "reach_10k_k": 19,
+    "reach_10k_pct": 12.4,
+    "reach_10k_ci": "8.1-18.6",
+    "index_vs_cohort": 1.78,
+    "index_ci": "1.16-2.66",
+    "decided_n": 25,
+    "approved_k": 1,
+    "approval_pct": 4.0,
+    "approval_ci": "0.7-19.5"
+   },
+   {
+    "group": "3 Vehicles & machines",
+    "cohort_n": 899,
+    "reach_1k_pct": 21.7,
+    "reach_10k_k": 47,
+    "reach_10k_pct": 5.2,
+    "reach_10k_ci": "4.0-6.9",
+    "index_vs_cohort": 0.75,
+    "index_ci": "0.57-0.99",
+    "decided_n": 99,
+    "approved_k": 7,
+    "approval_pct": 7.1,
+    "approval_ci": "3.5-13.9"
+   },
+   {
+    "group": "4 Places & buildings",
+    "cohort_n": 1254,
+    "reach_1k_pct": 22.3,
+    "reach_10k_k": 56,
+    "reach_10k_pct": 4.5,
+    "reach_10k_ci": "3.5-5.8",
+    "index_vs_cohort": 0.64,
+    "index_ci": "0.5-0.83",
+    "decided_n": 134,
+    "approved_k": 6,
+    "approval_pct": 4.5,
+    "approval_ci": "2.1-9.4"
+   },
+   {
+    "group": "5 History, science & nature",
+    "cohort_n": 1093,
+    "reach_1k_pct": 27.8,
+    "reach_10k_k": 73,
+    "reach_10k_pct": 6.7,
+    "reach_10k_ci": "5.3-8.3",
+    "index_vs_cohort": 0.96,
+    "index_ci": "0.76-1.19",
+    "decided_n": 149,
+    "approved_k": 16,
+    "approval_pct": 10.7,
+    "approval_ci": "6.7-16.7"
+   },
+   {
+    "group": "6 Fantasy, sci-fi, festive & adventure",
+    "cohort_n": 956,
+    "reach_1k_pct": 27.1,
+    "reach_10k_k": 40,
+    "reach_10k_pct": 4.2,
+    "reach_10k_ci": "3.1-5.6",
+    "index_vs_cohort": 0.6,
+    "index_ci": "0.44-0.8",
+    "decided_n": 87,
+    "approved_k": 3,
+    "approval_pct": 3.4,
+    "approval_ci": "1.2-9.7"
+   },
+   {
+    "group": "7 Everyday & food",
+    "cohort_n": 339,
+    "reach_1k_pct": 23.9,
+    "reach_10k_k": 31,
+    "reach_10k_pct": 9.1,
+    "reach_10k_ci": "6.5-12.7",
+    "index_vs_cohort": 1.31,
+    "index_ci": "0.93-1.82",
+    "decided_n": 47,
+    "approved_k": 4,
+    "approval_pct": 8.5,
+    "approval_ci": "3.4-19.9"
+   },
+   {
+    "group": "8 Original & LEGO",
+    "cohort_n": 154,
+    "reach_1k_pct": 14.9,
+    "reach_10k_k": 6,
+    "reach_10k_pct": 3.9,
+    "reach_10k_ci": "1.8-8.2",
+    "index_vs_cohort": 0.56,
+    "index_ci": "0.26-1.17",
+    "decided_n": 11,
+    "approved_k": 0,
+    "approval_pct": 0.0,
+    "approval_ci": "0.0-25.9"
+   }
+  ],
+  "cohort_overall_r10k_pct": 7.0,
+  "approval_overall_pct": 7.6,
+  "top_categories_78": {
+   "Film & TV": 21,
+   "Animation, Anime & Cartoons": 11,
+   "Space & Science": 8,
+   "Towns, Buildings & Modular Scenes": 6,
+   "Nature, Animals & Plants": 5,
+   "Real-World Vehicles & Transport": 4,
+   "History, Art & Culture": 3,
+   "Working Mechanisms & Machines": 3,
+   "Vintage & Everyday Objects": 3,
+   "Music & Performing Arts": 3
+  },
+  "top_categories_decided_1033": {
+   "Film & TV": 175,
+   "Animation, Anime & Cartoons": 144,
+   "Towns, Buildings & Modular Scenes": 102,
+   "Nature, Animals & Plants": 60,
+   "Space & Science": 58,
+   "Real-World Vehicles & Transport": 57,
+   "Fantasy, Medieval & Castles": 55,
+   "Books & Literature": 50,
+   "Video Games": 49,
+   "Music & Performing Arts": 42
+  },
+  "chi2_group_vs_approval_among_decided": {
+   "chi2": 8.18,
+   "dof": 7,
+   "p": 0.317,
+   "min_expected": 0.8
+  }
+ },
+ "beat6": {
+  "intervals": [
+   {
+    "interval": "Submit to 100",
+    "outcome": "10K awaiting review",
+    "n": 39,
+    "median": 1.0,
+    "q25": 1.0,
+    "q75": 1.0
+   },
+   {
+    "interval": "Submit to 100",
+    "outcome": "Approved/On Shelves",
+    "n": 30,
+    "median": 1.0,
+    "q25": 1.0,
+    "q75": 2.0
+   },
+   {
+    "interval": "Submit to 100",
+    "outcome": "Expired",
+    "n": 6617,
+    "median": 6.0,
+    "q25": 3.0,
+    "q75": 16.0
+   },
+   {
+    "interval": "Submit to 100",
+    "outcome": "In Review",
+    "n": 195,
+    "median": 1.0,
+    "q25": 1.0,
+    "q75": 2.0
+   },
+   {
+    "interval": "Submit to 100",
+    "outcome": "Not Approved",
+    "n": 615,
+    "median": 1.0,
+    "q25": 1.0,
+    "q75": 2.0
+   },
+   {
+    "interval": "100 to 1k",
+    "outcome": "10K awaiting review",
+    "n": 39,
+    "median": 4.0,
+    "q25": 2.0,
+    "q75": 12.5
+   },
+   {
+    "interval": "100 to 1k",
+    "outcome": "Approved/On Shelves",
+    "n": 30,
+    "median": 9.0,
+    "q25": 5.5,
+    "q75": 16.0
+   },
+   {
+    "interval": "100 to 1k",
+    "outcome": "Expired",
+    "n": 1623,
+    "median": 100.0,
+    "q25": 30.0,
+    "q75": 264.0
+   },
+   {
+    "interval": "100 to 1k",
+    "outcome": "In Review",
+    "n": 195,
+    "median": 8.0,
+    "q25": 3.0,
+    "q75": 18.5
+   },
+   {
+    "interval": "100 to 1k",
+    "outcome": "Not Approved",
+    "n": 615,
+    "median": 9.0,
+    "q25": 4.0,
+    "q75": 14.0
+   },
+   {
+    "interval": "1k to 5k",
+    "outcome": "10K awaiting review",
+    "n": 39,
+    "median": 88.0,
+    "q25": 46.0,
+    "q75": 226.5
+   },
+   {
+    "interval": "1k to 5k",
+    "outcome": "Approved/On Shelves",
+    "n": 30,
+    "median": 45.0,
+    "q25": 26.5,
+    "q75": 77.0
+   },
+   {
+    "interval": "1k to 5k",
+    "outcome": "Expired",
+    "n": 82,
+    "median": 451.5,
+    "q25": 369.25,
+    "q75": 548.75
+   },
+   {
+    "interval": "1k to 5k",
+    "outcome": "In Review",
+    "n": 195,
+    "median": 118.0,
+    "q25": 38.0,
+    "q75": 229.0
+   },
+   {
+    "interval": "1k to 5k",
+    "outcome": "Not Approved",
+    "n": 615,
+    "median": 43.0,
+    "q25": 21.5,
+    "q75": 102.5
+   },
+   {
+    "interval": "5k to 10K",
+    "outcome": "10K awaiting review",
+    "n": 31,
+    "median": 152.0,
+    "q25": 70.0,
+    "q75": 234.5
+   },
+   {
+    "interval": "5k to 10K",
+    "outcome": "Approved/On Shelves",
+    "n": 30,
+    "median": 114.0,
+    "q25": 27.75,
+    "q75": 332.0
+   },
+   {
+    "interval": "5k to 10K",
+    "outcome": "In Review",
+    "n": 195,
+    "median": 188.0,
+    "q25": 108.5,
+    "q75": 255.5
+   },
+   {
+    "interval": "5k to 10K",
+    "outcome": "Not Approved",
+    "n": 615,
+    "median": 90.0,
+    "q25": 30.5,
+    "q75": 239.0
+   },
+   {
+    "interval": "Submit to 10K",
+    "outcome": "10K awaiting review",
+    "n": 31,
+    "median": 275.0,
+    "q25": 129.5,
+    "q75": 456.0
+   },
+   {
+    "interval": "Submit to 10K",
+    "outcome": "Approved/On Shelves",
+    "n": 30,
+    "median": 179.5,
+    "q25": 59.75,
+    "q75": 530.5
+   },
+   {
+    "interval": "Submit to 10K",
+    "outcome": "In Review",
+    "n": 195,
+    "median": 332.0,
+    "q25": 175.0,
+    "q75": 550.0
+   },
+   {
+    "interval": "Submit to 10K",
+    "outcome": "Not Approved",
+    "n": 615,
+    "median": 159.0,
+    "q25": 63.0,
+    "q75": 406.5
+   },
+   {
+    "interval": "10K to review result",
+    "outcome": "Approved/On Shelves",
+    "n": 26,
+    "median": 249.0,
+    "q25": 220.25,
+    "q75": 316.5
+   },
+   {
+    "interval": "10K to review result",
+    "outcome": "Not Approved",
+    "n": 610,
+    "median": 262.0,
+    "q25": 228.0,
+    "q75": 290.0
+   }
+  ],
+  "review_wait_days_all_years": {
+   "n": 1004,
+   "median": 248.0,
+   "min": 26,
+   "max": 467
+  },
+  "speed_to_10k_approved_vs_not": {
+   "n_approved": 30,
+   "n_not": 615,
+   "median_a": 179.5,
+   "median_n": 159.0,
+   "mw_p": 0.838,
+   "auc": 0.511
+  },
+  "curves": {
+   "step1_days_to_100__reach_1k": [
+    {
+     "bin": "0",
+     "n": 29,
+     "k": 28,
+     "pct": 96.6,
+     "wilson": [
+      82.8,
+      99.4
+     ]
+    },
+    {
+     "bin": "1",
+     "n": 631,
+     "k": 597,
+     "pct": 94.6,
+     "wilson": [
+      92.6,
+      96.1
+     ]
+    },
+    {
+     "bin": "2-3",
+     "n": 1225,
+     "k": 809,
+     "pct": 66.0,
+     "wilson": [
+      63.3,
+      68.6
+     ]
+    },
+    {
+     "bin": "4-7",
+     "n": 1345,
+     "k": 261,
+     "pct": 19.4,
+     "wilson": [
+      17.4,
+      21.6
+     ]
+    },
+    {
+     "bin": "8-14",
+     "n": 761,
+     "k": 37,
+     "pct": 4.9,
+     "wilson": [
+      3.5,
+      6.6
+     ]
+    },
+    {
+     "bin": "15-30",
+     "n": 570,
+     "k": 4,
+     "pct": 0.7,
+     "wilson": [
+      0.3,
+      1.8
+     ]
+    },
+    {
+     "bin": "31+",
+     "n": 653,
+     "k": 7,
+     "pct": 1.1,
+     "wilson": [
+      0.5,
+      2.2
+     ]
+    }
+   ],
+   "step2_days_100_to_1k__reach_5k": [
+    {
+     "bin": "0-3",
+     "n": 86,
+     "k": 80,
+     "pct": 93.0,
+     "wilson": [
+      85.6,
+      96.8
+     ]
+    },
+    {
+     "bin": "4-7",
+     "n": 113,
+     "k": 104,
+     "pct": 92.0,
+     "wilson": [
+      85.6,
+      95.8
+     ]
+    },
+    {
+     "bin": "8-14",
+     "n": 215,
+     "k": 176,
+     "pct": 81.9,
+     "wilson": [
+      76.2,
+      86.4
+     ]
+    },
+    {
+     "bin": "15-30",
+     "n": 379,
+     "k": 137,
+     "pct": 36.1,
+     "wilson": [
+      31.5,
+      41.1
+     ]
+    },
+    {
+     "bin": "31-60",
+     "n": 219,
+     "k": 28,
+     "pct": 12.8,
+     "wilson": [
+      9.0,
+      17.9
+     ]
+    },
+    {
+     "bin": "61-120",
+     "n": 185,
+     "k": 12,
+     "pct": 6.5,
+     "wilson": [
+      3.7,
+      11.0
+     ]
+    },
+    {
+     "bin": "121+",
+     "n": 546,
+     "k": 7,
+     "pct": 1.3,
+     "wilson": [
+      0.6,
+      2.6
+     ]
+    }
+   ],
+   "step3_days_1k_to_5k__reach_10k": [
+    {
+     "bin": "<=14",
+     "n": 46,
+     "k": 46,
+     "pct": 100.0,
+     "wilson": [
+      92.3,
+      100.0
+     ]
+    },
+    {
+     "bin": "15-30",
+     "n": 76,
+     "k": 75,
+     "pct": 98.7,
+     "wilson": [
+      92.9,
+      99.8
+     ]
+    },
+    {
+     "bin": "31-60",
+     "n": 117,
+     "k": 116,
+     "pct": 99.1,
+     "wilson": [
+      95.3,
+      99.8
+     ]
+    },
+    {
+     "bin": "61-120",
+     "n": 76,
+     "k": 74,
+     "pct": 97.4,
+     "wilson": [
+      90.9,
+      99.3
+     ]
+    },
+    {
+     "bin": "121-240",
+     "n": 73,
+     "k": 68,
+     "pct": 93.2,
+     "wilson": [
+      84.9,
+      97.0
+     ]
+    },
+    {
+     "bin": "241+",
+     "n": 156,
+     "k": 88,
+     "pct": 56.4,
+     "wilson": [
+      48.6,
+      63.9
+     ]
+    }
+   ]
+  },
+  "curves_by_era": {
+   "2021-06 to 2022": {
+    "step1_days_to_100__reach_1k": [
+     {
+      "bin": "0",
+      "n": 24,
+      "k": 23,
+      "pct": 95.8,
+      "wilson": [
+       79.8,
+       99.3
+      ]
+     },
+     {
+      "bin": "1",
+      "n": 346,
+      "k": 324,
+      "pct": 93.6,
+      "wilson": [
+       90.6,
+       95.8
+      ]
+     },
+     {
+      "bin": "2-3",
+      "n": 576,
+      "k": 368,
+      "pct": 63.9,
+      "wilson": [
+       59.9,
+       67.7
+      ]
+     },
+     {
+      "bin": "4-7",
+      "n": 619,
+      "k": 125,
+      "pct": 20.2,
+      "wilson": [
+       17.2,
+       23.5
+      ]
+     },
+     {
+      "bin": "8-14",
+      "n": 375,
+      "k": 17,
+      "pct": 4.5,
+      "wilson": [
+       2.8,
+       7.1
+      ]
+     },
+     {
+      "bin": "15-30",
+      "n": 275,
+      "k": 1,
+      "pct": 0.4,
+      "wilson": [
+       0.1,
+       2.0
+      ]
+     },
+     {
+      "bin": "31+",
+      "n": 348,
+      "k": 4,
+      "pct": 1.1,
+      "wilson": [
+       0.4,
+       2.9
+      ]
+     }
+    ],
+    "step2_days_100_to_1k__reach_5k": [
+     {
+      "bin": "0-3",
+      "n": 49,
+      "k": 46,
+      "pct": 93.9,
+      "wilson": [
+       83.5,
+       97.9
+      ]
+     },
+     {
+      "bin": "4-7",
+      "n": 50,
+      "k": 46,
+      "pct": 92.0,
+      "wilson": [
+       81.2,
+       96.8
+      ]
+     },
+     {
+      "bin": "8-14",
+      "n": 100,
+      "k": 81,
+      "pct": 81.0,
+      "wilson": [
+       72.2,
+       87.5
+      ]
+     },
+     {
+      "bin": "15-30",
+      "n": 177,
+      "k": 50,
+      "pct": 28.2,
+      "wilson": [
+       22.1,
+       35.3
+      ]
+     },
+     {
+      "bin": "31-60",
+      "n": 107,
+      "k": 17,
+      "pct": 15.9,
+      "wilson": [
+       10.2,
+       24.0
+      ]
+     },
+     {
+      "bin": "61-120",
+      "n": 104,
+      "k": 2,
+      "pct": 1.9,
+      "wilson": [
+       0.5,
+       6.7
+      ]
+     },
+     {
+      "bin": "121+",
+      "n": 275,
+      "k": 2,
+      "pct": 0.7,
+      "wilson": [
+       0.2,
+       2.6
+      ]
+     }
+    ],
+    "step3_days_1k_to_5k__reach_10k": [
+     {
+      "bin": "<=14",
+      "n": 27,
+      "k": 27,
+      "pct": 100.0,
+      "wilson": [
+       87.5,
+       100.0
+      ]
+     },
+     {
+      "bin": "15-30",
+      "n": 33,
+      "k": 32,
+      "pct": 97.0,
+      "wilson": [
+       84.7,
+       99.5
+      ]
+     },
+     {
+      "bin": "31-60",
+      "n": 53,
+      "k": 53,
+      "pct": 100.0,
+      "wilson": [
+       93.2,
+       100.0
+      ]
+     },
+     {
+      "bin": "61-120",
+      "n": 37,
+      "k": 36,
+      "pct": 97.3,
+      "wilson": [
+       86.2,
+       99.5
+      ]
+     },
+     {
+      "bin": "121-240",
+      "n": 35,
+      "k": 33,
+      "pct": 94.3,
+      "wilson": [
+       81.4,
+       98.4
+      ]
+     },
+     {
+      "bin": "241+",
+      "n": 59,
+      "k": 20,
+      "pct": 33.9,
+      "wilson": [
+       23.1,
+       46.6
+      ]
+     }
+    ]
+   },
+   "2023 to 2024-06": {
+    "step1_days_to_100__reach_1k": [
+     {
+      "bin": "0",
+      "n": 5,
+      "k": 5,
+      "pct": 100.0,
+      "wilson": [
+       56.6,
+       100.0
+      ]
+     },
+     {
+      "bin": "1",
+      "n": 285,
+      "k": 273,
+      "pct": 95.8,
+      "wilson": [
+       92.8,
+       97.6
+      ]
+     },
+     {
+      "bin": "2-3",
+      "n": 649,
+      "k": 441,
+      "pct": 68.0,
+      "wilson": [
+       64.3,
+       71.4
+      ]
+     },
+     {
+      "bin": "4-7",
+      "n": 726,
+      "k": 136,
+      "pct": 18.7,
+      "wilson": [
+       16.1,
+       21.7
+      ]
+     },
+     {
+      "bin": "8-14",
+      "n": 386,
+      "k": 20,
+      "pct": 5.2,
+      "wilson": [
+       3.4,
+       7.9
+      ]
+     },
+     {
+      "bin": "15-30",
+      "n": 295,
+      "k": 3,
+      "pct": 1.0,
+      "wilson": [
+       0.3,
+       2.9
+      ]
+     },
+     {
+      "bin": "31+",
+      "n": 305,
+      "k": 3,
+      "pct": 1.0,
+      "wilson": [
+       0.3,
+       2.9
+      ]
+     }
+    ],
+    "step2_days_100_to_1k__reach_5k": [
+     {
+      "bin": "0-3",
+      "n": 37,
+      "k": 34,
+      "pct": 91.9,
+      "wilson": [
+       78.7,
+       97.2
+      ]
+     },
+     {
+      "bin": "4-7",
+      "n": 63,
+      "k": 58,
+      "pct": 92.1,
+      "wilson": [
+       82.7,
+       96.6
+      ]
+     },
+     {
+      "bin": "8-14",
+      "n": 115,
+      "k": 95,
+      "pct": 82.6,
+      "wilson": [
+       74.7,
+       88.5
+      ]
+     },
+     {
+      "bin": "15-30",
+      "n": 202,
+      "k": 87,
+      "pct": 43.1,
+      "wilson": [
+       36.4,
+       50.0
+      ]
+     },
+     {
+      "bin": "31-60",
+      "n": 112,
+      "k": 11,
+      "pct": 9.8,
+      "wilson": [
+       5.6,
+       16.7
+      ]
+     },
+     {
+      "bin": "61-120",
+      "n": 81,
+      "k": 10,
+      "pct": 12.3,
+      "wilson": [
+       6.8,
+       21.3
+      ]
+     },
+     {
+      "bin": "121+",
+      "n": 271,
+      "k": 5,
+      "pct": 1.8,
+      "wilson": [
+       0.8,
+       4.2
+      ]
+     }
+    ],
+    "step3_days_1k_to_5k__reach_10k": [
+     {
+      "bin": "<=14",
+      "n": 19,
+      "k": 19,
+      "pct": 100.0,
+      "wilson": [
+       83.2,
+       100.0
+      ]
+     },
+     {
+      "bin": "15-30",
+      "n": 43,
+      "k": 43,
+      "pct": 100.0,
+      "wilson": [
+       91.8,
+       100.0
+      ]
+     },
+     {
+      "bin": "31-60",
+      "n": 64,
+      "k": 63,
+      "pct": 98.4,
+      "wilson": [
+       91.7,
+       99.7
+      ]
+     },
+     {
+      "bin": "61-120",
+      "n": 39,
+      "k": 38,
+      "pct": 97.4,
+      "wilson": [
+       86.8,
+       99.5
+      ]
+     },
+     {
+      "bin": "121-240",
+      "n": 38,
+      "k": 35,
+      "pct": 92.1,
+      "wilson": [
+       79.2,
+       97.3
+      ]
+     },
+     {
+      "bin": "241+",
+      "n": 97,
+      "k": 68,
+      "pct": 70.1,
+      "wilson": [
+       60.4,
+       78.3
+      ]
+     }
+    ]
+   }
+  },
+  "auc_faster_means_success": {
+   "step1_days_to_100__reach_1k": {
+    "n": 5214,
+    "auc": 0.922
+   },
+   "step2_days_100_to_1k__reach_5k": {
+    "n": 1743,
+    "auc": 0.922
+   },
+   "step3_days_1k_to_5k__reach_10k": {
+    "n": 544,
+    "auc": 0.917
+   }
+  },
+  "fast_start": {
+   "within_1_day": {
+    "n": 660,
+    "reach_1k": 94.7,
+    "reach_5k": 53.3,
+    "reach_10k": 47.0
+   },
+   "after_14_days": {
+    "n": 1223,
+    "reach_1k": 0.9,
+    "reach_5k": 0.2,
+    "reach_10k": 0.1
+   },
+   "share_of_10k_reachers_that_hit_100_within_1_day": 66.4,
+   "n_10k_reachers": 467
+  },
+  "models": {
+   "step1_speed": {
+    "n": 5214,
+    "events": 1743,
+    "auc": 0.922
+   },
+   "step1_full": {
+    "n": 5214,
+    "events": 1743,
+    "auc": 0.928
+   },
+   "step2_speed": {
+    "n": 1743,
+    "events": 467,
+    "auc": 0.916
+   },
+   "step2_full": {
+    "n": 1743,
+    "events": 467,
+    "auc": 0.924
+   },
+   "step2_plus_staff_leaky": {
+    "n": 1743,
+    "events": 467,
+    "auc": 0.939
+   },
+   "step3_type_group_year": {
+    "n": 436,
+    "events": 23,
+    "auc": 0.379
+   },
+   "step3_plus_tags_speed": {
+    "n": 436,
+    "events": 23,
+    "auc": 0.43
+   },
+   "step3_plus_staff": {
+    "n": 436,
+    "events": 23,
+    "auc": 0.563
+   },
+   "step3_plus_comments_leaky": {
+    "n": 436,
+    "events": 23,
+    "auc": 0.639
+   }
+  },
+  "staff_pick": {
+   "picks_by_stage": {
+    "Approved": {
+     "n": 11,
+     "picks": 9,
+     "pct": 81.8
+    },
+    "Expired": {
+     "n": 27066,
+     "picks": 1160,
+     "pct": 4.3
+    },
+    "Gathering Support": {
+     "n": 4685,
+     "picks": 0,
+     "pct": 0.0
+    },
+    "In Review": {
+     "n": 195,
+     "picks": 78,
+     "pct": 40.0
+    },
+    "Not Approved": {
+     "n": 955,
+     "picks": 436,
+     "pct": 45.7
+    },
+    "On Shelves": {
+     "n": 67,
+     "picks": 34,
+     "pct": 50.7
+    }
+   },
+   "share_of_approved_onshelves": 55.1,
+   "share_of_expired": 4.2,
+   "cohort_r100": {
+    "staff": 100.0,
+    "non_staff": 76.3,
+    "n_staff": 488
+   },
+   "cohort_r1k": {
+    "staff": 94.9,
+    "non_staff": 20.7,
+    "n_staff": 488
+   },
+   "cohort_r5k": {
+    "staff": 57.8,
+    "non_staff": 4.2,
+    "n_staff": 488
+   },
+   "cohort_r10k": {
+    "staff": 50.0,
+    "non_staff": 3.6,
+    "n_staff": 488
+   },
+   "dated_picks": 1387,
+   "picks_total": 1717,
+   "timing_days": {
+    "submission": {
+     "n": 1387,
+     "median": 48.0,
+     "share_before": 0.0
+    },
+    "reached_100": {
+     "n": 1385,
+     "median": 45.0,
+     "share_before": 0.6
+    },
+    "reached_1k": {
+     "n": 1237,
+     "median": 4.0,
+     "share_before": 43.1
+    },
+    "reached_5k": {
+     "n": 641,
+     "median": -51.0,
+     "share_before": 86.1
+    },
+    "reached_10k": {
+     "n": 514,
+     "median": -176.0,
+     "share_before": 99.6
+    }
+   },
+   "approval_pooled": {
+    "picked": {
+     "k": 43,
+     "n": 479,
+     "rate": 9.0
+    },
+    "not_picked": {
+     "k": 35,
+     "n": 548,
+     "rate": 6.4
+    },
+    "fisher_p": 0.126
+   },
+   "era_adjusted_approval": {
+    "n": 1027,
+    "events": 78,
+    "staff_type": {
+     "Si": {
+      "OR": 1.69,
+      "ci": [
+       1.02,
+       2.79
+      ],
+      "p": 0.042
+     },
+     "tp": {
+      "OR": 0.95,
+      "ci": [
+       0.58,
+       1.58
+      ],
+      "p": 0.857
+     }
+    },
+    "staff_type_comments": {
+     "Si": {
+      "OR": 1.63,
+      "ci": [
+       0.98,
+       2.71
+      ],
+      "p": 0.061
+     },
+     "tp": {
+      "OR": 0.96,
+      "ci": [
+       0.58,
+       1.59
+      ],
+      "p": 0.878
+     },
+     "lc": {
+      "OR": 1.11,
+      "ci": [
+       0.86,
+       1.44
+      ],
+      "p": 0.427
+     }
+    },
+    "comments_only": {
+     "lc": {
+      "OR": 1.16,
+      "ci": [
+       0.9,
+       1.49
+      ],
+      "p": 0.252
+     }
+    }
+   },
+   "approval_by_era": {
+    "le2015": {
+     "picked": 13.0,
+     "not_picked": 24.6,
+     "n_picked": 23,
+     "n_not": 65
+    },
+    "y16_19": {
+     "picked": 16.0,
+     "not_picked": 12.2,
+     "n_picked": 75,
+     "n_not": 49
+    },
+    "y20_22": {
+     "picked": 8.5,
+     "not_picked": 4.4,
+     "n_picked": 142,
+     "n_not": 229
+    },
+    "y23p": {
+     "picked": 6.7,
+     "not_picked": 1.5,
+     "n_picked": 239,
+     "n_not": 205
+    }
+   },
+   "speed_adjusted_reach_effect": {
+    "r5k": {
+     "pp": 26.5,
+     "perm_p": 0.0005,
+     "n": 1743
+    },
+    "r10k": {
+     "pp": 23.2,
+     "perm_p": 0.0005,
+     "n": 1743
+    }
+   },
+   "picked_before_reaching_1k": 219
+  },
+  "tags": {
+   "reach_by_tag_bin": {
+    "1-2": {
+     "n": 157,
+     "r100": 46.5,
+     "r1k": 7.6,
+     "r5k": 0.6,
+     "r10k": 0.6
+    },
+    "3-4": {
+     "n": 437,
+     "r100": 53.3,
+     "r1k": 8.5,
+     "r5k": 1.6,
+     "r10k": 1.6
+    },
+    "5-6": {
+     "n": 768,
+     "r100": 65.9,
+     "r1k": 13.9,
+     "r5k": 3.3,
+     "r10k": 2.7
+    },
+    "7-8": {
+     "n": 948,
+     "r100": 74.6,
+     "r1k": 18.4,
+     "r5k": 5.9,
+     "r10k": 4.5
+    },
+    "9": {
+     "n": 611,
+     "r100": 78.2,
+     "r1k": 28.2,
+     "r5k": 9.7,
+     "r10k": 8.0
+    },
+    "10": {
+     "n": 3761,
+     "r100": 85.5,
+     "r1k": 33.0,
+     "r5k": 10.5,
+     "r10k": 9.2
+    }
+   },
+   "year_adjusted_9plus_vs_fewer_pp": {
+    "r100": 18.9,
+    "r1k": 18.0,
+    "r10k": 6.0
+   },
+   "reviewed_2020plus": {
+    "approved_mean": 9.6,
+    "not_mean": 9.3,
+    "n_approved": 41,
+    "n_not": 774,
+    "mw_p": 0.191
+   }
+  },
+  "comments": {
+   "spearman_comments_supporters": {
+    "rho": 0.84,
+    "n": 6686
+   },
+   "by_band": {
+    "<100": {
+     "n": 1470,
+     "mean": 19.0,
+     "median": 16.0
+    },
+    "100-999": {
+     "n": 3473,
+     "mean": 54.0,
+     "median": 46.0
+    },
+    "1k-4,999": {
+     "n": 1199,
+     "mean": 133.0,
+     "median": 117.0
+    },
+    "5k-9,999": {
+     "n": 77,
+     "mean": 303.0,
+     "median": 264.0
+    },
+    "10k": {
+     "n": 467,
+     "mean": 504.0,
+     "median": 457.0
+    }
+   },
+   "approved_vs_not_cohort": {
+    "n_approved": 23,
+    "n_not": 413,
+    "median_approved": 598.0,
+    "median_not": 457.0,
+    "mw_p": 0.0022,
+    "auc": 0.69
+   }
+  }
+ },
+ "beat7": {
+  "as_at": "25 Oct 2026 page pull (listings 12-13 Oct); filter cross-check 28 Sep",
+  "status_counts": {
+   "Expired": 27128,
+   "Still gathering": 4584,
+   "Not approved": 955,
+   "In LEGO Review": 195,
+   "On shelves": 67,
+   "10K reached, awaiting review": 39,
+   "Approved, awaiting release": 11
+  },
+  "still_gathering_by_current_tier": {
+   "100-999": 2653,
+   "1000-4999": 1699,
+   "5000-9999": 181,
+   "<100": 51
+  },
+  "still_gathering_by_listing_tier": {
+   "0-999": 2704,
+   "1000-4999": 1699,
+   "5000-9999": 181
+  },
+  "gathering_next_milestone": {
+   "n": 4584,
+   "close_90pct": 164,
+   "close_75pct": 585,
+   "by_tier": {
+    "0-999": {
+     "n": 2704,
+     "within_90pct": 111,
+     "median_days_left": 256.0
+    },
+    "1000-4999": {
+     "n": 1699,
+     "within_90pct": 39,
+     "median_days_left": 342.0
+    },
+    "5000-9999": {
+     "n": 181,
+     "within_90pct": 14,
+     "median_days_left": 435.0
+    }
+   },
+   "expiring_within_30_days": 140,
+   "expiring_within_90_days": 587
+  },
+  "gathering_5000_9999_top": [
+   {
+    "sup": 9432,
+    "days_left": 361.0
+   },
+   {
+    "sup": 9381,
+    "days_left": 183.0
+   },
+   {
+    "sup": 9380,
+    "days_left": 78.0
+   },
+   {
+    "sup": 9363,
+    "days_left": 56.0
+   },
+   {
+    "sup": 9341,
+    "days_left": 482.0
+   },
+   {
+    "sup": 9312,
+    "days_left": 218.0
+   },
+   {
+    "sup": 9276,
+    "days_left": 490.0
+   },
+   {
+    "sup": 9274,
+    "days_left": 518.0
+   },
+   {
+    "sup": 9273,
+    "days_left": 42.0
+   },
+   {
+    "sup": 9187,
+    "days_left": 333.0
+   },
+   {
+    "sup": 9125,
+    "days_left": 575.0
+   },
+   {
+    "sup": 9068,
+    "days_left": 313.0
+   },
+   {
+    "sup": 9045,
+    "days_left": 666.0
+   },
+   {
+    "sup": 9040,
+    "days_left": 369.0
+   },
+   {
+    "sup": 8981,
+    "days_left": 330.0
+   }
+  ],
+  "in_review": {
+   "n": 195,
+   "n_with_10k_date": 195,
+   "median_days_since_10k": 181.0,
+   "max_days": 581.0,
+   "over_250_days": 47,
+   "over_467_days": 2
+  },
+  "10k_awaiting_review": {
+   "n": 39,
+   "n_with_10k_date": 31,
+   "median_days_since_10k": 31.0
+  },
+  "reached_10k_by_year": {
+   "2011": 1,
+   "2012": 8,
+   "2013": 15,
+   "2014": 19,
+   "2015": 19,
+   "2016": 33,
+   "2017": 20,
+   "2018": 19,
+   "2019": 24,
+   "2020": 76,
+   "2021": 109,
+   "2022": 120,
+   "2023": 151,
+   "2024": 135,
+   "2025": 271,
+   "2026": 230
+  },
+  "review_results_by_year": {
+   "2012": {
+    "not_approved": 3,
+    "approved": 1,
+    "total": 4
+   },
+   "2013": {
+    "not_approved": 7,
+    "approved": 0,
+    "total": 7
+   },
+   "2014": {
+    "not_approved": 10,
+    "approved": 0,
+    "total": 10
+   },
+   "2015": {
+    "not_approved": 20,
+    "approved": 0,
+    "total": 20
+   },
+   "2016": {
+    "not_approved": 17,
+    "approved": 5,
+    "total": 22
+   },
+   "2017": {
+    "not_approved": 27,
+    "approved": 4,
+    "total": 31
+   },
+   "2018": {
+    "not_approved": 14,
+    "approved": 3,
+    "total": 17
+   },
+   "2019": {
+    "not_approved": 12,
+    "approved": 6,
+    "total": 18
+   },
+   "2020": {
+    "not_approved": 37,
+    "approved": 6,
+    "total": 43
+   },
+   "2021": {
+    "not_approved": 99,
+    "approved": 5,
+    "total": 104
+   },
+   "2022": {
+    "not_approved": 89,
+    "approved": 7,
+    "total": 96
+   },
+   "2023": {
+    "not_approved": 145,
+    "approved": 6,
+    "total": 151
+   },
+   "2024": {
+    "not_approved": 128,
+    "approved": 6,
+    "total": 134
+   },
+   "2025": {
+    "not_approved": 130,
+    "approved": 10,
+    "total": 140
+   },
+   "2026": {
+    "not_approved": 205,
+    "approved": 3,
+    "total": 208
+   }
+  },
+  "approved_awaiting_release": {
+   "n": 11,
+   "review_dates": [
+    "2025-06-17",
+    "2025-10-31",
+    "2025-10-31",
+    "2025-10-31",
+    "2026-07-14",
+    "2026-07-14",
+    "2026-07-14"
+   ]
+  },
+  "tier_by_status": {
+   "100-999": {
+    "10K reached, awaiting review": 0,
+    "Approved, awaiting release": 0,
+    "Expired": 11669,
+    "In LEGO Review": 0,
+    "Not approved": 0,
+    "On shelves": 0,
+    "Still gathering": 2653
+   },
+   "1000-4999": {
+    "10K reached, awaiting review": 0,
+    "Approved, awaiting release": 0,
+    "Expired": 2723,
+    "In LEGO Review": 0,
+    "Not approved": 0,
+    "On shelves": 0,
+    "Still gathering": 1699
+   },
+   "10000+": {
+    "10K reached, awaiting review": 39,
+    "Approved, awaiting release": 11,
+    "Expired": 0,
+    "In LEGO Review": 195,
+    "Not approved": 955,
+    "On shelves": 67,
+    "Still gathering": 0
+   },
+   "5000-9999": {
+    "10K reached, awaiting review": 0,
+    "Approved, awaiting release": 0,
+    "Expired": 174,
+    "In LEGO Review": 0,
+    "Not approved": 0,
+    "On shelves": 0,
+    "Still gathering": 181
+   },
+   "<100": {
+    "10K reached, awaiting review": 0,
+    "Approved, awaiting release": 0,
+    "Expired": 12562,
+    "In LEGO Review": 0,
+    "Not approved": 0,
+    "On shelves": 0,
+    "Still gathering": 51
+   }
+  }
+ },
+ "beat8": {
+  "base": {
+   "rows_in_workbook": 33506,
+   "archived_excluded": 527,
+   "base": 32979,
+   "status": {
+    "Expired": 27128,
+    "Still gathering": 4584,
+    "Not approved": 955,
+    "In LEGO Review": 195,
+    "On shelves": 67,
+    "10K reached, awaiting review": 39,
+    "Approved, awaiting release": 11
+   }
+  },
+  "cohort": {
+   "n": 6686,
+   "reached_10k": 467,
+   "dropped_gathering_in_window": 0,
+   "funnel": {
+    "r100": [
+     5216,
+     78.0
+    ],
+    "r1k": [
+     1743,
+     26.1
+    ],
+    "r5k": [
+     544,
+     8.1
+    ],
+    "r10k": [
+     467,
+     7.0
+    ]
+   }
+  },
+  "milestone_date_coverage_by_year": {
+   "2014": {
+    "n": 1718,
+    "d100_pct": 0.0,
+    "d1k_pct": 4.1
+   },
+   "2015": {
+    "n": 1712,
+    "d100_pct": 12.3,
+    "d1k_pct": 5.5
+   },
+   "2016": {
+    "n": 1912,
+    "d100_pct": 38.0,
+    "d1k_pct": 6.9
+   },
+   "2017": {
+    "n": 1916,
+    "d100_pct": 34.8,
+    "d1k_pct": 6.5
+   },
+   "2018": {
+    "n": 1648,
+    "d100_pct": 33.9,
+    "d1k_pct": 7.6
+   },
+   "2019": {
+    "n": 1758,
+    "d100_pct": 42.2,
+    "d1k_pct": 13.7
+   },
+   "2020": {
+    "n": 3405,
+    "d100_pct": 60.8,
+    "d1k_pct": 13.2
+   },
+   "2021": {
+    "n": 2442,
+    "d100_pct": 70.8,
+    "d1k_pct": 21.8
+   },
+   "2022": {
+    "n": 2430,
+    "d100_pct": 73.8,
+    "d1k_pct": 23.5
+   },
+   "2023": {
+    "n": 2087,
+    "d100_pct": 80.6,
+    "d1k_pct": 26.5
+   },
+   "2024": {
+    "n": 2315,
+    "d100_pct": 82.2,
+    "d1k_pct": 30.1
+   },
+   "2025": {
+    "n": 1468,
+    "d100_pct": 87.7,
+    "d1k_pct": 22.5
+   },
+   "2026": {
+    "n": 116,
+    "d100_pct": 50.9,
+    "d1k_pct": 50.9
+   }
+  },
+  "page_data_coverage_pct": {
+   "supporters": 100.0,
+   "tags": 99.9,
+   "comments": 100.0
+  },
+  "type_source_expired": {
+   "Sheet (listing)": 10787,
+   "Listing API (type filter)": 16278,
+   "Not found in listing API - still unknown": 528
+  },
+  "label_quality_from_handoff": {
+   "model_cv_accuracy_overall_pct": 48.5,
+   "model_cv_accuracy_conf_0_8_plus_pct": 77,
+   "gathering_label_agreement_pct": 52.5,
+   "success_stage_labels": "human-confirmed",
+   "expired_human_or_conf_0_7_plus_pct": 55
+  },
+  "tests_note": "about 20 tests run across Beats 4 to 6; p-values near 0.05 are suggestive only"
+ }
+}

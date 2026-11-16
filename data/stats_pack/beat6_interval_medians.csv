@@ -1,0 +1,26 @@
+interval,outcome,n,median,q25,q75
+Submit to 100,10K awaiting review,39,1.0,1.0,1.0
+Submit to 100,Approved/On Shelves,30,1.0,1.0,2.0
+Submit to 100,Expired,6617,6.0,3.0,16.0
+Submit to 100,In Review,195,1.0,1.0,2.0
+Submit to 100,Not Approved,615,1.0,1.0,2.0
+100 to 1k,10K awaiting review,39,4.0,2.0,12.5
+100 to 1k,Approved/On Shelves,30,9.0,5.5,16.0
+100 to 1k,Expired,1623,100.0,30.0,264.0
+100 to 1k,In Review,195,8.0,3.0,18.5
+100 to 1k,Not Approved,615,9.0,4.0,14.0
+1k to 5k,10K awaiting review,39,88.0,46.0,226.5
+1k to 5k,Approved/On Shelves,30,45.0,26.5,77.0
+1k to 5k,Expired,82,451.5,369.25,548.75
+1k to 5k,In Review,195,118.0,38.0,229.0
+1k to 5k,Not Approved,615,43.0,21.5,102.5
+5k to 10K,10K awaiting review,31,152.0,70.0,234.5
+5k to 10K,Approved/On Shelves,30,114.0,27.75,332.0
+5k to 10K,In Review,195,188.0,108.5,255.5
+5k to 10K,Not Approved,615,90.0,30.5,239.0
+Submit to 10K,10K awaiting review,31,275.0,129.5,456.0
+Submit to 10K,Approved/On Shelves,30,179.5,59.75,530.5
+Submit to 10K,In Review,195,332.0,175.0,550.0
+Submit to 10K,Not Approved,615,159.0,63.0,406.5
+10K to review result,Approved/On Shelves,26,249.0,220.25,316.5
+10K to review result,Not Approved,610,262.0,228.0,290.0

@@ -1,0 +1,24 @@
+/* Design tokens. Two palettes and four type pairings are live while the
+   style is being chosen; the losers get deleted once Tina picks. */
+:root{
+  --hand:'Caveat','Bradley Hand','Segoe Print',cursive;
+  --maxw:1320px;
+}
+/* ---- palettes ---- */
+body[data-palette="toybox"]{
+  --page:#F4F1EA; --plate:#E9E4D8; --stud-off:#DDD7C9; --stud-off-ring:#CFC8B8;
+  --ink:#1F1F1F; --ink-2:#55524B; --ink-3:#8A867C; --rule:#D8D2C4;
+  --blue:#2F6FB7; --red:#D1493F; --yellow:#DDA920; --green:#2E8B62; --orange:#E07B39;
+}
+body[data-palette="muted"]{
+  --page:#EFE9DD; --plate:#E4DDCE; --stud-off:#D8D0BF; --stud-off-ring:#C9C0AD;
+  --ink:#26241F; --ink-2:#5A564D; --ink-3:#8C877B; --rule:#D3CBBA;
+  --blue:#3A6A99; --red:#BF5140; --yellow:#D2A038; --green:#4E9272; --orange:#C9814F;
+}
+/* chart series: fixed order, validated for colour-blind separation */
+body{ --s1:var(--blue); --s2:var(--red); --s3:var(--yellow); --s4:var(--green); }
+/* ---- type pairings ---- */
+body[data-type="rounded"]{ --display:'Fredoka',system-ui,sans-serif; --display-w:600; --body:'Figtree',system-ui,sans-serif; --track:-0.01em; }
+body[data-type="grotesque"]{ --display:'Bricolage Grotesque',system-ui,sans-serif; --display-w:700; --body:'Source Sans 3',system-ui,sans-serif; --track:-0.025em; }
+body[data-type="editorial"]{ --display:'Fraunces',Georgia,serif; --display-w:700; --body:'Figtree',system-ui,sans-serif; --track:-0.02em; }
+body[data-type="manual"]{ --display:'Space Mono',ui-monospace,monospace; --display-w:700; --body:'IBM Plex Sans',system-ui,sans-serif; --track:-0.04em; }

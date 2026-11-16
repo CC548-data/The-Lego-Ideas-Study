@@ -1,0 +1,39 @@
+.h1 svg.viz{width:100%;height:auto;max-height:calc(100vh - 110px);display:block;overflow:visible}
+.h1 .view{transition:opacity .5s}
+.h1 .view.off{opacity:0;pointer-events:none}
+.stud .tile{fill:var(--stud-off);transition:fill .35s var(--d,0ms)}
+.stud .knob{fill:var(--stud-off);stroke:var(--stud-off-ring);stroke-width:.6;transition:fill .35s var(--d,0ms),stroke .35s var(--d,0ms)}
+.stud.lit.s1 .tile{fill:var(--s1)} .stud.lit.s2 .tile{fill:var(--s2)}
+.stud.lit.s1 .knob{fill:color-mix(in srgb,var(--s1) 86%,#fff);stroke:color-mix(in srgb,var(--s1) 72%,#000)}
+.stud.lit.s2 .knob{fill:color-mix(in srgb,var(--s2) 86%,#fff);stroke:color-mix(in srgb,var(--s2) 72%,#000)}
+.h1 .plate{fill:var(--plate);stroke:var(--rule);stroke-width:.8}
+.h1 .hit{fill:transparent;cursor:default}
+.h1 .hit:hover{stroke:var(--ink);stroke-width:1.2}
+.h1 text{fill:var(--ink);font-family:var(--body)}
+.h1 .colhead{font-size:9.5px;font-weight:600;text-anchor:middle;fill:var(--ink-2)}
+.h1 .rowlab{font-family:var(--hand);font-size:15px;font-weight:600}
+.h1 .pct{font-family:var(--display);font-weight:var(--display-w);font-size:13px;text-anchor:middle;opacity:0;transition:opacity .4s .25s;font-variant-numeric:tabular-nums}
+.h1 .pct.on{opacity:1}
+.h1 .g2lab{font-size:10.5px;font-weight:600;text-anchor:end;fill:var(--ink-2)}
+
+.checklist{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.checklist li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;color:var(--ink-3)}
+.checklist li.active{color:var(--ink)}
+.checklist .dot{width:30px;height:30px;border-radius:5px;border:1.5px solid currentColor;display:grid;place-items:center;font:600 14px/1 var(--body);position:relative}
+.checklist .dot::after{content:'';position:absolute;inset:6px;border-radius:50%;border:1.5px solid currentColor;opacity:.5}
+.checklist li.active .dot{background:var(--yellow);border-color:var(--ink)}
+.checklist b{font-family:var(--display);font-weight:var(--display-w);font-size:19px;letter-spacing:var(--track);display:block;line-height:1.15}
+.checklist span{font-size:14.5px;line-height:1.35;display:block}
+.guide{display:flex;align-items:flex-end;gap:10px}
+.guide .hand{padding-bottom:6px}
+
+.stamps{display:flex;flex-direction:column;gap:12px}
+.stamp{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;border:1.5px solid var(--ink);background:var(--page);padding:12px 14px;box-shadow:4px 4px 0 var(--ink)}
+.stamp svg{width:44px;height:44px}
+.stamp b{font-family:var(--display);font-weight:var(--display-w);font-size:22px;letter-spacing:var(--track);display:block;line-height:1.1}
+.stamp .kicker{font-size:11px}
+@media (max-width:899px){
+  .h1 svg.viz{max-height:calc(54svh - 70px)}
+  .checklist b{font-size:16px}.checklist span{font-size:13px}.checklist{gap:7px}
+  .stamp b{font-size:18px}
+}
