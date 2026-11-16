@@ -1,32 +1,27 @@
 import '@fontsource/fredoka/latin-600.css';
 import '@fontsource/figtree/latin-400.css';
 import '@fontsource/figtree/latin-600.css';
-import '@fontsource/bricolage-grotesque/latin-700.css';
-import '@fontsource/source-sans-3/latin-400.css';
-import '@fontsource/source-sans-3/latin-600.css';
-import '@fontsource/fraunces/latin-700.css';
-import '@fontsource/space-mono/latin-700.css';
-import '@fontsource/ibm-plex-sans/latin-400.css';
-import '@fontsource/ibm-plex-sans/latin-600.css';
 import '@fontsource/caveat/latin-600.css';
 import './styles/tokens.css';
 import './styles/base.css';
-import './sections/h1.css';
-import { picker } from './ui/picker.js';
-import { hero } from '../content/story.js';
-import { mountH1 } from './sections/h1-famous-name.js';
+
+// Each folder in src/sections/ exports { id, mount(app) }. ORDER is the story order;
+// a section that does not exist yet is skipped. Add ?only=<id> to the URL to mount one.
+const ORDER = ['hero', 'intro', 'history', 'funnel', 'guide', 'gates', 'h1', 'h2', 'h3', 'h4', 'h5', 'scorecard', 'now', 'close', 'methods'];
+const mods = import.meta.glob('./sections/*/index.js', { eager: true });
+const byId = {};
+for (const k in mods) byId[mods[k].id] = mods[k];
 
 const app = document.getElementById('app');
-picker();
+const only = new URLSearchParams(location.search).get('only');
+for (const id of ORDER) {
+  if (only && !only.split(',').includes(id)) continue;
+  if (byId[id]) byId[id].mount(app);
+}
 
-const cls = (b) => (b.src === 'placeholder' ? 'ph' : '');
-const head = document.createElement('header');
-head.className = 'hero wrap';
-head.innerHTML = `
-  <p class="kicker">Style check · one section of the story</p>
-  <h1 class="${cls(hero.title)}">${hero.title.text}</h1>
-  <p class="sub ${cls(hero.sub)}">${hero.sub.text}</p>
-  <p class="hand">scroll to test hunch no. 1 ↓</p>`;
-app.appendChild(head);
-
-mountH1(app);
+// Draft markers on/off (outlines placeholder copy).
+const btn = document.createElement('button');
+btn.id = 'draft-toggle'; btn.type = 'button';
+const sync = () => { btn.textContent = 'Draft markers: ' + document.body.dataset.draft; };
+btn.onclick = () => { document.body.dataset.draft = document.body.dataset.draft === 'on' ? 'off' : 'on'; sync(); };
+sync(); document.body.appendChild(btn);

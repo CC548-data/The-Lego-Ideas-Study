@@ -1,10 +1,10 @@
 // Hypothesis 1: A famous name helps. Tested at Gate 1 (the crowd) and Gate 2 (LEGO Review).
-import d48 from '../../data/stats_pack/beats_4_8_numbers.json';
-import { h1 as C, hypotheses } from '../../content/story.js';
-import { svgEl, stud, rng } from '../lib/brick.js';
-import { scrolly } from '../lib/scrolly.js';
-import { tip } from '../lib/tip.js';
-import { detective } from '../lib/figures.js';
+import './h1.css';
+import d48 from '../../../data/stats_pack/beats_4_8_numbers.json';
+import { h1 as C, hypotheses } from '../../../content/story.js';
+import { svgEl, stud, rng } from '../../lib/brick.js';
+import { scrolly } from '../../lib/scrolly.js';
+import { tip } from '../../lib/tip.js';
 
 const B = d48.beat4;
 const TYPES = [['Original', 's1', 'Original ideas'], ['Third-party IP', 's2', "Third-party IP (someone else's name)"]];
@@ -12,18 +12,16 @@ const MILES = [['r100', '100'], ['r1k', '1,000'], ['r5k', '5,000'], ['r10k', '10
 const t = (b, tag = 'p', cls = '') => `<${tag} class="${cls} ${b.src === 'placeholder' ? 'ph' : ''}">${b.text}</${tag}>`;
 const pct = (v) => v.toFixed(1) + '%';
 
-export function mountH1(app) {
+export const id = 'h1';
+export function mount(app) {
   const g1 = B.gate1_cohort, g2 = B.gate2_approval_among_decided;
   const sec = document.createElement('section');
-  sec.className = 'h1 scrolly wrap';
+  sec.id = 'h1'; sec.dataset.hunch = '1'; sec.className = 'h1 scrolly wrap';
   const pair = (a, b, note) => `<div class="pair">
       <div class="num">${a}<small><i class="sw" style="background:var(--s1)"></i>Original</small></div>
       <div class="num">${b}<small><i class="sw" style="background:var(--s2)"></i>Third-party IP</small></div>
     </div>${note}`;
   const steps = [
-    `<p class="kicker">Five hunches to test</p>
-     <ol class="checklist">${hypotheses.map((h) => `<li class="${h.n === 1 ? 'active' : ''}"><i class="dot">${h.n}</i><div><b>${h.title}</b><span>${h.line}</span></div></li>`).join('')}</ol>
-     <div class="guide" id="guide"><p class="hand">"I have a few ideas<br>that need testing"</p></div>`,
     `<p class="kicker">Hunch 1 of 5</p><h2>${hypotheses[0].title}</h2><p>${hypotheses[0].line}</p>
      ${t(C.gate1Kicker, 'p', 'kicker')}${t(C.gate1Q, 'h3')}${t(C.cohort, 'p', 'cap')}`,
     pair(pct(g1.Original.r100.rate), pct(g1['Third-party IP'].r100.rate), t(C.m100)),
@@ -37,7 +35,6 @@ export function mountH1(app) {
   sec.innerHTML = `<div class="stage"></div>
     <div class="steps">${steps.map((s) => `<div class="step"><div class="card">${s}</div></div>`).join('')}</div>`;
   app.appendChild(sec);
-  sec.querySelector('#guide').prepend(detective(84));
 
   // ---------- visual ----------
   const P = 10, W = 448, H = 314;
@@ -98,9 +95,9 @@ export function mountH1(app) {
 
   const light = (list, on) => list.forEach((s) => { s.classList.toggle('lit', on); s.classList.toggle(s.dataset.on, on); });
   scrolly(sec, (i) => {
-    const lit = [0, 0, 1, 2, 4, 4, 4][i]; // how many milestone columns are filled
+    const lit = [0, 1, 2, 4, 4, 4][i]; // how many milestone columns are filled
     cols.forEach((c, m) => { light(c.studs, m < lit); c.pcts.forEach((p) => p.classList.toggle('on', m < lit)); });
-    const gate2 = i >= 5;
+    const gate2 = i >= 4;
     v1.classList.toggle('off', gate2); v2.classList.toggle('off', !gate2);
     light(g2studs, gate2);
   });
