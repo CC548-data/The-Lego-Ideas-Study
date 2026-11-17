@@ -513,7 +513,7 @@ function buildTexture(){
 function paintTexture(cam){
   var pt=texCv.pt;
   ctx.setTransform(DPR,0,0,DPR,0,0);
-  ctx.drawImage(texCv.c,visL-pt,-(cam%pt)-pt,texCv.w,texCv.h);
+  
 }
 var hover=null,dirty=true,ds=0,lastDs=-1,lastSY=-1,stable=false,stats={n:0,sum:0,max:0};
 var STOPS=[];

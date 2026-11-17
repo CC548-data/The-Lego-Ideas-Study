@@ -32,6 +32,8 @@ rep('T=1.7*H;CODA=1.2*H;', 'T=PACE.T*H;CODA=PACE.CODA*H;');
 rep('Math.exp(-dt/130)', 'Math.exp(-dt/PACE.DAMP)');
 // 6. the site's handwritten font first
 rep(`var HAND='"Bradley Hand"`, `var HAND='"Caveat","Bradley Hand"`);
+// 8. no background of its own: the page's stud pattern shows through the transparent canvas
+rep('ctx.drawImage(texCv.c,visL-pt,-(cam%pt)-pt,texCv.w,texCv.h);', '');
 // 7. test hooks get their own name
 rep('window.__proto=', 'window.__funnel=');
 
