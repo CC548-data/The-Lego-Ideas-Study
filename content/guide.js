@@ -5,6 +5,8 @@ export const guide = {
   blendIn: { src: 'tina', text: 'but first we need to blend in' },
   machineName: { src: 'tina', text: 'LEGOtron 3000' },
   ideas: { src: 'tina', text: 'I have a few ideas that need testing' },
+  howHead: { src: 'tina', text: 'Choose a companion to come along with you' },
+  how: { src: 'placeholder', text: 'Drop the last brick into the machine to see who comes out. Not the one for you? Try again.' },
   drop: { src: 'placeholder', text: 'Drop it in' },
   again: { src: 'placeholder', text: 'Try again' },
   caption: { src: 'placeholder', text: 'Your guide: the {name}' },

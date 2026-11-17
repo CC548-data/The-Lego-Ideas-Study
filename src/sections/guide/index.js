@@ -25,6 +25,7 @@ export function mount(app) {
     <div class="part machine-part">
       <div class="says"><span class="detective-slot"></span>${t(C.blendIn, 'p', 'hand')}</div>
       <div class="scene-wrap"><div class="scene-slot"></div></div>
+      <div class="how">${t(C.howHead, 'h3')}${t(C.how, 'p')}</div>
       <div class="controls">
         <button type="button" class="btn drop">${C.drop.text}</button>
         <button type="button" class="btn alt again" disabled>${C.again.text}</button>
