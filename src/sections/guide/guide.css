@@ -50,3 +50,6 @@
   .sec-guide .machine-part>.status{grid-column:2;grid-row:4;align-self:start;text-align:left}
 }
 @media (max-width:899px){.sec-guide .machine-part>.how{order:-1}.sec-guide .machine-part>.says{order:-2}}
+/* the "blend in" line: detective stands on the right, facing back towards the list, speech to the left of it */
+.sec-guide .machine-part>.says{flex-direction:row-reverse;justify-content:flex-start;text-align:right}
+.sec-guide .machine-part>.says svg{transform:scaleX(-1)}
