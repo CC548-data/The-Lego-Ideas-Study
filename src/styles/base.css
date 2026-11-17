@@ -113,3 +113,8 @@ body[data-draft="off"] #draft-toggle::after{content:''}
 
 /* A note Tina asks to show on the page: small text with the yellow accent bar. Use class="note". */
 .note{display:block;font:600 13px/1.4 var(--body);color:var(--ink-2);border-left:3px solid var(--hi);padding:2px 0 2px 10px;margin-top:8px;max-width:34em}
+
+/* emphasis: yellow underline accent, and a colour-differentiated phrase */
+.accent{background:linear-gradient(var(--hi),var(--hi)) no-repeat 0 90%/100% .28em;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .04em}
+.pop{color:var(--blue)}
+.statement{font-family:var(--display);font-weight:var(--display-w);letter-spacing:var(--track);font-size:clamp(28px,4.2vw,60px);line-height:1.2;text-align:center;text-wrap:balance;max-width:20ch;margin:0 auto}

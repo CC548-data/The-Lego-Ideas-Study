@@ -10,15 +10,21 @@ export const id = 'guide';
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Display-only emphasis on two phrases of Tina's sentence (wording untouched in content/guide.js):
+// the yellow underline accent on the first, a colour change on the question.
+const EMPH = [['Lego fans are in no shortage of imagination and creativity, the competition is fierce', 'accent'],
+  ['are there elements that increase the likelihood of being one of the chosen ones?', 'pop']];
+const emph = (html) => EMPH.reduce((h, [phrase, cls]) => h.replace(phrase, `<span class="${cls}">${phrase}</span>`), html);
+
 export function mount(app) {
   const sec = makeSection(app, { id, html: `
     <div class="prose">
-      ${t(C.read1, 'p', 'big')}
+      ${emph(t(C.read1, 'p', 'big'))}
       ${t(C.read2, 'p', 'big')}
     </div>
     <div class="part machine-part">
       <div class="says"><span class="detective-slot"></span>${t(C.blendIn, 'p', 'hand')}</div>
-      <div class="scene-wrap"><div class="scene-slot"></div>${t(C.machineName, 'p', 'mname')}</div>
+      <div class="scene-wrap"><div class="scene-slot"></div></div>
       <div class="controls">
         <button type="button" class="btn drop">${C.drop.text}</button>
         <button type="button" class="btn alt again" disabled>${C.again.text}</button>
@@ -38,7 +44,7 @@ export function mount(app) {
   const svg = svgEl('svg', { class: 'scene', viewBox: '0 0 310 130', role: 'img', 'aria-label': 'A brick-built machine with a hopper on top and a chute on the side. One brick waits on the ground beside it.' }, null);
   sec.querySelector('.scene-slot').appendChild(svg);
   svgEl('rect', { class: 'ground', x: 0, y: 116, width: 310, height: 8, rx: 2 }, svg);
-  const mach = machine(110); mach.setAttribute('x', 70); mach.setAttribute('y', 8);
+  const mach = machine(110, C.machineName.text); mach.setAttribute('x', 70); mach.setAttribute('y', 8);
   svg.appendChild(mach);
   const shake = mach.querySelector('.m-shake');
   const mouth = [70 + 54, 8 + 8], start = [22, 104];

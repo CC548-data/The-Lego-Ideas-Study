@@ -2,6 +2,8 @@
 // The drawing code is generated from prototypes/i-cascade-piles.html by scripts/embed-funnel.mjs.
 import './funnel.css';
 import { initCascade } from './cascade.generated.js';
+import { lines, flagIndex } from '../../../content/funnel.js';
+import { notes } from '../intro/index.js';
 
 export const id = 'funnel';
 
@@ -22,4 +24,20 @@ export function mount(app) {
     <div class="fx-dwell"></div>`;
   app.appendChild(sec);
   initCascade(sec, PACE);
+
+  // Tina's v1.0 funnel copy, one paragraph per stop (stops 0 to 5). The zoom-out stop keeps the prototype's line.
+  // Display-only tidying: stage directions dropped, the "* excludes ..." footnote set small.
+  const pars = sec.querySelectorAll('.fx-txt .blk .par');
+  lines.slice(0, 6).forEach((l, i) => {
+    const p = pars[i]; if (!p) return;
+    p.innerHTML = notes(l).replace(/\*\s*(excludes[^<]*)$/, '<span class="fn">* $1</span>');
+    if (l.length > 300) p.classList.add('long');
+    if (i === flagIndex) p.classList.add('flag');
+  });
+
+  // Her closing line for the funnel: centred, with the yellow underline accent, straight after the cascade.
+  const close = document.createElement('section');
+  close.id = 'funnel-close'; close.className = 'sec-funnel-close wrap';
+  close.innerHTML = `<p class="statement"><span class="accent">${notes(lines[6])}</span></p>`;
+  app.appendChild(close);
 }

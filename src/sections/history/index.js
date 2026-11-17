@@ -106,16 +106,22 @@ export function mount(app) {
   // Moving average line (red): the average ideas a month for each period, from the stats pack.
   // It starts on 2011 to 2014 and steps to each later period as that period is revealed,
   // leaving a faint trail with the earlier averages.
-  const ERAS = [['2011-2014', '2011-01', '2014-12'], ['2015-2016', '2015-01', '2016-12'], ['2017-2019', '2017-01', '2019-12'],
-    ['2020-2021', '2020-01', '2021-12'], ['2022-Sep 2024', '2022-01', '2024-09'], ['Oct 2024-Sep 2026', '2024-10', B2.last_month]]
-    .map(([k, a, b]) => ({ k, x1: x(idx(a)), x2: x(idx(b)) + (W - L - R) / last, v: era(k) }));
+  // Periods of three calendar years each; the last one is whatever of 2026 the data holds.
+  // Each average is the mean of the monthly counts in that period.
+  const PERIODS = [];
+  for (let y0 = 2011; y0 <= +B2.last_month.slice(0, 4); y0 += 3) {
+    const a = `${y0}-01`, bWant = `${y0 + 2}-12`, b = bWant > B2.last_month ? B2.last_month : bWant;
+    const part = bWant > B2.last_month;
+    PERIODS.push([part ? (b.slice(0, 4) === String(y0) ? `${y0} (to ${label(b)})` : `${y0} to ${label(b)}`) : `${y0} to ${y0 + 2}`, a, b]);
+  }
+  const ERAS = PERIODS.map(([k, a, b]) => ({ k, x1: x(idx(a)), x2: x(idx(b)) + (W - L - R) / last, v: d3.mean(data.slice(idx(a), idx(b) + 1), (d) => d.n) }));
   const gTrail = svgEl('g', { class: 'avg-trail' }, svg);
   const trail = ERAS.map((e, n) => {
     const g = svgEl('g', { class: 'avg-era' }, gTrail);
     if (n) svgEl('line', { x1: e.x1, x2: e.x1, y1: y(ERAS[n - 1].v), y2: y(e.v), class: 'riser' }, g);
     svgEl('line', { x1: e.x1, x2: e.x2, y1: y(e.v), y2: y(e.v) }, g);
     svgEl('text', { class: 'avg-val', x: (e.x1 + e.x2) / 2, y: y(e.v) - 4, 'text-anchor': 'middle' }, g).textContent = Math.round(e.v);
-    hover(svgEl('rect', { class: 'hit', x: e.x1, y: y(e.v) - 7, width: e.x2 - e.x1, height: 14 }, g), `${e.k.replace('-', ' to ')}<br>average ${Math.round(e.v)} ideas a month`);
+    hover(svgEl('rect', { class: 'hit', x: e.x1, y: y(e.v) - 7, width: e.x2 - e.x1, height: 14 }, g), `${e.k}<br>average ${Math.round(e.v)} ideas a month`);
     return g;
   });
   const avgNow = svgEl('line', { class: 'avg-now', x1: 0, x2: 1, y1: 0, y2: 0, 'vector-effect': 'non-scaling-stroke' }, svg);
@@ -195,8 +201,8 @@ export function mount(app) {
   overlay.addEventListener('pointerleave', off);
 
   // ---------- steps ----------
-  const ERA_END = [2, 2, 3, 5, 5, 5]; // last period shown at each step
-  const R_END = [idx('2019-12'), idx('2019-12'), idx('2021-12'), last, last, last];
+  const ERA_END = [2, 2, 3, ERAS.length - 1, ERAS.length - 1, ERAS.length - 1]; // last period shown at each step
+  const R_END = [idx('2019-12'), idx('2019-12'), idx('2022-12'), last, last, last];
   start((i) => {
     reveal = R_END[i];
     clipRect.style.width = (R_END[i] >= last ? W : x(R_END[i]) + 2) + 'px';

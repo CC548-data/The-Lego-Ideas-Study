@@ -31,5 +31,5 @@ export const history = {
   ],
 
   note2020: { src: 'placeholder', text: 'Apr, May, Jun 2020' },
-  avgKey: { src: 'placeholder', text: 'Red line: average ideas a month in each period.' },
+  avgKey: { src: 'placeholder', text: 'Red line: average ideas a month over each three calendar years (2011 to 2013, 2014 to 2016 and so on). 2026 covers January to September only.' },
 };

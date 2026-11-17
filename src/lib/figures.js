@@ -95,7 +95,8 @@ export function person(size = 52, colour = 'var(--blue)') {
 
 // The contraption: hopper on top, chute on the right, a dial, and a blank nameplate (name is HTML text elsewhere).
 // Geometry (viewBox 0 0 130 110): hopper mouth centre (54,10); chute exit (124,92). Shaking part is g.m-shake.
-export function machine(size = 110) {
+// `name` (optional) is lettered on the nameplate in the page's display font.
+export function machine(size = 110, name = '') {
   const [s, g] = root(130, 110, size, 'Brick-built contraption with a hopper and a chute');
   brick(g, 14, 98, 12, 10, 'var(--ink-2)'); brick(g, 86, 98, 12, 10, 'var(--ink-2)');
   const m = svgEl('g', { class: 'm-shake' }, g);
@@ -105,7 +106,8 @@ export function machine(size = 110) {
   svgEl('rect', { x: 20, y: 10, width: 68, height: 2.5, fill: 'var(--ink)' }, m);   // dark mouth
   svgEl('circle', { cx: 28, cy: 74, r: 12, fill: 'var(--page)', stroke: 'var(--ink)', 'stroke-width': 1.5 }, m); // dial
   svgEl('line', { x1: 28, y1: 74, x2: 34, y2: 67, stroke: 'var(--ink)', 'stroke-width': 2, 'stroke-linecap': 'round' }, m);
-  brick(m, 48, 58, 52, 16, 'var(--plate)', 0);                                     // blank nameplate
+  brick(m, 48, 58, 52, 16, 'var(--page)', 0);                                      // nameplate
+  if (name) svgEl('text', { x: 74, y: 68.4, 'text-anchor': 'middle', 'font-size': 6.6, textLength: 46, lengthAdjust: 'spacingAndGlyphs', style: 'font-family:var(--display);font-weight:600;fill:var(--ink)' }, m).textContent = name;
   [['var(--red)', 50], ['var(--yellow)', 62], ['var(--green)', 74]].forEach(([c, x]) => svgEl('rect', { x, y: 82, width: 8, height: 8, fill: c, stroke: 'var(--ink)', 'stroke-width': 1.2 }, m));
   brick(m, 108, 74, 10, 6, 'var(--yellow)'); brick(m, 114, 80, 10, 6, 'var(--yellow)'); brick(m, 120, 86, 8, 6, 'var(--yellow)'); // chute steps
   return s;
