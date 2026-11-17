@@ -29,7 +29,7 @@ export const paras = [
 
 // Labels inside the intro visuals (placeholder).
 export const viz = {
-  redesigns: { src: 'placeholder', text: 'Major redesigns over fifty years. One brick = one redesign; dashed bricks show the upper estimate.' },
+  redesigns: { src: 'placeholder', text: 'Major redesigns over fifty years. One slab = one redesign; dashed slabs show the upper estimate.' },
   cols: ['Cars', 'Packaged goods', 'Electronics', 'The brick'],
   ranges: [[7, 10], [5, 7], [20, 25], [0, 0]], // from the paragraph above
   brick: { src: 'placeholder', text: 'same stud and tube since 1958' },

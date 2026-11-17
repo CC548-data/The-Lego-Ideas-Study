@@ -10,7 +10,9 @@ body[data-draft="on"] .note::before{content:'your note: ';text-transform:upperca
 .sec-intro .col.show{opacity:1}
 .sec-intro .cue{background:linear-gradient(var(--hi),var(--hi)) no-repeat 0 92%/0 .32em;transition:background-size .5s}
 .sec-intro .cue.hit{background-size:100% .32em}
-.sec-intro .maybe rect{stroke-dasharray:3 2.5;stroke:var(--ink-3)}
+.sec-intro rect.maybe{stroke-dasharray:3 2.5;stroke:var(--ink-3)}
+.sec-intro .cols{transform:translate(52px,0);transition:transform .6s}
+.sec-intro .cols.four{transform:none}
 .sec-intro .intro-val{font-size:12px;text-anchor:middle}
 .sec-intro .intro-mid{font-size:17px}
 .sec-intro .intro-big{font-size:44px}

@@ -25,22 +25,39 @@ export function mount(app) {
 
   // V0: redesign stacks. One side-on brick per redesign, solid to the low estimate, dashed to the high.
   const v0 = view();
-  const bh = 9, bw = 62, base = 262, fills = ['var(--blue)', 'var(--green)', 'var(--red)', 'var(--yellow)'];
+  const bh = 8.4, bw = 62, base = 244, fills = ['var(--blue)', 'var(--green)', 'var(--red)', 'var(--yellow)'];
+  // The three industries are drawn as plain slabs with their own icon: no studs until the brick is revealed.
+  // They sit centred; when the brick column arrives they slide left to make room.
   const colGs = [];
-  const v0root = v0;
+  const cols = svgEl('g', { class: 'cols' }, v0);
+  const ink = { stroke: 'var(--ink)', 'stroke-width': 1.2, 'stroke-linejoin': 'round' };
+  const ICONS = [
+    (g, cx, y, f) => { // car
+      svgEl('path', { d: `M${cx - 17} ${y + 15}v-6l5-1 4-6h12l5 6 5 1v6z`, fill: f, ...ink }, g);
+      svgEl('circle', { cx: cx - 9, cy: y + 16, r: 3.4, fill: 'var(--page)', ...ink }, g); svgEl('circle', { cx: cx + 9, cy: y + 16, r: 3.4, fill: 'var(--page)', ...ink }, g);
+    },
+    (g, cx, y, f) => { // carton
+      svgEl('path', { d: `M${cx - 9} ${y + 7}l4-5h10l4 5v13h-18z`, fill: f, ...ink }, g);
+      svgEl('path', { d: `M${cx - 9} ${y + 7}h18M${cx - 4} ${y + 12}h8`, fill: 'none', ...ink }, g);
+    },
+    (g, cx, y, f) => { // phone
+      svgEl('rect', { x: cx - 7, y: y + 1, width: 14, height: 20, rx: 2.5, fill: f, ...ink }, g);
+      svgEl('rect', { x: cx - 4.5, y: y + 4, width: 9, height: 11, fill: 'var(--page)', stroke: 'var(--ink)', 'stroke-width': 0.8 }, g);
+    },
+  ];
   viz.cols.forEach((name, c) => {
-    const v0 = svgEl('g', { class: 'col' }, v0root); colGs.push(v0);
-    const x = 26 + c * 104, [lo, hi] = viz.ranges[c];
-    svgEl('line', { x1: x - 8, x2: x + bw + 8, y1: base, y2: base, class: 'axis-line' }, v0);
+    const g = svgEl('g', { class: 'col' }, cols); colGs.push(g);
+    const x = 37 + c * 104, [lo, hi] = viz.ranges[c], cx = x + bw / 2;
+    svgEl('line', { x1: x - 8, x2: x + bw + 8, y1: base, y2: base, class: 'axis-line' }, g);
     for (let i = 0; i < hi; i++) {
-      const b = brickSide(v0, x, base - (i + 1) * bh, bw, bh - 1.5, i < lo ? fills[c] : 'transparent', i < lo ? 4 : 0);
-      b.classList.add('rise'); b.style.setProperty('--d', (i * 45) + 'ms');
-      if (i >= lo) b.classList.add('maybe');
+      const r = svgEl('rect', { x, y: base - (i + 1) * bh, width: bw, height: bh - 1.5, rx: 2, fill: i < lo ? fills[c] : 'transparent', ...ink, class: 'rise' + (i < lo ? '' : ' maybe') }, g);
+      r.style.setProperty('--d', (i * 45) + 'ms');
     }
-    if (hi === 0) { const w = svgEl('g', { class: 'rise' }, v0);  brickTop(w, x + bw / 2 - 20, base - 23, 4, 2, 10, fills[c]); }
-    label(v0, x + bw / 2, base + 14, name);
-    label(v0, x + bw / 2, base + 27, hi ? `${lo} to ${hi}` : 'none', 'val intro-val');
-    hover(svgEl('rect', { class: 'hit', x: x - 8, y: 20, width: bw + 16, height: base - 20 }, v0), `${name}<br>${hi ? `${lo} to ${hi} major redesigns in fifty years` : `No change to the stud and tube since ${N.patentYear}`}`);
+    if (hi === 0) { const w = svgEl('g', { class: 'rise' }, g); brickTop(w, cx - 20, base - 23, 4, 2, 10, fills[c]); }
+    else ICONS[c](g, cx, base + 5, fills[c]);
+    label(g, cx, base + 40, name);
+    label(g, cx, base + 53, hi ? `${lo} to ${hi}` : 'none', 'val intro-val');
+    hover(svgEl('rect', { class: 'hit', x: x - 8, y: 20, width: bw + 16, height: base - 20 }, g), `${name}<br>${hi ? `${lo} to ${hi} major redesigns in fifty years` : `No change to the stud and tube since ${N.patentYear}`}`);
   });
   svgEl('foreignObject', { x: 0, y: 0, width: W, height: 34 }, v0).innerHTML = t(viz.redesigns, 'p', 'vizcap');
 
@@ -83,6 +100,7 @@ export function mount(app) {
   const fired = (key) => { const e = cueEls.find((x) => x.dataset.cue === key); return !!e && e.getBoundingClientRect().top < innerHeight * 0.62; };
   function cues() {
     colGs.forEach((g, c) => g.classList.toggle('show', fired('c' + c)));
+    cols.classList.toggle('four', fired('c3'));
     cueEls.forEach((e) => e.classList.toggle('hit', fired(e.dataset.cue)));
     // The stacks stay up while the brick is introduced; the big brick takes over at "Since the patenting".
     const v = step === 1 && !fired('brick') ? 0 : MAP[step];
