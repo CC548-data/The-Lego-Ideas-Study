@@ -4,7 +4,7 @@ import '@fontsource/figtree/latin-600.css';
 import '@fontsource/caveat/latin-600.css';
 import './styles/tokens.css';
 import './styles/base.css';
-import { rail } from './ui/rail.js';
+import { journey } from './ui/journey.js';
 
 // Each folder in src/sections/ exports { id, mount(app) }. ORDER is the story order;
 // a section that does not exist yet is skipped. Add ?only=<id> to the URL to mount one.
@@ -20,7 +20,7 @@ for (const id of ORDER) {
   if (byId[id]) byId[id].mount(app);
 }
 
-rail();
+journey();
 
 // Draft markers on/off (outlines placeholder copy).
 const btn = document.createElement('button');

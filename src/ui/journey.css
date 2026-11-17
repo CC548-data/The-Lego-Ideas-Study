@@ -1,0 +1,33 @@
+#journey{position:fixed;left:0;right:0;bottom:0;z-index:35;height:84px;padding:0 clamp(34px,6vw,90px);background:linear-gradient(to top,var(--page) 62%,transparent);opacity:0;transform:translateY(100%);transition:opacity .4s,transform .4s;pointer-events:none}
+#journey.on{opacity:1;transform:none;pointer-events:auto}
+#journey .trail{position:absolute;left:clamp(34px,6vw,90px);right:clamp(34px,6vw,90px);bottom:20px;height:6px;border-radius:3px;background:var(--stud-off);border:1px solid var(--stud-off-ring)}
+#journey .done{position:absolute;left:0;top:-1px;bottom:-1px;background:var(--hi);border-radius:3px;border:1px solid color-mix(in srgb,var(--hi) 70%,#000)}
+#journey .stop{position:absolute;top:50%;transform:translate(-50%,-50%);text-decoration:none;color:var(--ink-3)}
+#journey .stop i{display:block;width:12px;height:12px;border-radius:3px;background:var(--page);border:1.5px solid currentColor}
+#journey .stop.past i{background:var(--hi);border-color:var(--ink)}
+#journey .stop.cur{color:var(--ink)} #journey .stop.cur i{background:var(--ink)}
+#journey .stop b,#journey .stop .short{position:absolute;top:13px;left:50%;transform:translateX(-50%);font:600 10px/1 var(--body);white-space:nowrap;letter-spacing:.03em}
+#journey .stop .short{display:none}
+#journey .stop em{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font:600 10px/1 var(--body);font-style:normal;white-space:nowrap;color:var(--ink-2)}
+#journey .stop:focus-visible i{outline:2px solid var(--ink);outline-offset:2px}
+#journey .duo{position:absolute;bottom:4px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:1px;pointer-events:none;transition:left .25s linear}
+#journey .duo .who{display:block;line-height:0}
+#journey .duo.back .who svg{transform:scaleX(-1)}
+#journey .duo.walking .det{animation:jwalk .32s ease-in-out infinite}
+#journey .duo.walking .pal{animation:jwalk .32s ease-in-out -.16s infinite}
+@keyframes jwalk{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-4deg)}}
+/* keep page content clear of the trail */
+body.has-journey .scrolly .stage{padding-bottom:92px}
+body.has-journey #draft-toggle{bottom:92px}
+@media (max-width:899px){
+  #journey{height:58px;padding:0 22px}
+  #journey .trail{left:22px;right:22px;bottom:16px}
+  #journey .stop b{display:none} #journey .stop .short{display:block;top:12px;font-size:9px}
+  #journey .stop em{display:none}
+  #journey .duo{bottom:3px}
+  #journey .duo .det svg{width:27px;height:36px} #journey .duo .pal svg{height:28px;width:auto}
+  body.has-journey .scrolly .stage{padding-bottom:46svh}
+  body.has-journey .step{padding-bottom:68px}
+  body.has-journey #draft-toggle{bottom:64px}
+}
+@media (prefers-reduced-motion:reduce){#journey .duo.walking .who{animation:none}}
