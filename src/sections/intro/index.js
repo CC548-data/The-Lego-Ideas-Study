@@ -11,7 +11,11 @@ export const notes = (s) => s.replace(/<i>\s*\[(.+?)\]\s*<\/i>/g, '<span class="
 export function mount(app) {
   // The opening question stands alone, full width, before the scrolling steps begin.
   makeSection(app, { id: 'intro-lead', html: paras[0].map((p) => `<p class="lead">${notes(p)}</p>`).join('') });
-  const { stage, start } = makeScrolly(app, { id, steps: paras.slice(1).map((ps) => ps.map((p) => `<p>${notes(p)}</p>`).join('')) });
+  // Cue phrases: each chart column appears when its industry is mentioned in the copy (the phrase
+  // scrolls past the cue line). Wrapping is display only; the wording in content/intro.js is untouched.
+  const CUES = [['automotive models', 'c0'], ['fast-moving consumer goods', 'c1'], ['consumer electronics and appliances', 'c2'], ['The Lego brick.', 'c3'], ['Since the patenting', 'brick']];
+  const cue = (html) => CUES.reduce((h, [phrase, key]) => h.replace(phrase, `<span class="cue" data-cue="${key}">${phrase}</span>`), html);
+  const { sec, stage, start } = makeScrolly(app, { id, steps: paras.slice(1).map((ps) => ps.map((p) => `<p>${cue(notes(p))}</p>`).join('')) });
   const W = 448, H = 300;
   const svg = svgEl('svg', { class: 'viz', viewBox: `0 0 ${W} ${H}`, role: 'img',
     'aria-label': `Major redesigns in fifty years: cars 7 to 10, packaged goods 5 to 7, electronics 20 to 25, the brick none since ${N.patentYear}. ${num(N.setsAllTime)} sets since 1949, ${num(N.setsSince2008)} of them (${N.pctSince2008}%) since 2008.` }, stage);
@@ -22,15 +26,18 @@ export function mount(app) {
   // V0: redesign stacks. One side-on brick per redesign, solid to the low estimate, dashed to the high.
   const v0 = view();
   const bh = 9, bw = 62, base = 262, fills = ['var(--blue)', 'var(--green)', 'var(--red)', 'var(--yellow)'];
+  const colGs = [];
+  const v0root = v0;
   viz.cols.forEach((name, c) => {
+    const v0 = svgEl('g', { class: 'col' }, v0root); colGs.push(v0);
     const x = 26 + c * 104, [lo, hi] = viz.ranges[c];
     svgEl('line', { x1: x - 8, x2: x + bw + 8, y1: base, y2: base, class: 'axis-line' }, v0);
     for (let i = 0; i < hi; i++) {
       const b = brickSide(v0, x, base - (i + 1) * bh, bw, bh - 1.5, i < lo ? fills[c] : 'transparent', i < lo ? 4 : 0);
-      b.classList.add('rise'); b.style.setProperty('--d', (c * 120 + i * 45) + 'ms');
+      b.classList.add('rise'); b.style.setProperty('--d', (i * 45) + 'ms');
       if (i >= lo) b.classList.add('maybe');
     }
-    if (hi === 0) { const w = svgEl('g', { class: 'rise' }, v0); w.style.setProperty('--d', '500ms'); brickTop(w, x + bw / 2 - 20, base - 23, 4, 2, 10, fills[c]); }
+    if (hi === 0) { const w = svgEl('g', { class: 'rise' }, v0);  brickTop(w, x + bw / 2 - 20, base - 23, 4, 2, 10, fills[c]); }
     label(v0, x + bw / 2, base + 14, name);
     label(v0, x + bw / 2, base + 27, hi ? `${lo} to ${hi}` : 'none', 'val intro-val');
     hover(svgEl('rect', { class: 'hit', x: x - 8, y: 20, width: bw + 16, height: base - 20 }, v0), `${name}<br>${hi ? `${lo} to ${hi} major redesigns in fifty years` : `No change to the stud and tube since ${N.patentYear}`}`);
@@ -70,9 +77,20 @@ export function mount(app) {
   label(v5, W / 2, 183, N.snapshot, 'val intro-mid');
 
   const MAP = [0, 1, 2, 3, 4, 5]; // step -> view
+  let step = 0;
+  // A cue has fired once its phrase has scrolled above the cue line (62% down the screen).
+  const cueEls = [...sec.querySelectorAll('.cue')];
+  const fired = (key) => { const e = cueEls.find((x) => x.dataset.cue === key); return !!e && e.getBoundingClientRect().top < innerHeight * 0.62; };
+  function cues() {
+    colGs.forEach((g, c) => g.classList.toggle('show', fired('c' + c)));
+    cueEls.forEach((e) => e.classList.toggle('hit', fired(e.dataset.cue)));
+    // The stacks stay up while the brick is introduced; the big brick takes over at "Since the patenting".
+    const v = step === 1 && !fired('brick') ? 0 : MAP[step];
+    views.forEach((g, k) => g.classList.toggle('off', k !== v));
+  }
+  addEventListener('scroll', cues, { passive: true }); addEventListener('resize', cues);
   start((i) => {
-    views.forEach((v, k) => v.classList.toggle('off', k !== MAP[i]));
-    v0.classList.toggle('built', i >= 0);
+    step = i; cues();
     studs.forEach((s) => { s.classList.toggle('lit', i === 4); s.classList.toggle('s1', i === 4); });
   });
 }

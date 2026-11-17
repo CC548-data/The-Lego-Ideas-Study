@@ -5,7 +5,11 @@ body[data-draft="on"] .note{display:block;font:600 12px/1.35 var(--body);color:v
 body[data-draft="on"] .note::before{content:'your note: ';text-transform:uppercase;letter-spacing:.06em;font-size:10px}
 .sec-intro .vizcap,.vizcap{font:400 9px/1.35 var(--body);color:var(--ink-2);margin:0}
 .sec-intro .rise{opacity:0;transform:translateY(-14px);transition:opacity .3s var(--d,0ms),transform .35s var(--d,0ms)}
-.sec-intro .built .rise{opacity:1;transform:none}
+.sec-intro .col.show .rise{opacity:1;transform:none}
+.sec-intro .col{opacity:0;transition:opacity .35s}
+.sec-intro .col.show{opacity:1}
+.sec-intro .cue{background:linear-gradient(var(--hi),var(--hi)) no-repeat 0 92%/0 .32em;transition:background-size .5s}
+.sec-intro .cue.hit{background-size:100% .32em}
 .sec-intro .maybe rect{stroke-dasharray:3 2.5;stroke:var(--ink-3)}
 .sec-intro .intro-val{font-size:12px;text-anchor:middle}
 .sec-intro .intro-mid{font-size:17px}
@@ -17,3 +21,5 @@ body[data-draft="on"] .note::before{content:'your note: ';text-transform:upperca
 .sec-intro-lead{min-height:80vh;display:flex;flex-direction:column;justify-content:center;padding-top:8vh;padding-bottom:8vh}
 .sec-intro-lead .lead{font-family:var(--display);font-weight:var(--display-w);letter-spacing:var(--track);font-size:clamp(28px,4.6vw,68px);line-height:1.12;text-wrap:balance;max-width:22ch}
 .sec-intro-lead .lead{max-width:none}
+/* start the first step lower so the chart is fully on screen before its first column is cued */
+@media (min-width:900px){ .sec-intro .step:first-child{padding-top:34vh} }
