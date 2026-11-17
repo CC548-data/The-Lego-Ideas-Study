@@ -1,7 +1,7 @@
 // Intro: Tina's v1.0 words, with one simple brick visual per beat.
 import './intro.css';
 import { paras, viz, numbers as N } from '../../../content/intro.js';
-import { makeScrolly, t, num, hover } from '../../lib/section.js';
+import { makeScrolly, makeSection, t, num, hover } from '../../lib/section.js';
 import { svgEl, stud, brickTop, brickSide } from '../../lib/brick.js';
 
 export const id = 'intro';
@@ -9,7 +9,9 @@ export const id = 'intro';
 export const notes = (s) => s.replace(/<i>\s*\[(.+?)\]\s*<\/i>/g, '<span class="note">$1</span>');
 
 export function mount(app) {
-  const { stage, start } = makeScrolly(app, { id, steps: paras.map((ps) => ps.map((p) => `<p>${notes(p)}</p>`).join('')) });
+  // The opening question stands alone, full width, before the scrolling steps begin.
+  makeSection(app, { id: 'intro-lead', html: paras[0].map((p) => `<p class="lead">${notes(p)}</p>`).join('') });
+  const { stage, start } = makeScrolly(app, { id, steps: paras.slice(1).map((ps) => ps.map((p) => `<p>${notes(p)}</p>`).join('')) });
   const W = 448, H = 300;
   const svg = svgEl('svg', { class: 'viz', viewBox: `0 0 ${W} ${H}`, role: 'img',
     'aria-label': `Major redesigns in fifty years: cars 7 to 10, packaged goods 5 to 7, electronics 20 to 25, the brick none since ${N.patentYear}. ${num(N.setsAllTime)} sets since 1949, ${num(N.setsSince2008)} of them (${N.pctSince2008}%) since 2008.` }, stage);
@@ -67,10 +69,10 @@ export function mount(app) {
   label(v5, W / 2, 160, viz.box.text, 'axis-lab');
   label(v5, W / 2, 183, N.snapshot, 'val intro-mid');
 
-  const MAP = [0, 0, 1, 2, 3, 4, 5]; // step -> view
+  const MAP = [0, 1, 2, 3, 4, 5]; // step -> view
   start((i) => {
     views.forEach((v, k) => v.classList.toggle('off', k !== MAP[i]));
-    v0.classList.toggle('built', i >= 1);
-    studs.forEach((s) => { s.classList.toggle('lit', i === 5); s.classList.toggle('s1', i === 5); });
+    v0.classList.toggle('built', i >= 0);
+    studs.forEach((s) => { s.classList.toggle('lit', i === 4); s.classList.toggle('s1', i === 4); });
   });
 }
