@@ -36,3 +36,8 @@
   .sec-funnel .par .fn{font-size:10.5px;margin-top:4px}
 }
 body[data-draft="on"] .sec-funnel .par.flag{margin-top:18px}
+/* desktop: sit each text block on the same floor line as its pile, so copy and bricks read side by side */
+@media (min-width:900px){
+  .sec-funnel .blk{justify-content:flex-end;padding-bottom:24vh}
+  .sec-funnel .blk:nth-child(6){padding-bottom:32vh}
+}
