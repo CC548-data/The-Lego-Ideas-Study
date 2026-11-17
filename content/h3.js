@@ -17,7 +17,7 @@ export const h3 = {
       title: { src: 'placeholder', text: 'Chance of reaching 1,000 supporters' },
       x: { src: 'placeholder', text: 'Days taken to reach the first 100 supporters' },
       to: { src: 'placeholder', text: '1,000' },
-      cap: { src: 'placeholder', text: 'Share that went on to reach 1,000 supporters. Each brick is 10 percentage points.' },
+      cap: { src: 'placeholder', text: 'Share that went on to reach 1,000 supporters.' },
       fast: { src: 'placeholder', text: 'first 100 within a day (n {n})' },
       slow: { src: 'placeholder', text: 'first 100 after two weeks (n {n})' } },
     { kicker: { src: 'placeholder', text: 'Step 2 · 100 to 1,000' },

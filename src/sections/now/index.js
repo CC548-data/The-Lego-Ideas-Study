@@ -29,7 +29,7 @@ export function mount(app) {
     `${t(C.queueKicker, 'p', 'kicker')}${t(C.queueHead, 'h3')}${t(C.queueCap, 'p', 'cap')}`,
     `${t(C.noForecast, 'p', 'big')}`,
   ];
-  const { sec, stage, start } = makeScrolly(app, { id, steps });
+  const { sec, stage, start } = makeScrolly(app, { id, steps, legends: [C.gatherKey.text, C.gatherKey.text, '', C.waitKey.text, C.queueKey.text, C.queueKey.text] });
 
   const W = 448, H = 318;
   const inReview = b7.in_review, wait = b7['10k_awaiting_review'];

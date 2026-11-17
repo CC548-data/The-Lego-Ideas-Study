@@ -105,3 +105,8 @@ body[data-draft="off"] #draft-toggle::after{content:''}
 }
 /* phone: step cards float over the sticky visual; let taps reach the chart between cards */
 @media (max-width:899px){ .scrolly .steps{pointer-events:none} .step>.card{pointer-events:auto} }
+
+/* chart key: what one stud / brick / dot stands for. Light grey, under the visual, apart from the insight text. */
+.viz-legend{order:9;margin:12px 0 0;font:400 13px/1.4 var(--body);color:var(--ink-3);min-height:1.4em;transition:opacity .3s}
+.viz-legend.empty{opacity:0}
+@media (max-width:899px){.viz-legend{font-size:11.5px;margin-top:8px;padding:0 12px}}

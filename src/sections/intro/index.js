@@ -15,7 +15,7 @@ export function mount(app) {
   // scrolls past the cue line). Wrapping is display only; the wording in content/intro.js is untouched.
   const CUES = [['automotive models', 'c0'], ['fast-moving consumer goods', 'c1'], ['consumer electronics and appliances', 'c2'], ['The Lego brick.', 'c3'], ['Since the patenting', 'brick']];
   const cue = (html) => CUES.reduce((h, [phrase, key]) => h.replace(phrase, `<span class="cue" data-cue="${key}">${phrase}</span>`), html);
-  const { sec, stage, start } = makeScrolly(app, { id, steps: paras.slice(1).map((ps) => ps.map((p) => `<p>${cue(notes(p))}</p>`).join('')) });
+  const { sec, stage, start, legend } = makeScrolly(app, { id, steps: paras.slice(1).map((ps) => ps.map((p) => `<p>${cue(notes(p))}</p>`).join('')) });
   const W = 448, H = 300;
   const svg = svgEl('svg', { class: 'viz', viewBox: `0 0 ${W} ${H}`, role: 'img',
     'aria-label': `Major redesigns in fifty years: cars 7 to 10, packaged goods 5 to 7, electronics 20 to 25, the brick none since ${N.patentYear}. Side-on cutaway of a brick showing studs on top and tubes inside, beside the 1958 patent drawing. ${num(N.setsAllTime)} sets since 1949, ${num(N.setsSince2008)} of them (${N.pctSince2008}%) since 2008.` }, stage);
@@ -134,6 +134,7 @@ export function mount(app) {
     // The stacks stay up while the brick is introduced; the big brick takes over at "Since the patenting".
     const v = step === 1 && !fired('brick') ? 0 : MAP[step];
     views.forEach((g, k) => g.classList.toggle('off', k !== v));
+    legend(v === 0 ? viz.redesignsKey.text : v === 4 ? viz.eraKey.text : '');
   }
   addEventListener('scroll', cues, { passive: true }); addEventListener('resize', cues);
   start((i) => {

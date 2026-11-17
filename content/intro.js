@@ -29,7 +29,8 @@ export const paras = [
 
 // Labels inside the intro visuals (placeholder).
 export const viz = {
-  redesigns: { src: 'placeholder', text: 'Major redesigns over fifty years. One slab = one redesign; dashed slabs show the upper estimate.' },
+  redesigns: { src: 'placeholder', text: 'Major redesigns over fifty years' },
+  redesignsKey: { src: 'placeholder', text: 'One slab = one redesign. Dashed slabs show the upper estimate.' },
   cols: ['Cars', 'Packaged goods', 'Electronics', 'The brick'],
   ranges: [[7, 10], [5, 7], [20, 25], [0, 0]], // from the paragraph above
   brick: { src: 'placeholder', text: 'same stud and tube since' },
@@ -39,7 +40,8 @@ export const viz = {
   patentSlot: { src: 'placeholder', text: 'Patent drawing goes here. Save sheet 1 as src/assets/patent-us3005282.png' },
   sets: { src: 'placeholder', text: 'sets since 1949' },
   kuso: { src: 'placeholder', text: 'kūsō: daydream' },
-  era: { src: 'placeholder', text: 'sets have come out since 2008. One stud = 1% of all sets ever made.' },
+  era: { src: 'placeholder', text: 'sets have come out since 2008.' },
+  eraKey: { src: 'placeholder', text: 'One stud = 1% of all sets ever made.' },
   box: { src: 'placeholder', text: 'as at' },
 };
 export const numbers = { setsAllTime: 23486, setsSince2008: 15248, pctSince2008: 64.9, patentYear: 1958, snapshot: '25 October 2026' }; // v1.0 figures (Brickset)

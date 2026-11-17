@@ -61,3 +61,8 @@ Read the screenshots (1280 and 390 wide, every step) and fix: overlaps, clipped 
 ## Report (under 150 words)
 Files written, the steps and what each shows, any number you could not source from the stats pack,
 anything unverified. No code.
+
+## Chart keys (added 17 Nov)
+What one stud, brick, slab or dot stands for is a chart key, not an insight. Keys never go in a step
+caption or inside the SVG. Pass `legends: [...]` (one string per step) to makeScrolly; they render in
+light grey under the visual (`.viz-legend`). Step captions carry the insight only.

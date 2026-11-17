@@ -28,7 +28,7 @@ export function mount(app) {
     pair(pct(g1.Original.r1k.rate), pct(g1['Third-party IP'].r1k.rate), t(C.m1k)),
     pair(pct(g1.Original.r10k.rate), pct(g1['Third-party IP'].r10k.rate), t(C.m10k) + t(C.ratio, 'p', 'cap')),
     `${t(C.gate2Kicker, 'p', 'kicker')}${t(C.gate2Q, 'h3')}
-     ${pair(pct(g2.Original.rate), pct(g2['Third-party IP'].rate), t(C.gate2) + t(C.gate2Range, 'p', 'cap'))}`,
+     ${pair(pct(g2.Original.rate), pct(g2['Third-party IP'].rate), t(C.gate2Range, 'p', 'cap'))}`,
     `<p class="kicker">Hunch 1 · verdict</p><div class="stamps">
        ${stamp(true, C.gate1Kicker.text, C.verdict1)}${stamp(false, C.gate2Kicker.text, C.verdict2)}</div>`,
   ];
@@ -93,11 +93,13 @@ export function mount(app) {
     y += rows * P + 36;
   });
 
+  const key = document.createElement('p'); key.className = 'viz-legend'; sec.querySelector('.stage').appendChild(key);
   const light = (list, on) => list.forEach((s) => { s.classList.toggle('lit', on); s.classList.toggle(s.dataset.on, on); });
   scrolly(sec, (i) => {
     const lit = [0, 1, 2, 4, 4, 4][i]; // how many milestone columns are filled
     cols.forEach((c, m) => { light(c.studs, m < lit); c.pcts.forEach((p) => p.classList.toggle('on', m < lit)); });
     const gate2 = i >= 4;
+    key.textContent = gate2 ? C.key2.text : C.key1.text;
     v1.classList.toggle('off', gate2); v2.classList.toggle('off', !gate2);
     light(g2studs, gate2);
   });

@@ -23,7 +23,7 @@ export function mount(app) {
     `<p class="kicker">Hunch 5 · verdict</p><div class="stamps">
        ${stamp('maybe', C.gate1Kicker.text, C.verdict1)}${stamp('no', C.gate2Kicker.text, C.verdict2)}</div>`,
   ];
-  const { sec, stage, start } = makeScrolly(app, { id, steps });
+  const { sec, stage, start } = makeScrolly(app, { id, steps, legends: [C.tagsKey.text, C.tagsKey.text, C.slotKey.text, C.commentsKey.text, C.commentsKey.text, C.commentsKey.text] });
   sec.dataset.hunch = '5'; sec.dataset.verdict = 'maybe,no';
 
   const W = 448, H = 300;
@@ -80,7 +80,6 @@ export function mount(app) {
     hover(svgEl('rect', { class: 'hit', x: bx - 2, y: y - 2, width: 10 * Q + 4, height: Q + 4, rx: 3 }, vB),
       `${lab}<br>average ${v} of 10 tags<br>${num(n)} ideas reviewed since 2020 (p = ${rev.mw_p})`);
   });
-  svgEl('text', { class: 'tnote', x: bx, y: 24 }, vB).textContent = 'Each stud is one tag slot, out of a maximum of 10';
 
   // ---- View C: comments by final supporter band
   const vC = svgEl('g', { class: 'view off' }, svg);

@@ -53,7 +53,7 @@ export function mount(app) {
     `${t(C.gate2Head, 'h3')}${t(C.gate2Cap2, 'p', 'cap')}`,
     `<p class="kicker">Hunch 2 · verdict</p><div class="stamps">${stamp('yes', C.gate1Kicker.text, C.verdict1)}${stamp('maybe', C.gate2Kicker.text, C.verdict2)}</div>`,
   ];
-  const { sec, stage, start } = makeScrolly(app, { id: 'h2', steps });
+  const { sec, stage, start } = makeScrolly(app, { id: 'h2', steps, legends: [C.keyMix.text, C.keyMix.text, C.keyMix.text, C.keyIndex.text, C.keyRate.text, C.keyRate.text, C.keyRate.text] });
   sec.dataset.hunch = '2'; sec.dataset.verdict = 'yes,maybe';
 
   const W = 448, H = 300;

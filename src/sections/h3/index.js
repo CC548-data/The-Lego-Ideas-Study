@@ -55,7 +55,7 @@ export function mount(app) {
        ${stamp('yes', C.gate1Kicker.text, C.verdict1)}${stamp('no', C.gate2Kicker.text, C.verdict2)}</div>`,
   ];
 
-  const { sec, stage, start } = makeScrolly(app, { id: 'h3', steps });
+  const { sec, stage, start } = makeScrolly(app, { id: 'h3', steps, legends: [C.brickNote.text, C.brickNote.text, C.brickNote.text, C.brickNote.text, C.brickNote.text, C.scaleNote.text, C.g2Note.text, C.g2Note.text] });
   sec.dataset.hunch = '3'; sec.dataset.verdict = 'yes,no';
 
   // ---------- visual ----------
@@ -74,7 +74,6 @@ export function mount(app) {
     const v = svgEl('g', { class: 'view off' + (ci === 0 ? ' pick' : '') }, svg);
     const cfg = C.curves[ci], pitch = PW / rows.length, bw = Math.min(44, pitch * 0.62);
     svgEl('text', { class: 'hd', x: 0, y: 14 }, v).textContent = cfg.title.text;
-    svgEl('text', { class: 'sub', x: 0, y: 28 }, v).textContent = C.brickNote.text;
     [0, 50, 100].forEach((p) => {
       svgEl('line', { class: 'gridline', x1: X0 - 4, x2: X0 + PW, y1: yOf(p), y2: yOf(p) }, v);
       svgEl('text', { class: 'ylab', x: X0 - 7, y: yOf(p) + 3.5 }, v).textContent = p + '%';
@@ -121,7 +120,6 @@ export function mount(app) {
   const SX = 24, SW = 400, SY = 176, SP = SW / 50;
   const xA = (a) => SX + (a - 0.5) * 2 * SW;
   svgEl('text', { class: 'hd', x: 0, y: 14 }, vm).textContent = C.modelKicker.text;
-  svgEl('text', { class: 'scale-note', x: 0, y: 28 }, vm).textContent = C.scaleNote.text;
   const litN = Math.round((mS.auc - 0.5) * 100);
   const mstuds = [];
   for (let i = 0; i < 50; i++) {
@@ -164,7 +162,6 @@ export function mount(app) {
   const LX = 112, RX = 436, RY0 = 62, RS = 46;
   const xs = scaleLog().domain([0.8, 700]).range([LX, RX]);
   svgEl('text', { class: 'hd', x: 0, y: 14 }, vg).textContent = C.g2Title.text;
-  svgEl('text', { class: 'sub', x: 0, y: 28 }, vg).textContent = C.g2Note.text;
   [1, 3, 10, 30, 100, 300].forEach((tk) => {
     svgEl('line', { class: 'gridline', x1: xs(tk), x2: xs(tk), y1: RY0 - 22, y2: RY0 + RS * (intervals.length - 1) + 22 }, vg);
     svgEl('text', { class: 'tick', x: xs(tk), y: RY0 + RS * (intervals.length - 1) + 36 }, vg).textContent = tk;

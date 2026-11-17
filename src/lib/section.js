@@ -10,13 +10,18 @@ export const num = (v) => Number(v).toLocaleString('en-AU');
 
 // Build a scrolly section: sticky stage + step cards. `steps` is an array of HTML strings.
 // Returns { sec, stage, start(onStep) }. onStep(i) fires when step i reaches mid-viewport.
-export function makeScrolly(app, { id, steps }) {
+// `legends` (optional): one string per step. It is the chart key (what one stud / brick / dot stands for),
+// shown in light grey under the visual, never inside the insight caption.
+export function makeScrolly(app, { id, steps, legends }) {
   const sec = document.createElement('section');
   sec.id = id; sec.className = `sec-${id} scrolly wrap`;
   sec.innerHTML = `<div class="stage"></div>
     <div class="steps">${steps.map((s) => `<div class="step"><div class="card">${s}</div></div>`).join('')}</div>`;
   app.appendChild(sec);
-  return { sec, stage: sec.querySelector('.stage'), start: (onStep) => scrolly(sec, onStep) };
+  const stage = sec.querySelector('.stage');
+  const key = document.createElement('p'); key.className = 'viz-legend'; stage.appendChild(key);
+  const legend = (text) => { key.textContent = text || ''; key.classList.toggle('empty', !text); };
+  return { sec, stage, legend, start: (onStep) => scrolly(sec, (i, el) => { if (legends) legend(legends[i]); onStep(i, el); }) };
 }
 
 // A plain (non-scrolly) section.

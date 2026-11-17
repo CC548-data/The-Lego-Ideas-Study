@@ -24,7 +24,7 @@ export function mount(app) {
     `<p class="kicker">Hunch 4 · verdict</p><div class="stamps">
        ${stamp('maybe', C.gate1Kicker.text, C.verdict1)}${stamp('maybe', C.gate2Kicker.text, C.verdict2)}</div>`,
   ];
-  const { sec, stage, start } = makeScrolly(app, { id, steps });
+  const { sec, stage, start } = makeScrolly(app, { id, steps, legends: ['', '', C.gate1Key.text] });
   sec.dataset.hunch = '4'; sec.dataset.verdict = 'maybe,maybe';
 
   const W = 448, H = 300;

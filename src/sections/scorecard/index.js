@@ -110,7 +110,7 @@ export function mount(app) {
       </div>
       <div class="out" aria-live="polite">
         <div class="gate" id="sc-g1"><div class="top"><h3>${C.g1.text}</h3></div><div id="sc-door1"></div>
-          <div id="sc-rows"></div>${t(C.g1cap, 'p', 'cap')}<p class="cap">${C.unit.text}</p></div>
+          <div id="sc-rows"></div>${t(C.g1cap, 'p', 'cap')}<p class="viz-legend">${C.unit.text}</p></div>
         <div class="gate g2shrug" id="sc-g2"><div class="top"><h3>${C.g2.text}</h3></div><div id="sc-door2"></div>
           <div class="r"><div class="line"><span class="fig" id="sc-g2fig"></span></div><div id="sc-g2studs"></div>
             <p class="cap">${C.g2lab.text}</p><p class="g2line" id="sc-g2line"></p></div></div>
