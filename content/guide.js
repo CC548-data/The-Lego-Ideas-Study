@@ -9,7 +9,7 @@ export const guide = {
   how: { src: 'placeholder', text: 'Drop the last brick into the machine to see who comes out. Not the one for you? Try again.' },
   drop: { src: 'placeholder', text: 'Drop it in' },
   again: { src: 'placeholder', text: 'Try again' },
-  caption: { src: 'placeholder', text: 'Your guide: the {name}' },
+  caption: { src: 'placeholder', text: 'Your companion: the {name}' },
   idle: { src: 'placeholder', text: 'The last brick from the funnel is waiting.' },
 };
 export const GUIDE_NAMES = ['duck', 'dog', 'giraffe', 'frog'];
