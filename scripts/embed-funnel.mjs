@@ -6,7 +6,7 @@
 // its Back/Next bar and prototype label, uses the site's handwritten font, and takes its pacing
 // from PACE in src/sections/funnel/index.js.
 import { readFileSync, writeFileSync } from 'node:fs';
-const SRC = process.argv[2] || 'prototypes/j-cascade-trophy.html';
+const SRC = process.argv[2] || 'prototypes/k-cascade-pile-medal.html';
 const html = readFileSync(SRC, 'utf8');
 let js = html.slice(html.indexOf('<script>') + 8, html.lastIndexOf('</script>'));
 

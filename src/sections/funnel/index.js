@@ -1,5 +1,5 @@
-// The funnel: Tina's cascade prototype J (side-on piles, trophy finale), embedded as a section.
-// The drawing code is generated from prototypes/j-cascade-trophy.html by scripts/embed-funnel.mjs.
+// The funnel: Tina's cascade prototype K (side-on piles; pile of 78, medal marker), embedded as a section.
+// The drawing code is generated from prototypes/k-cascade-pile-medal.html by scripts/embed-funnel.mjs.
 import './funnel.css';
 import { initCascade } from './cascade.generated.js';
 import { lines, flagIndex } from '../../../content/funnel.js';
