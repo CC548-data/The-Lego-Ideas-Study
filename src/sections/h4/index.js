@@ -35,11 +35,13 @@ export function mount(app) {
   const vA = svgEl('g', { class: 'view' }, svg);
   const MS = [['100', 'reached_100'], ['1,000', 'reached_1k'], ['5,000', 'reached_5k'], ['10,000', 'reached_10k']];
   const P = 9, TW = 8 * P, X = [8, 120, 232, 344], TY = 140;
+  const BRICKS = [[2, 'var(--blue)'], [4, 'var(--green)'], [6, 'var(--orange)'], [8, 'var(--red)']]; // studs long, colour
   svgEl('line', { class: 'axis-line', x1: 8, y1: TY + 22, x2: 440, y2: TY + 22 }, vA);
   MS.forEach(([lab, key], m) => {
     const g = svgEl('g', {}, vA);
-    svgEl('rect', { class: 'plate', x: X[m] - 2, y: TY - 2, width: TW + 4, height: 3 * P + 4, rx: 3 }, g);
-    for (let r = 0; r < 3; r++) for (let c = 0; c < 8; c++) stud(g, X[m] + c * P, TY + r * P, P);
+    // each milestone is its own coloured brick, and the bricks get longer as the milestone gets bigger
+    const [bw, col] = BRICKS[m];
+    brickTop(g, X[m] + (TW - bw * P) / 2, TY + P / 2, bw, 2, P, col);
     svgEl('text', { class: 'tlab', x: X[m] + TW / 2, y: TY + 52 }, g).textContent = lab;
     const d = S.timing_days[key];
     hover(svgEl('rect', { class: 'hit', x: X[m] - 2, y: TY - 2, width: TW + 4, height: 3 * P + 4, rx: 3 }, g),
@@ -47,7 +49,7 @@ export function mount(app) {
   });
   svgEl('text', { class: 'tnote', x: 8, y: 22 }, vA).textContent = 'Milestones in supporters';
   // flag brick: a 2x1 brick with a pole and pennant, sitting on the track just after 1,000
-  const fx = X[1] + TW + 8;
+  const fx = X[1] + (TW + BRICKS[1][0] * P) / 2 + 10;
   const flag = svgEl('g', { class: 'flag-g' }, vA);
   const fb = svgEl('g', { transform: `translate(${fx} ${TY + 4})` }, flag);
   brickTop(fb, 0, 0, 2, 1, 10, 'var(--hi)');
