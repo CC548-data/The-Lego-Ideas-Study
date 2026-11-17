@@ -33,52 +33,52 @@ function root(vw, vh, size, label) {
   return [s, svgEl('g', {}, s)];
 }
 
+// The guide animals are built from square bricks only (no long ones), so they stay small and chunky:
+// a square head on a square body, with little square feet, ears, beaks and tails.
 export function duck(size = 64) {
-  const [s, g] = root(56, 56, size, 'Brick-built duck');
-  brick(g, 17, 46, 5, 9, 'var(--orange)'); brick(g, 28, 46, 5, 9, 'var(--orange)'); // legs
-  brick(g, 4, 28, 8, 6, 'var(--yellow)', 1);                                       // tail
-  brick(g, 10, 30, 30, 16, 'var(--yellow)', 0);                                    // body
-  brick(g, 15, 35, 14, 8, 'color-mix(in srgb,var(--yellow) 65%,var(--orange))');   // wing
-  brick(g, 27, 15, 14, 15, 'var(--yellow)', 2);                                    // head
-  brick(g, 41, 22, 9, 4, 'var(--orange)');                                         // beak
-  eye(g, 35, 20);
+  const [s, g] = root(44, 46, size, 'Brick-built duck');
+  brick(g, 13, 38, 6, 7, 'var(--orange)'); brick(g, 21, 38, 6, 7, 'var(--orange)');  // feet
+  brick(g, 4, 21, 6, 6, 'var(--yellow)', 1);                                         // tail
+  brick(g, 9, 22, 18, 16, 'var(--yellow)', 0);                                       // body
+  brick(g, 13, 27, 8, 7, 'color-mix(in srgb,var(--yellow) 65%,var(--orange))');      // wing
+  brick(g, 17, 6, 15, 16, 'var(--yellow)', 2);                                       // head
+  brick(g, 32, 12, 7, 6, 'var(--orange)');                                           // beak
+  eye(g, 25.5, 11);
   return s;
 }
 export function dog(size = 64) {
-  const [s, g] = root(70, 52, size, 'Brick-built dog');
-  brick(g, 10, 40, 5, 11, 'var(--ink-2)'); brick(g, 19, 40, 5, 11, 'var(--ink-2)');
-  brick(g, 40, 40, 5, 11, 'var(--ink-2)'); brick(g, 49, 40, 5, 11, 'var(--ink-2)');
-  brick(g, 3, 17, 5, 11, 'var(--orange)');                                         // tail
-  brick(g, 8, 26, 46, 14, 'var(--orange)', 0);                                     // body
-  brick(g, 20, 29, 9, 6, 'var(--page)');                                           // patch
-  brick(g, 50, 12, 14, 15, 'var(--orange)');                                       // head
-  brick(g, 52, 4, 5, 8, 'var(--ink-2)');                                           // ear
-  brick(g, 64, 18, 6, 8, 'var(--plate)');                                          // snout
-  svgEl('rect', { x: 67.5, y: 18.5, width: 2.8, height: 2.8, fill: 'var(--ink)' }, g);
-  eye(g, 58, 16);
+  const [s, g] = root(46, 46, size, 'Brick-built dog');
+  brick(g, 10, 38, 6, 7, 'var(--ink-2)'); brick(g, 19, 38, 6, 7, 'var(--ink-2)');    // feet
+  brick(g, 2, 19, 6, 6, 'var(--orange)', 1);                                         // tail
+  brick(g, 7, 22, 19, 16, 'var(--orange)', 0);                                       // body
+  brick(g, 11, 27, 7, 7, 'var(--page)');                                             // patch
+  brick(g, 21, 7, 16, 16, 'var(--orange)');                                          // head
+  brick(g, 21, 1, 6, 7, 'var(--ink-2)');                                             // ear
+  brick(g, 37, 14, 7, 7, 'var(--plate)');                                            // snout
+  svgEl('rect', { x: 41, y: 14.6, width: 3, height: 3, fill: 'var(--ink)' }, g);
+  eye(g, 30.5, 12);
   return s;
 }
 export function giraffe(size = 64) {
-  const [s, g] = root(58, 80, size, 'Brick-built giraffe');
-  [10, 16, 36, 42].forEach((x) => brick(g, x, 62, 4, 17, 'var(--yellow)'));
-  brick(g, 3, 50, 5, 10, 'var(--orange)');                                         // tail
-  brick(g, 8, 48, 40, 14, 'var(--yellow)', 0);                                     // body
-  brick(g, 38, 34, 9, 14, 'var(--yellow)'); brick(g, 38, 22, 9, 12, 'var(--yellow)'); // neck
-  brick(g, 35, 9, 15, 13, 'var(--yellow)', 2);                                     // head + horns
-  brick(g, 50, 13, 7, 8, 'var(--orange)');                                         // snout
-  eye(g, 42, 13);
-  [[14, 51], [26, 54], [40, 38], [40, 26]].forEach(([x, y]) => svgEl('rect', { x, y, width: 5, height: 5, fill: 'var(--orange)', stroke: 'var(--ink)', 'stroke-width': 1 }, g));
+  const [s, g] = root(44, 60, size, 'Brick-built giraffe');
+  brick(g, 10, 51, 6, 8, 'var(--yellow)'); brick(g, 19, 51, 6, 8, 'var(--yellow)');  // feet
+  brick(g, 3, 36, 5, 6, 'var(--orange)');                                            // tail
+  brick(g, 8, 36, 19, 15, 'var(--yellow)', 0);                                       // body
+  brick(g, 17, 25, 10, 11, 'var(--yellow)');                                         // neck (one square)
+  brick(g, 15, 8, 16, 17, 'var(--yellow)', 2);                                       // head, studs as horns
+  brick(g, 31, 15, 7, 7, 'var(--orange)');                                           // snout
+  eye(g, 24, 13);
+  [[11, 40], [20, 43], [19.5, 28]].forEach(([x, y]) => svgEl('rect', { x, y, width: 4.5, height: 4.5, fill: 'var(--orange)', stroke: 'var(--ink)', 'stroke-width': 1 }, g));
   return s;
 }
 export function frog(size = 64) {
-  const [s, g] = root(64, 48, size, 'Brick-built frog');
-  brick(g, 5, 33, 15, 13, 'var(--green)');                                         // back leg
-  brick(g, 40, 38, 6, 8, 'var(--green)');                                          // front leg
-  brick(g, 10, 26, 38, 14, 'var(--green)', 0);                                     // body
-  brick(g, 34, 17, 24, 14, 'var(--green)');                                        // head
-  brick(g, 36, 8, 9, 9, 'var(--page)', 1); brick(g, 47, 8, 9, 9, 'var(--page)', 1); // eyes
-  eye(g, 41, 11); eye(g, 52, 11);
-  svgEl('line', { x1: 41, y1: 26.5, x2: 58, y2: 26.5, stroke: 'var(--ink)', 'stroke-width': 1.4, 'stroke-linecap': 'round' }, g);
+  const [s, g] = root(44, 42, size, 'Brick-built frog');
+  brick(g, 6, 33, 9, 7, 'var(--green)'); brick(g, 29, 33, 9, 7, 'var(--green)');     // feet
+  brick(g, 9, 15, 26, 19, 'var(--green)', 0);                                        // one square body-and-head
+  brick(g, 10, 6, 10, 10, 'var(--page)', 1); brick(g, 24, 6, 10, 10, 'var(--page)', 1); // eyes
+  eye(g, 14, 10); eye(g, 28, 10);
+  brick(g, 16, 25, 12, 8, 'color-mix(in srgb,var(--green) 55%,var(--page))');        // belly
+  svgEl('line', { x1: 15, y1: 21, x2: 29, y2: 21, stroke: 'var(--ink)', 'stroke-width': 1.4, 'stroke-linecap': 'round' }, g);
   return s;
 }
 export const GUIDES = { duck, dog, giraffe, frog };
