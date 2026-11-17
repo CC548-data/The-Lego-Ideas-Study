@@ -108,13 +108,15 @@ export function mount(app) {
   // leaving a faint trail with the earlier averages.
   // Periods of three calendar years each; the last one is whatever of 2026 the data holds.
   // Each average is the mean of the monthly counts in that period.
+  // calendar months in a period: a month missing from the file had no submissions, so it counts as zero
+  const monthsIn = (a, b) => (+b.slice(0, 4) - +a.slice(0, 4)) * 12 + (+b.slice(5) - +a.slice(5)) + 1;
   const PERIODS = [];
   for (let y0 = 2011; y0 <= +B2.last_month.slice(0, 4); y0 += 3) {
     const a = `${y0}-01`, bWant = `${y0 + 2}-12`, b = bWant > B2.last_month ? B2.last_month : bWant;
     const part = bWant > B2.last_month;
     PERIODS.push([part ? (b.slice(0, 4) === String(y0) ? `${y0} (to ${label(b)})` : `${y0} to ${label(b)}`) : `${y0} to ${y0 + 2}`, a, b]);
   }
-  const ERAS = PERIODS.map(([k, a, b]) => ({ k, x1: x(idx(a)), x2: x(idx(b)) + (W - L - R) / last, v: d3.mean(data.slice(idx(a), idx(b) + 1), (d) => d.n) }));
+  const ERAS = PERIODS.map(([k, a, b]) => ({ k, x1: x(idx(a)), x2: x(idx(b)) + (W - L - R) / last, v: d3.sum(data.filter((d) => d.month >= a && d.month <= b), (d) => d.n) / monthsIn(a, b) }));
   const gTrail = svgEl('g', { class: 'avg-trail' }, svg);
   const trail = ERAS.map((e, n) => {
     const g = svgEl('g', { class: 'avg-era' }, gTrail);
