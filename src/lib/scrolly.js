@@ -4,6 +4,7 @@
 //  - Fade: a step's text stays at full strength while any of it is inside the reading band
 //    (the middle of the screen) and only dims as it leaves, over FADE of the screen height.
 const TRIGGER = 0.7;          // 70% down the viewport
+const TRIGGER_PHONE = 0.92;   // on phones the text card rises from the bottom, so trigger as it appears
 const BAND = [0.14, 0.86];    // reading band, as fractions of viewport height
 const FADE = 0.22;            // distance (fraction of viewport) over which text dims once outside the band
 const DIM = 0.3;              // lowest opacity
@@ -27,7 +28,7 @@ export function scrolly(root, onStep) {
   };
   const update = () => {
     ticking = false;
-    const vh = innerHeight, line = vh * TRIGGER, lo = vh * BAND[0], hi = vh * BAND[1], fade = vh * FADE;
+    const vh = innerHeight, line = vh * (innerWidth < 900 ? TRIGGER_PHONE : TRIGGER), lo = vh * BAND[0], hi = vh * BAND[1], fade = vh * FADE;
     let active = 0;
     steps.forEach((s, i) => {
       const { top, bottom } = textBox(s);

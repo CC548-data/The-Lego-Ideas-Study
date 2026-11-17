@@ -40,3 +40,12 @@
 .sec-history .rules li svg{width:20px;height:16px;margin-top:2px}
 .sec-history .rules b{font-weight:600;white-space:nowrap}
 @media (max-width:899px){.sec-history .rules li{font-size:13.5px}.sec-history .rules{gap:6px}}
+
+/* declutter: one set of labels per step */
+.sec-history .avg-era .avg-val{display:none}
+.sec-history .bare .flaglab{opacity:0}
+.sec-history .bare .pole{opacity:.45}
+.sec-history .flaglab{transition:opacity .4s}
+.sec-history .avg-now-lab.quiet{opacity:0}
+.sec-history .avg-now.quiet{opacity:.35}
+.sec-history .avg-now-lab text{font-size:11px}

@@ -85,7 +85,6 @@ export function mount(app) {
   svgEl('text', { class: 'rowlab', x: lx, y: y(440) + 6 }, g2020).textContent = C.note2020.text;
   svgEl('text', { class: 'val', x: lx, y: y(440) + 22, 'font-size': 13 }, g2020).textContent =
     ['2020-04', '2020-05', '2020-06'].map((m) => data[idx(m)].n).join(' / ');
-  svgEl('text', { class: 'axis-lab', x: lx, y: y(440) + 36 }, g2020).textContent = `${num(y2020.n)} in 2020, ${num(y2019.n)} in 2019`;
 
   // steady-years label
   const gSteady = svgEl('g', { class: 'on-step' }, svg);
@@ -126,9 +125,10 @@ export function mount(app) {
   const placeAvg = (n) => {
     eraAt = n; const e = ERAS[n];
     avgNow.style.transform = `translate(${e.x1}px,${y(e.v)}px) scale(${e.x2 - e.x1},1)`;
-    const lx = Math.min(W - R - 34, Math.max(L + 34, (e.x1 + e.x2) / 2));
-    avgLab.style.transform = `translate(${lx}px,${y(e.v) - 9}px)`;
-    avgTxt.textContent = `avg ${Math.round(e.v)} a month`;
+    const roomRight = e.x2 + 78 < W - R;
+    avgTxt.setAttribute('text-anchor', roomRight ? 'start' : 'end');
+    avgLab.style.transform = roomRight ? `translate(${e.x2 + 6}px,${y(e.v) + 4}px)` : `translate(${e.x1 - 6}px,${y(e.v) + 4}px)`;
+    avgTxt.textContent = `avg ${Math.round(e.v)}`;
     trail.forEach((g, k) => { g.classList.toggle('show', k <= n); g.classList.toggle('cur', k === n); });
   };
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -141,10 +141,11 @@ export function mount(app) {
   const gAvg2 = svgEl('g', { class: 'on-step' }, svg);
   const avg = (g, a, b, v, text, anchor) => {
     svgEl('line', { class: 'avg', x1: x(idx(a)), x2: x(idx(b)), y1: y(v), y2: y(v) }, g);
-    const mid = anchor === 'end' ? x(idx(b)) : (x(idx(a)) + x(idx(b))) / 2;
-    svgEl('text', { class: 'avglab', x: mid, y: y(v) + 14, 'text-anchor': anchor || 'middle' }, g).textContent = text;
+    const left = anchor === 'left';
+    const mid = left ? x(idx(a)) - 5 : anchor === 'end' ? x(idx(b)) : (x(idx(a)) + x(idx(b))) / 2;
+    svgEl('text', { class: 'avglab', x: mid, y: y(v) + (left ? 4 : 14), 'text-anchor': left ? 'end' : anchor || 'middle' }, g).textContent = text;
   };
-  avg(gAvg2, '2020-01', '2020-12', B2.y2020_per_month, `${Math.round(B2.y2020_per_month)} in 2020`);
+  avg(gAvg2, '2020-01', '2020-12', B2.y2020_per_month, `${Math.round(B2.y2020_per_month)} in 2020`, 'left');
   avg(gAvg2, '2026-01', B2.last_month, B2.y2026_per_month, `${Math.round(B2.y2026_per_month)} a month in 2026`, 'end');
   // 2026 label sits above its line so it clears the data
   gAvg2.lastChild.setAttribute('y', y(B2.y2026_per_month) - 22);
@@ -175,11 +176,12 @@ export function mount(app) {
     clipRect.style.width = (R_END[i] >= last ? W : x(R_END[i]) + 2) + 'px';
     off();
     const on = (n, v) => n.classList.toggle('show', v);
-    on(sBand, i === 0); on(gSteady, i === 0);
+    on(sBand, i === 0);
     on(flagsEarly, i >= 1 && i <= 5); on(flagsLate, i >= 3);
+    flagsEarly.classList.toggle('bare', i !== 1); flagsLate.classList.toggle('bare', i !== 3);
     on(band2020, i === 2); on(g2020, i === 2);
     on(gAvg2, i === 4); on(under2026, i === 4);
     moveAvgTo(ERA_END[i]);
-    const quiet = i === 4; avgNow.classList.toggle('quiet', quiet); avgLab.classList.toggle('quiet', quiet);
+    const quiet = i === 4 || i === 5; avgNow.classList.toggle('quiet', i === 4); avgLab.classList.toggle('quiet', quiet);
   });
 }
