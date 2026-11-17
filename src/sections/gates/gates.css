@@ -12,3 +12,5 @@
 .sec-gates .joiner.out{transform:translateX(-90px);opacity:0}
 .sec-gates .arrow{stroke:var(--ink-3);stroke-width:1.5;fill:none;stroke-dasharray:3 3}
 @media (prefers-reduced-motion:reduce){.sec-gates .turn .arms{transition:none}.sec-gates .joiner{transition:none}}
+
+.sec-gates .gate-q{font-size:clamp(19px,1.7vw,24px);line-height:1.4;color:var(--ink-2);max-width:22em}

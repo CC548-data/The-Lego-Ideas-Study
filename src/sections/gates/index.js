@@ -7,9 +7,17 @@ import { detective, GUIDES, person, turnstile } from '../../lib/figures.js';
 
 export const id = 'gates';
 
+// Text hierarchy for "Gate 1 is the crowd - does it change ...?": small label (Gate 1), big name (The crowd),
+// then the question. Display only: the sentence in content/gates.js is untouched; "is" and the dash are not shown.
+const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+const tiers = (b) => {
+  const m = b.text.match(/^(Gate \d) is (.+?) - (.+)$/);
+  return m ? `<p class="kicker">${m[1]}</p><h2>${cap(m[2])}</h2><p class="gate-q">${cap(m[3])}</p>` : t(b, 'h3');
+};
+
 export function mount(app) {
   const { sec, stage, start } = makeScrolly(app, { id, steps: [
-    t(C.s1, 'h2'), t(C.s2, 'h3'), t(C.s3, 'h3'),
+    t(C.s1, 'h2'), tiers(C.s2), tiers(C.s3),
   ] });
 
   const W = 448, H = 200, GY = 168; // ground line
