@@ -120,15 +120,42 @@ export function mount(app) {
   });
   const avgNow = svgEl('line', { class: 'avg-now', x1: 0, x2: 1, y1: 0, y2: 0, 'vector-effect': 'non-scaling-stroke' }, svg);
   const avgLab = svgEl('g', { class: 'avg-now-lab' }, svg);
+  const avgChip = svgEl('rect', { class: 'avg-chip', rx: 3 }, avgLab);
   const avgTxt = svgEl('text', { class: 'val', 'text-anchor': 'middle', 'font-size': 11 }, avgLab);
+  let reveal = 0;
   let eraAt = -1, eraTimer = null;
   const placeAvg = (n) => {
     eraAt = n; const e = ERAS[n];
     avgNow.style.transform = `translate(${e.x1}px,${y(e.v)}px) scale(${e.x2 - e.x1},1)`;
-    const roomRight = e.x2 + 78 < W - R;
-    avgTxt.setAttribute('text-anchor', roomRight ? 'start' : 'end');
-    avgLab.style.transform = roomRight ? `translate(${e.x2 + 6}px,${y(e.v) + 4}px)` : `translate(${e.x1 - 6}px,${y(e.v) + 4}px)`;
+    // Put the label where it covers the least of the data line: try a few spots around the segment
+    // and keep the first one whose box the (revealed) line does not pass through.
+    const bw = 48, bh = 14, ly = y(e.v);
+    const spots = [
+      { ax: 'start', tx: e.x2 + 6, ty: ly + 4 },                 // just past the right end
+      { ax: 'end', tx: e.x1 - 6, ty: ly + 4 },                   // just before the left end
+      { ax: 'middle', tx: (e.x1 + e.x2) / 2, ty: ly - 8 },       // above the middle
+      { ax: 'middle', tx: (e.x1 + e.x2) / 2, ty: ly + 17 },      // below the middle
+      { ax: 'end', tx: e.x2, ty: ly + 30 }, { ax: 'end', tx: e.x2, ty: ly + 44 }, { ax: 'end', tx: e.x2, ty: ly - 22 },
+    ];
+    const hits = (sp) => {
+      const x0 = sp.ax === 'start' ? sp.tx : sp.ax === 'end' ? sp.tx - bw : sp.tx - bw / 2, x1 = x0 + bw, y0 = sp.ty - bh, y1 = sp.ty + 3;
+      if (x0 < L || x1 > W - R + 2 || y0 < TOP - 10 || y1 > BOT - 2) return 1e6;
+      let n = 0;
+      for (let i = 1; i <= Math.min(reveal, last); i++) {
+        const xa = x(i - 1), xb = x(i); if (xb < x0 - 1 || xa > x1 + 1) continue;
+        const ya = y(data[i - 1].n), yb = y(data[i].n);
+        if (Math.max(ya, yb) >= y0 && Math.min(ya, yb) <= y1) n++;
+      }
+      return n;
+    };
+    let best = spots[0], bestN = Infinity;
+    for (const sp of spots) { const n = hits(sp); if (n < bestN) { best = sp; bestN = n; } if (n === 0) break; }
+    avgTxt.setAttribute('text-anchor', best.ax);
+    avgLab.style.transform = `translate(${best.tx}px,${best.ty}px)`;
     avgTxt.textContent = `avg ${Math.round(e.v)}`;
+    // solid chip behind the label so it stays readable wherever it lands
+    const bb = avgTxt.getBBox();
+    for (const [k, v] of [['x', bb.x - 4], ['y', bb.y - 1.5], ['width', bb.width + 8], ['height', bb.height + 3]]) avgChip.setAttribute(k, v);
     trail.forEach((g, k) => { g.classList.toggle('show', k <= n); g.classList.toggle('cur', k === n); });
   };
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -155,7 +182,6 @@ export function mount(app) {
   const xh = svgEl('line', { class: 'xh', y1: TOP - 6, y2: BOT }, svg);
   const xdot = svgEl('circle', { class: 'xdot', r: 4 }, svg);
   const overlay = svgEl('rect', { class: 'overlay', x: L, y: 0, width: W - L - R, height: BOT }, svg);
-  let reveal = 0;
   const off = () => { xh.style.opacity = 0; xdot.style.opacity = 0; T.hide(); };
   overlay.addEventListener('pointermove', (e) => {
     const r = svg.getBoundingClientRect(), sx = (e.clientX - r.left) / r.width * W;

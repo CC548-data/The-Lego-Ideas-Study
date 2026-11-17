@@ -49,3 +49,7 @@
 .sec-history .avg-now-lab.quiet{opacity:0}
 .sec-history .avg-now.quiet{opacity:.35}
 .sec-history .avg-now-lab text{font-size:11px}
+
+.sec-history .avg-chip{fill:var(--page);stroke:var(--s2);stroke-width:1}
+.sec-history .avg-now-lab text{stroke:none}
+.sec-history .avglab,.sec-history .flaglab{stroke-width:5px}
