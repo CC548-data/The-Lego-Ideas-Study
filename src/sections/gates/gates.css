@@ -2,15 +2,27 @@
 .sec-gates .ground{fill:var(--plate);stroke:var(--rule);stroke-width:.8}
 .sec-gates .gstud{fill:var(--stud-off);stroke:var(--stud-off-ring);stroke-width:.6}
 .sec-gates .tag{fill:var(--page);stroke:var(--ink);stroke-width:1.2;transition:fill .4s}
-.sec-gates .turn .arms{transition:transform 1.4s ease-in-out}
-.sec-gates .turn.hi .arms{transform:rotate(240deg)}
 .sec-gates .turn .arm{transition:fill .4s}
 .sec-gates .turn.hi .arm{fill:var(--hi)}
 .sec-gates .turn.hi .tag{fill:var(--hi)}
 .sec-gates .turn:not(.hi){opacity:.9}
-.sec-gates .joiner{transition:transform 1.4s ease-out,opacity .6s}
-.sec-gates .joiner.out{transform:translateX(-90px);opacity:0}
 .sec-gates .arrow{stroke:var(--ink-3);stroke-width:1.5;fill:none;stroke-dasharray:3 3}
-@media (prefers-reduced-motion:reduce){.sec-gates .turn .arms{transition:none}.sec-gates .joiner{transition:none}}
 
 .sec-gates .gate-q{font-size:clamp(19px,1.7vw,24px);line-height:1.4;color:var(--ink-2);max-width:22em}
+
+/* scroll-driven line-up */
+.sec-gates .step{min-height:150vh}
+.sec-gates .step:first-child{min-height:90vh}
+.sec-gates .steps{padding-bottom:45vh}
+.sec-gates .walker .mark{font:700 15px/1 var(--body);fill:var(--ink)}
+.sec-gates .walker.win .mark{fill:var(--ink)}
+.sec-gates svg.viz{overflow:hidden}
+@media (max-width:899px){
+  .sec-gates .step{min-height:150svh;justify-content:flex-start}
+  .sec-gates .step:first-child{min-height:120svh;justify-content:flex-start}
+  .sec-gates .steps{padding-bottom:45svh}
+  /* keep each card parked low on the screen while its gate is working, so it never crosses the line-up */
+  .sec-gates .step>.card{position:sticky;top:58svh;transition:opacity .3s}
+  /* only the current step's card shows, so an outgoing card never rides up over the line-up */
+  .sec-gates .step:not(.on)>.card{opacity:0}
+}
