@@ -25,11 +25,15 @@ export function mount(app) {
   const era = (k) => B2.eras[k].per_month;
   const topMonths = Object.fromEntries(B2.top_months);
 
+  // One line per rule change, in the colour of its brick flag on the chart (with the same little brick beside it).
+  const rules = (fs) => `<ul class="rules ph">${fs.map((f) => `<li style="--c:${f.colour};--dark:${f.dark || 74}%">
+    <svg viewBox="0 0 14 11" aria-hidden="true"><rect x="2.4" y=".7" width="3.2" height="2.6" fill="var(--c)" stroke="var(--ink)" stroke-width="1"/><rect x="8.4" y=".7" width="3.2" height="2.6" fill="var(--c)" stroke="var(--ink)" stroke-width="1"/><rect x=".6" y="3.2" width="12.8" height="7.2" rx="1" fill="var(--c)" stroke="var(--ink)" stroke-width="1"/></svg>
+    <span><b>${f.when}</b> ${f.line}</span></li>`).join('')}</ul>`;
   const steps = [
     `${t(C.kicker, 'p', 'kicker')}${t(C.title, 'h2')}${t(C.steady, 'p', 'cap')}`,
-    `${t(C.rulesKicker, 'p', 'kicker')}${t(C.rulesTitle, 'h3')}${t(C.rulesCap, 'p', 'cap')}`,
+    `${t(C.rulesKicker, 'p', 'kicker')}${t(C.rulesTitle, 'h3')}${rules(C.flags.filter((f) => !f.late))}${t(C.rulesCap, 'p', 'cap')}`,
     `${t(C.y2020Kicker, 'p', 'kicker')}<div class="num ${C.y2020Num.src === 'placeholder' ? 'ph' : ''}">${C.y2020Num.text}<small>${C.y2020Small.text}</small></div>${t(C.y2020Cap, 'p', 'cap')}`,
-    `${t(C.capKicker, 'p', 'kicker')}<div class="num ${C.capNum.src === 'placeholder' ? 'ph' : ''}">${C.capNum.text}<small>${C.capSmall.text}</small></div>${t(C.capCap, 'p', 'cap')}`,
+    `${t(C.capKicker, 'p', 'kicker')}<div class="num ${C.capNum.src === 'placeholder' ? 'ph' : ''}">${C.capNum.text}<small>${C.capSmall.text}</small></div>${rules(C.flags.filter((f) => f.late))}`,
     `${t(C.nowKicker, 'p', 'kicker')}<div class="num ${C.nowNum.src === 'placeholder' ? 'ph' : ''}">${C.nowNum.text}<small>${C.nowSmall.text}</small></div>${t(C.nowCap, 'p', 'cap')}`,
     `${t(C.close, 'h2')}`,
   ];
@@ -93,8 +97,8 @@ export function mount(app) {
   C.flags.forEach((f, k) => {
     const g = f.late ? flagsLate : flagsEarly;
     const i = idx(f.month), fx = x(i), fy = f.late ? 14 : 14 + k * 16;
-    svgEl('line', { class: 'pole', x1: fx, x2: fx, y1: fy, y2: y(data[i].n) }, g);
-    brickSide(g, fx, fy - 4, 9, 6, 'var(--ink-3)', 2);
+    svgEl('line', { class: 'pole', x1: fx, x2: fx, y1: fy, y2: y(data[i].n), style: `stroke:color-mix(in srgb,${f.colour} 80%,#000)` }, g);
+    brickSide(g, fx, fy - 4, 9, 6, f.colour, 2);
     const txt = svgEl('text', { class: 'flaglab', x: f.late ? fx - 4 : fx + 13, y: fy + 3, 'text-anchor': f.late ? 'end' : 'start' }, g);
     txt.textContent = f.label;
     hover(svgEl('rect', { class: 'hit', x: f.late ? fx - 130 : fx - 3, y: fy - 9, width: f.late ? 136 : 135, height: 15, rx: 2 }, g), f.tip);
