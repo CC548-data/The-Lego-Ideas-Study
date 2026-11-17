@@ -1,11 +1,25 @@
-// Funnel slot. Tina is prototyping the cascade separately (see prototypes/); this holds her copy
-// and a marked space so the story reads end to end.
+// The funnel: Tina's cascade prototype I (side-on piles), embedded as a section.
+// The drawing code is generated from prototypes/i-cascade-piles.html by scripts/embed-funnel.mjs.
 import './funnel.css';
-import { lines, flagIndex, slot } from '../../../content/funnel.js';
-import { makeSection } from '../../lib/section.js';
-import { notes } from '../intro/index.js';
+import { initCascade } from './cascade.generated.js';
+
 export const id = 'funnel';
+
+// Pacing. T = screens of scroll per stage-to-stage fall (the prototype used 1.7), CODA = screens for
+// the zoom-out at the end (was 1.2), DAMP = how gently the bricks catch up with the scroll, in ms (was 130).
+export const PACE = { T: 2.8, CODA: 1.8, DAMP: 240 };
+
 export function mount(app) {
-  makeSection(app, { id, html: `<div class="slot ph"><p class="hand">${slot.text}</p></div>
-    <div class="prose">${lines.map((l, i) => `<p class="${i === flagIndex ? 'flag' : ''}">${notes(l)}</p>`).join('')}</div>` });
+  const sec = document.createElement('section');
+  sec.id = id; sec.className = 'sec-funnel';
+  sec.innerHTML = `<div class="fx-stage">
+      <canvas class="fx-cv" role="img" aria-label="Piles of bricks, one pile per stage. 32,979 ideas submitted; 20,366 reached 100 supporters; 6,044 reached 1,000; 1,622 reached 5,000; 1,267 reached 10,000; 78 approved."></canvas>
+      <div class="fx-txt"></div>
+      <div class="fx-tip"></div>
+      <div class="fx-nav" hidden><button class="fx-back" type="button">Back</button><span class="fx-pos"></span><button class="fx-next" type="button">Next</button></div>
+    </div>
+    <div class="fx-spacer"></div>
+    <div class="fx-dwell"></div>`;
+  app.appendChild(sec);
+  initCascade(sec, PACE);
 }

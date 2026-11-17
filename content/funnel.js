@@ -1,3 +1,6 @@
+// NOT SHOWN ON THE PAGE since 17 Nov: the funnel section now uses cascade prototype I, which carries its own
+// step text (edit it in prototypes/i-cascade-piles.html, then run `node scripts/embed-funnel.mjs`).
+// Kept as the record of the longer v1.0 funnel copy.
 // Tina's v1.0 funnel copy, verbatim (lines 169-181). The funnel visual itself is being prototyped separately.
 export const lines = [
   "Since 2008 fans have submitted an accumulated <b>32,979 ideas.</b>* excludes 527 archived ideas and 45 pages returning as 403 errors.",

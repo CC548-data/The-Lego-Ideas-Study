@@ -40,3 +40,9 @@ Section code in `src/sections/<id>/`, words in `content/<id>.js` (story.js for h
 - Guide animal scales down in the turnstile queue.
 - Hosting not chosen. The repo is private, so GitHub Pages needs a paid plan or a public repo;
   Netlify or Cloudflare Pages can deploy `dist/` from a private repo for free.
+
+## Funnel (17 Nov, later)
+The funnel slot now runs cascade prototype I (side-on piles). `scripts/embed-funnel.mjs` converts
+`prototypes/i-cascade-piles.html` into `src/sections/funnel/cascade.generated.js`; re-run it after editing the
+prototype. Pacing lives in `PACE` in `src/sections/funnel/index.js` (2.8 screens per fall, was 1.7).
+The longer v1.0 funnel paragraphs (including the flagged "93.8% ... Not Approved" line) are no longer on the page.
