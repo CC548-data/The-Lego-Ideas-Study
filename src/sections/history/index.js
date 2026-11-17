@@ -33,7 +33,7 @@ export function mount(app) {
     `${t(C.nowKicker, 'p', 'kicker')}<div class="num ${C.nowNum.src === 'placeholder' ? 'ph' : ''}">${C.nowNum.text}<small>${C.nowSmall.text}</small></div>${t(C.nowCap, 'p', 'cap')}`,
     `${t(C.close, 'h2')}`,
   ];
-  const { sec, stage, start } = makeScrolly(app, { id, steps });
+  const { sec, stage, start } = makeScrolly(app, { id, steps, legends: steps.map(() => C.avgKey.text) });
 
   // ---------- chart ----------
   const W = 448, H = 322, L = 30, R = 8, TOP = 84, BOT = 290;
@@ -100,15 +100,46 @@ export function mount(app) {
     hover(svgEl('rect', { class: 'hit', x: f.late ? fx - 130 : fx - 3, y: fy - 9, width: f.late ? 136 : 135, height: 15, rx: 2 }, g), f.tip);
   });
 
-  // era averages (dashed), from the stats pack
-  const gAvg1 = svgEl('g', { class: 'on-step' }, svg), gAvg2 = svgEl('g', { class: 'on-step' }, svg);
+  // Moving average line (red): the average ideas a month for each period, from the stats pack.
+  // It starts on 2011 to 2014 and steps to each later period as that period is revealed,
+  // leaving a faint trail with the earlier averages.
+  const ERAS = [['2011-2014', '2011-01', '2014-12'], ['2015-2016', '2015-01', '2016-12'], ['2017-2019', '2017-01', '2019-12'],
+    ['2020-2021', '2020-01', '2021-12'], ['2022-Sep 2024', '2022-01', '2024-09'], ['Oct 2024-Sep 2026', '2024-10', B2.last_month]]
+    .map(([k, a, b]) => ({ k, x1: x(idx(a)), x2: x(idx(b)) + (W - L - R) / last, v: era(k) }));
+  const gTrail = svgEl('g', { class: 'avg-trail' }, svg);
+  const trail = ERAS.map((e, n) => {
+    const g = svgEl('g', { class: 'avg-era' }, gTrail);
+    if (n) svgEl('line', { x1: e.x1, x2: e.x1, y1: y(ERAS[n - 1].v), y2: y(e.v), class: 'riser' }, g);
+    svgEl('line', { x1: e.x1, x2: e.x2, y1: y(e.v), y2: y(e.v) }, g);
+    svgEl('text', { class: 'avg-val', x: (e.x1 + e.x2) / 2, y: y(e.v) - 4, 'text-anchor': 'middle' }, g).textContent = Math.round(e.v);
+    hover(svgEl('rect', { class: 'hit', x: e.x1, y: y(e.v) - 7, width: e.x2 - e.x1, height: 14 }, g), `${e.k.replace('-', ' to ')}<br>average ${Math.round(e.v)} ideas a month`);
+    return g;
+  });
+  const avgNow = svgEl('line', { class: 'avg-now', x1: 0, x2: 1, y1: 0, y2: 0, 'vector-effect': 'non-scaling-stroke' }, svg);
+  const avgLab = svgEl('g', { class: 'avg-now-lab' }, svg);
+  const avgTxt = svgEl('text', { class: 'val', 'text-anchor': 'middle', 'font-size': 11 }, avgLab);
+  let eraAt = -1, eraTimer = null;
+  const placeAvg = (n) => {
+    eraAt = n; const e = ERAS[n];
+    avgNow.style.transform = `translate(${e.x1}px,${y(e.v)}px) scale(${e.x2 - e.x1},1)`;
+    const lx = Math.min(W - R - 34, Math.max(L + 34, (e.x1 + e.x2) / 2));
+    avgLab.style.transform = `translate(${lx}px,${y(e.v) - 9}px)`;
+    avgTxt.textContent = `avg ${Math.round(e.v)} a month`;
+    trail.forEach((g, k) => { g.classList.toggle('show', k <= n); g.classList.toggle('cur', k === n); });
+  };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const moveAvgTo = (target) => {
+    clearTimeout(eraTimer);
+    if (still || target <= eraAt) { placeAvg(target); return; }
+    const hop = () => { placeAvg(eraAt + 1); if (eraAt < target) eraTimer = setTimeout(hop, 850); };
+    hop();
+  };
+  const gAvg2 = svgEl('g', { class: 'on-step' }, svg);
   const avg = (g, a, b, v, text, anchor) => {
     svgEl('line', { class: 'avg', x1: x(idx(a)), x2: x(idx(b)), y1: y(v), y2: y(v) }, g);
     const mid = anchor === 'end' ? x(idx(b)) : (x(idx(a)) + x(idx(b))) / 2;
     svgEl('text', { class: 'avglab', x: mid, y: y(v) + 14, 'text-anchor': anchor || 'middle' }, g).textContent = text;
   };
-  avg(gAvg1, '2022-01', '2024-09', era('2022-Sep 2024'), `${Math.round(era('2022-Sep 2024'))} a month`);
-  avg(gAvg1, '2024-10', `${B2.last_month}`, era('Oct 2024-Sep 2026'), `${Math.round(era('Oct 2024-Sep 2026'))} a month`, 'end');
   avg(gAvg2, '2020-01', '2020-12', B2.y2020_per_month, `${Math.round(B2.y2020_per_month)} in 2020`);
   avg(gAvg2, '2026-01', B2.last_month, B2.y2026_per_month, `${Math.round(B2.y2026_per_month)} a month in 2026`, 'end');
   // 2026 label sits above its line so it clears the data
@@ -133,6 +164,7 @@ export function mount(app) {
   overlay.addEventListener('pointerleave', off);
 
   // ---------- steps ----------
+  const ERA_END = [2, 2, 3, 5, 5, 5]; // last period shown at each step
   const R_END = [idx('2019-12'), idx('2019-12'), idx('2021-12'), last, last, last];
   start((i) => {
     reveal = R_END[i];
@@ -142,6 +174,8 @@ export function mount(app) {
     on(sBand, i === 0); on(gSteady, i === 0);
     on(flagsEarly, i >= 1 && i <= 5); on(flagsLate, i >= 3);
     on(band2020, i === 2); on(g2020, i === 2);
-    on(gAvg1, i === 3); on(gAvg2, i === 4); on(under2026, i === 4);
+    on(gAvg2, i === 4); on(under2026, i === 4);
+    moveAvgTo(ERA_END[i]);
+    const quiet = i === 4; avgNow.classList.toggle('quiet', quiet); avgLab.classList.toggle('quiet', quiet);
   });
 }

@@ -29,4 +29,5 @@ export const history = {
     { month: '2024-09', label: 'Sep 2024 · cap to 5,000', tip: 'Sep 2024: cap raised to 5,000 pieces', late: true },
   ],
   note2020: { src: 'placeholder', text: 'Apr, May, Jun 2020' },
+  avgKey: { src: 'placeholder', text: 'Red line: average ideas a month in each period.' },
 };

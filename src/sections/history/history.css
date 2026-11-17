@@ -20,3 +20,16 @@
 .sec-history .close-line{font-family:var(--display);font-weight:var(--display-w);font-size:1.15em}
 .sec-history .avglab,.sec-history .rowlab,.sec-history .flaglab{paint-order:stroke;stroke:var(--page);stroke-width:3px;stroke-linejoin:round}
 @media (max-width:899px){.sec-history .step:first-child{justify-content:flex-end}}
+
+/* moving period-average line */
+.sec-history .avg-era line{stroke:var(--s2);stroke-width:2.2;opacity:.8}
+.sec-history .avg-era .riser{stroke-width:1;stroke-dasharray:2 2}
+.sec-history .avg-era{opacity:0;transition:opacity .5s}
+.sec-history .avg-era.show{opacity:1}
+.sec-history .avg-era.cur line{opacity:0}
+.sec-history .avg-era .avg-val{font-size:8.5px;font-weight:600;fill:var(--ink-2);paint-order:stroke;stroke:var(--page);stroke-width:3px}
+.sec-history .avg-era.cur .avg-val{opacity:0}
+.sec-history .avg-now{stroke:var(--s2);stroke-width:3.5;stroke-linecap:butt;transition:transform .75s cubic-bezier(.5,0,.2,1),opacity .3s;transform-origin:0 0}
+.sec-history .avg-now-lab{transition:transform .75s cubic-bezier(.5,0,.2,1),opacity .3s}
+.sec-history .avg-now-lab text{paint-order:stroke;stroke:var(--page);stroke-width:4px}
+.sec-history .quiet{opacity:.35}
