@@ -18,7 +18,13 @@ export function journey() {
   const duo = bar.querySelector('.duo'), done = bar.querySelector('.done'), links = [...bar.querySelectorAll('.stop')];
   duo.querySelector('.det').appendChild(detective(58));
   const pal = duo.querySelector('.pal');
-  const setPal = (name) => { pal.innerHTML = ''; pal.appendChild((GUIDES[name] || GUIDES.duck)(46)); };
+  // The companion joins the trail only once the machine has produced one; until then the detective walks alone.
+  const setPal = (name) => {
+    pal.innerHTML = '';
+    if (!GUIDES[name]) { pal.hidden = true; return; }
+    pal.appendChild(GUIDES[name](46)); pal.hidden = false;
+    pal.classList.remove('joined'); void pal.offsetWidth; pal.classList.add('joined');
+  };
   setPal(window.__guide); document.addEventListener('guide', (e) => setPal(e.detail.name));
   links.forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); pts[+a.dataset.i].el.scrollIntoView({ behavior: 'smooth' }); }));
 

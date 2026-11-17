@@ -31,3 +31,8 @@ body.has-journey #draft-toggle{bottom:92px}
   body.has-journey #draft-toggle{bottom:64px}
 }
 @media (prefers-reduced-motion:reduce){#journey .duo.walking .who{animation:none}}
+
+#journey .duo .pal[hidden]{display:none}
+#journey .duo .pal.joined{animation:jjoin .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes jjoin{from{transform:translateY(-18px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){#journey .duo .pal.joined{animation:none}}
