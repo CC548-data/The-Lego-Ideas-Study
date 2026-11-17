@@ -23,3 +23,4 @@ body[data-draft="on"] .note::before{content:'your note: ';text-transform:upperca
 .sec-intro-lead .lead{max-width:none}
 /* start the first step lower so the chart is fully on screen before its first column is cued */
 @media (min-width:900px){ .sec-intro .step:first-child{padding-top:34vh} }
+.sec-intro .col:not(.show){pointer-events:none}
