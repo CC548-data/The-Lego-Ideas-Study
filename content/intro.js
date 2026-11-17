@@ -32,7 +32,11 @@ export const viz = {
   redesigns: { src: 'placeholder', text: 'Major redesigns over fifty years. One slab = one redesign; dashed slabs show the upper estimate.' },
   cols: ['Cars', 'Packaged goods', 'Electronics', 'The brick'],
   ranges: [[7, 10], [5, 7], [20, 25], [0, 0]], // from the paragraph above
-  brick: { src: 'placeholder', text: 'same stud and tube since 1958' },
+  brick: { src: 'placeholder', text: 'same stud and tube since' },
+  stud: { src: 'placeholder', text: 'stud' },
+  tube: { src: 'placeholder', text: 'tube' },
+  patent: { src: 'placeholder', text: 'US patent 3,005,282, "Toy building brick". Priority 28 January 1958, granted 24 October 1961.' },
+  patentSlot: { src: 'placeholder', text: 'Patent drawing goes here. Save sheet 1 as src/assets/patent-us3005282.png' },
   sets: { src: 'placeholder', text: 'sets since 1949' },
   kuso: { src: 'placeholder', text: 'kūsō: daydream' },
   era: { src: 'placeholder', text: 'sets have come out since 2008. One stud = 1% of all sets ever made.' },

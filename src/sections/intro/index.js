@@ -18,7 +18,7 @@ export function mount(app) {
   const { sec, stage, start } = makeScrolly(app, { id, steps: paras.slice(1).map((ps) => ps.map((p) => `<p>${cue(notes(p))}</p>`).join('')) });
   const W = 448, H = 300;
   const svg = svgEl('svg', { class: 'viz', viewBox: `0 0 ${W} ${H}`, role: 'img',
-    'aria-label': `Major redesigns in fifty years: cars 7 to 10, packaged goods 5 to 7, electronics 20 to 25, the brick none since ${N.patentYear}. ${num(N.setsAllTime)} sets since 1949, ${num(N.setsSince2008)} of them (${N.pctSince2008}%) since 2008.` }, stage);
+    'aria-label': `Major redesigns in fifty years: cars 7 to 10, packaged goods 5 to 7, electronics 20 to 25, the brick none since ${N.patentYear}. Side-on cutaway of a brick showing studs on top and tubes inside, beside the 1958 patent drawing. ${num(N.setsAllTime)} sets since 1949, ${num(N.setsSince2008)} of them (${N.pctSince2008}%) since 2008.` }, stage);
   const views = [];
   const view = () => { const g = svgEl('g', { class: 'view off' }, svg); views.push(g); return g; };
   const label = (g, x, y, text, cls = 'axis-lab', anchor = 'middle') => { const e = svgEl('text', { x, y, class: cls, 'text-anchor': anchor }, g); e.textContent = text; return e; };
@@ -61,11 +61,40 @@ export function mount(app) {
   });
   svgEl('foreignObject', { x: 0, y: 0, width: W, height: 34 }, v0).innerHTML = t(viz.redesigns, 'p', 'vizcap');
 
-  // V1: the brick.
+  // V1: the brick, side-on and cut open to show the studs on top and the tubes inside,
+  // beside the original patent drawing (or a slot for it until the image is added).
   const v1 = view();
-  brickTop(v1, W / 2 - 120, 70, 4, 2, 60, 'var(--red)');
-  label(v1, W / 2, 232, String(N.patentYear), 'val intro-big');
-  label(v1, W / 2, 262, viz.brick.text, 'rowlab');
+  const inkS = { stroke: 'var(--ink)', 'stroke-width': 1.6, 'stroke-linejoin': 'round' };
+  const bx = 22, by = 96, U = 55, bwid = 4 * U, bhgt = 82, wall = 9, RED = 'var(--red)';
+  for (let k = 0; k < 4; k++) svgEl('rect', { x: bx + k * U + 11, y: by - 13, width: U - 22, height: 13.8, rx: 1.5, fill: RED, ...inkS }, v1);          // studs
+  svgEl('path', { d: `M${bx} ${by}h${bwid}v${bhgt}h${-wall}v${-(bhgt - wall)}h${-(bwid - 2 * wall)}v${bhgt - wall}h${-wall}z`, fill: RED, ...inkS }, v1); // shell, open underneath
+  for (let k = 1; k < 4; k++) {                                                                                                                             // tubes, in section
+    const cx = bx + k * U;
+    svgEl('rect', { x: cx - 14, y: by + wall, width: 5.5, height: bhgt - wall, fill: RED, ...inkS }, v1);
+    svgEl('rect', { x: cx + 8.5, y: by + wall, width: 5.5, height: bhgt - wall, fill: RED, ...inkS }, v1);
+  }
+  svgEl('line', { x1: bx - 8, x2: bx + bwid + 8, y1: by + bhgt + 0.8, y2: by + bhgt + 0.8, class: 'axis-line' }, v1);
+  const note = (text, x, y, x2, y2) => {
+    label(v1, x, y, text, 'rowlab', 'start');
+    svgEl('path', { d: `M${x + 4} ${y + 4}Q${(x + x2) / 2 - 6} ${(y + y2) / 2 + 4} ${x2} ${y2}`, fill: 'none', stroke: 'var(--ink-2)', 'stroke-width': 1.2, 'stroke-linecap': 'round' }, v1);
+    svgEl('circle', { cx: x2, cy: y2, r: 2, fill: 'var(--ink-2)' }, v1);
+  };
+  note(viz.stud.text, bx + 6, 60, bx + U + U / 2, by - 7);
+  note(viz.tube.text, bx + U * 3 + 4, 214, bx + 2 * U + 11, by + 50);
+  label(v1, bx, 236, viz.brick.text, 'rowlab', 'start');
+  label(v1, bx, 278, String(N.patentYear), 'val intro-big', 'start');
+  // patent sheet: built in if src/assets/patent-us3005282.(png|jpg|webp) exists
+  const px = 268, py = 44, pw = 160, ph = 214;
+  const sheets = import.meta.glob('../../assets/patent-us3005282.{png,jpg,jpeg,webp}', { eager: true, query: '?inline', import: 'default' });
+  const sheet = Object.values(sheets)[0];
+  if (sheet) {
+    svgEl('rect', { x: px, y: py, width: pw, height: ph, fill: '#fff', stroke: 'var(--ink)', 'stroke-width': 1 }, v1);
+    svgEl('image', { href: sheet, x: px + 4, y: py + 4, width: pw - 8, height: ph - 8, preserveAspectRatio: 'xMidYMid meet' }, v1);
+  } else {
+    svgEl('rect', { x: px, y: py, width: pw, height: ph, rx: 3, fill: 'color-mix(in srgb,var(--plate) 60%,transparent)', stroke: 'var(--ink-3)', 'stroke-width': 1.2, 'stroke-dasharray': '5 4' }, v1);
+    svgEl('foreignObject', { x: px + 10, y: py + 70, width: pw - 20, height: 90 }, v1).innerHTML = `<p class="vizcap" style="text-align:center">${viz.patentSlot.text}</p>`;
+  }
+  svgEl('foreignObject', { x: px, y: py + ph + 5, width: pw, height: 36 }, v1).innerHTML = t(viz.patent, 'p', 'vizcap');
 
   // V2: all-time sets.
   const v2 = view();
@@ -97,7 +126,7 @@ export function mount(app) {
   let step = 0;
   // A cue has fired once its phrase has scrolled above the cue line (62% down the screen).
   const cueEls = [...sec.querySelectorAll('.cue')];
-  const fired = (key) => { const e = cueEls.find((x) => x.dataset.cue === key); return !!e && e.getBoundingClientRect().top < innerHeight * 0.62; };
+  const fired = (key) => { const e = cueEls.find((x) => x.dataset.cue === key); return !!e && e.getBoundingClientRect().top < innerHeight * (innerWidth < 900 ? 0.92 : 0.62); };
   function cues() {
     colGs.forEach((g, c) => g.classList.toggle('show', fired('c' + c)));
     cols.classList.toggle('four', fired('c3'));
