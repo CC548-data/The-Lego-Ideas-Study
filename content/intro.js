@@ -1,5 +1,5 @@
 // Tina's v1.0 draft, verbatim (docs/draft-source.md lines 149-167). Edit wording here.
-// Stage directions in [square brackets] are her notes; they render as margin notes in draft mode.
+// Stage directions in [square brackets] are her working notes; they are kept here but never shown on the page.
 export const paras = [
   [
     "Have you ever stood in front of a shelf and wondered who decided that particular thing deserved to exist?"

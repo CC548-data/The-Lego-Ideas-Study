@@ -1,8 +1,5 @@
 .sec-intro .step p{max-width:32em}
 .sec-intro .step{gap:1em}
-.note{display:none}
-body[data-draft="on"] .note{display:block;font:600 12px/1.35 var(--body);color:var(--ink-2);border-left:3px solid var(--hi);padding:2px 0 2px 8px;margin-top:8px}
-body[data-draft="on"] .note::before{content:'your note: ';text-transform:uppercase;letter-spacing:.06em;font-size:10px}
 .sec-intro .vizcap,.vizcap{font:400 9px/1.35 var(--body);color:var(--ink-2);margin:0}
 .sec-intro .rise{opacity:0;transform:translateY(-14px);transition:opacity .3s var(--d,0ms),transform .35s var(--d,0ms)}
 .sec-intro .col.show .rise{opacity:1;transform:none}

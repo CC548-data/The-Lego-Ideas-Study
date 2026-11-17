@@ -110,3 +110,6 @@ body[data-draft="off"] #draft-toggle::after{content:''}
 .viz-legend{order:9;margin:12px 0 0;font:400 13px/1.4 var(--body);color:var(--ink-3);min-height:1.4em;transition:opacity .3s}
 .viz-legend.empty{opacity:0}
 @media (max-width:899px){.viz-legend{font-size:11.5px;margin-top:8px;padding:0 12px}}
+
+/* A note Tina asks to show on the page: small text with the yellow accent bar. Use class="note". */
+.note{display:block;font:600 13px/1.4 var(--body);color:var(--ink-2);border-left:3px solid var(--hi);padding:2px 0 2px 10px;margin-top:8px;max-width:34em}

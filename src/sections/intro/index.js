@@ -5,8 +5,9 @@ import { makeScrolly, makeSection, t, num, hover } from '../../lib/section.js';
 import { svgEl, stud, brickTop, brickSide } from '../../lib/brick.js';
 
 export const id = 'intro';
-// [stage directions] in the draft become margin notes, visible in draft mode only.
-export const notes = (s) => s.replace(/<i>\s*\[(.+?)\]\s*<\/i>/g, '<span class="note">$1</span>');
+// [Stage directions] in the draft are Tina's working notes. They stay in the content files for
+// reference but are never rendered on the page.
+export const notes = (s) => s.replace(/\s*<i>\s*\[(.+?)\]\s*<\/i>/g, '');
 
 export function mount(app) {
   // The opening question stands alone, full width, before the scrolling steps begin.
