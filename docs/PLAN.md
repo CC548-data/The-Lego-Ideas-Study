@@ -46,3 +46,7 @@ The funnel slot now runs cascade prototype I (side-on piles). `scripts/embed-fun
 `prototypes/i-cascade-piles.html` into `src/sections/funnel/cascade.generated.js`; re-run it after editing the
 prototype. Pacing lives in `PACE` in `src/sections/funnel/index.js` (2.8 screens per fall, was 1.7).
 The longer v1.0 funnel paragraphs (including the flagged "93.8% ... Not Approved" line) are no longer on the page.
+
+## Staff Pick definition (sources)
+- LEGO help: https://lego.com/en-us/service/help-topics/article/what-are-lego-ideas-staff-picks-and-how-are-they-chosen
+- LEGO Ideas knowledge base: https://legoideas.uservoice.com/knowledgebase/articles/368228-what-are-staff-picks-and-how-are-they-chosen

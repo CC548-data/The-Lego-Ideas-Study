@@ -14,7 +14,7 @@ export function mount(app) {
   const eraN = S.era_adjusted_approval;
   const ps = S.cohort_r10k;
   const steps = [
-    `<p class="kicker">${C.kicker.text}</p>${t(C.title, 'h2')}${t(C.line)}
+    `<p class="kicker">${C.kicker.text}</p>${t(C.title, 'h2')}${t(C.line)}${t(C.whatIs, 'p', 'whatis')}
      <p class="num">${num(S.picks_total)}</p>${t(C.introCap, 'p', 'cap')}`,
     `${t(C.timingHead, 'h3')}<p class="num">+${g1k.median} days</p>${t(C.timingMedian, 'p', 'cap')}${t(C.timingShare, 'p', 'cap')}`,
     `${t(C.gate1Kicker, 'p', 'kicker')}${t(C.gate1Q, 'h3')}

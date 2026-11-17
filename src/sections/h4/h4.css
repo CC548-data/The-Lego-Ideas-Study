@@ -10,3 +10,6 @@
 .sec-h4 .whisker{stroke:var(--ink);stroke-width:1.6}
 .sec-h4 .hand-svg{font-family:var(--hand)!important;font-size:17px;font-weight:600;fill:var(--ink-2)!important}
 @media (prefers-reduced-motion:reduce){.sec-h4 .flag-g,.sec-h4 .appear{transition:none}}
+
+.sec-h4 .whatis{font-size:15.5px;line-height:1.45;color:var(--ink-2);border-left:3px solid var(--hi);padding-left:10px;max-width:30em}
+@media (max-width:899px){.sec-h4 .whatis{font-size:13px}}

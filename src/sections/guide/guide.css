@@ -33,3 +33,6 @@
   .sec-guide .checklist b{font-size:16px}.sec-guide .checklist span{font-size:13px}.sec-guide .checklist{gap:7px}
   .sec-guide .btn{font-size:16px;padding:12px 16px}
 }
+
+.sec-guide .list-part{padding-bottom:6vh}
+.sec-guide .machine-part .foot{align-self:flex-start;margin-top:10px}

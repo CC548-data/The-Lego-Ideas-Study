@@ -36,6 +36,10 @@ export function mount(app) {
       <ol class="checklist">${hypotheses.map((h) => `<li><span class="dot" aria-hidden="true">${h.n}</span><div><b>${h.title}</b><span>${h.line}</span></div></li>`).join('')}</ol>
       <div class="foot"><span class="detective-slot"></span><span class="guide-slot"></span></div>
     </div>` });
+  // Order: the detective's ideas (the five hunches) come first, then "but first we need to blend in" and the machine.
+  // The detective and the new guide stand together under the machine.
+  const listPart = sec.querySelector('.list-part'), machPart = sec.querySelector('.machine-part');
+  sec.insertBefore(listPart, machPart); machPart.appendChild(sec.querySelector('.foot'));
   sec.querySelectorAll('.detective-slot').forEach((n) => n.appendChild(detective(86)));
   const quote = (n) => { n.innerHTML = '&ldquo;' + n.innerHTML + '&rdquo;'; };
   sec.querySelectorAll('.hand').forEach(quote);
