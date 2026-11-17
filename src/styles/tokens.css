@@ -3,6 +3,7 @@
   --page:#F4F1EA; --plate:#E9E4D8; --stud-off:#DDD7C9; --stud-off-ring:#CFC8B8;
   --ink:#1F1F1F; --ink-2:#55524B; --ink-3:#8A867C; --rule:#D8D2C4;
   --blue:#2F6FB7; --red:#D1493F; --yellow:#DDA920; --green:#2E8B62; --orange:#E07B39;
+  --purple:#7A4FA3;             /* sixth brick colour, used as Hunch 5's accent */
   /* chart series: fixed order, validated for colour-blind separation. Orange is for decoration only. */
   --s1:var(--blue); --s2:var(--red); --s3:var(--yellow); --s4:var(--green);
   --hi:var(--yellow);            /* the one highlight colour */

@@ -35,7 +35,7 @@ Do NOT edit main.js, base.css, tokens.css, lib/*, other sections, package.json. 
    bricks (`brickTop`). Curves, ranges and time series as plain clean charts (2px lines, thin range
    whiskers, recessive gridlines `.gridline`, direct labels, no legend box for <= 2 series).
    Handwritten annotations with class `rowlab` or `.hand` (use sparingly, 1-3 per view).
-5. Colour: series 1 `var(--s1)` blue, series 2 `var(--s2)` red, then `--s3`, `--s4`, fixed order.
+5. Accent per hunch (set in base.css): H1 blue+red, H2 orange, H3 green, H4 yellow, H5 purple. Colour: series 1 `var(--s1)` blue, series 2 `var(--s2)` red, then `--s3`, `--s4`, fixed order.
    One highlight `var(--hi)`. Everything not emphasised is neutral (`--stud-off`, `--plate`, `--ink-3`).
    Text is always ink (`--ink`, `--ink-2`), never a series colour. Original = s1, Third-party IP = s2
    everywhere. Never encode meaning by colour alone: direct-label it.

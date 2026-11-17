@@ -20,7 +20,7 @@ export const h2 = {
   gate2Cap2: { src: 'placeholder', text: 'The likely range on 52.6% runs from 41% to 64%. No group stands apart from the overall rate.' },
   verdict1: { src: 'placeholder', text: 'What you build changes whether a crowd shows up.' },
   verdict2: { src: 'placeholder', text: "Can't tell the groups apart with 78 approvals." },
-  keyMix: { src: 'placeholder', text: 'Each stud is 1% of that stage. Blue studs are Screen & media franchises.' },
+  keyMix: { src: 'placeholder', text: 'Each stud is 1% of that stage. Orange studs are Screen & media franchises.' },
   keyIndex: { src: 'placeholder', text: 'Dot is the estimate, line is the likely range. 1.0 is the average.' },
   keyRate: { src: 'placeholder', text: 'Dot is the estimate, line is the likely range.' },
 };

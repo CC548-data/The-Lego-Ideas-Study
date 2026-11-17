@@ -89,7 +89,7 @@ export function mount(app) {
   const bh = Math.min(18, 190 / (maxMean / 50 + 1) - 1);
   bands.forEach(([k, d], i) => {
     const cx = cx0 + i * cs;
-    stack(stacksC, cx, cb, d.mean, 50, 52, bh, 'var(--s4)', String(Math.round(d.mean)));
+    stack(stacksC, cx, cb, d.mean, 50, 52, bh, 'var(--hi)', String(Math.round(d.mean)));
     svgEl('text', { class: 'tlab', x: cx, y: cb + 18 }, vC).textContent = k;
     hover(svgEl('rect', { class: 'hit', x: cx - 28, y: cb - 200, width: 56, height: 202, rx: 3 }, vC),
       `Final supporters ${k}<br>mean ${d.mean} comments, median ${d.median}<br>${num(d.n)} ideas`);

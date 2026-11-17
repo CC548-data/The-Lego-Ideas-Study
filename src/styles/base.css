@@ -123,3 +123,14 @@ body[data-draft="off"] #draft-toggle::after{content:''}
 .stamp .kicker{margin-bottom:7px}
 .stamp{padding:14px 16px}
 body[data-draft="on"] .stamp .ph{outline-offset:2px}
+
+/* ---------- one accent colour per hunch ----------
+   Hunch 1: blue (with red for the Third-party IP series)   Hunch 2: orange   Hunch 3: green
+   Hunch 4: yellow                                          Hunch 5: purple
+   Each section re-points the shared chart variables, so its marks pick up its own accent.
+   The comparison series in hunches 2 to 5 is neutral grey. Verdict stamps stay yellow everywhere. */
+.sec-h2{--s1:var(--orange)}
+.sec-h3{--s1:var(--green);--s4:var(--green);--hi:color-mix(in srgb,var(--green) 40%,#fff)}
+.sec-h4{--s3:var(--yellow);--s4:var(--ink-3);--hi:var(--yellow)}
+.sec-h5{--s3:var(--purple);--s4:var(--ink-3);--hi:var(--purple)}
+.stamp{--hi:var(--yellow)}
