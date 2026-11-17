@@ -8,7 +8,7 @@ import { journey } from './ui/journey.js';
 
 // Each folder in src/sections/ exports { id, mount(app) }. ORDER is the story order;
 // a section that does not exist yet is skipped. Add ?only=<id> to the URL to mount one.
-const ORDER = ['hero', 'intro', 'history', 'funnel', 'guide', 'gates', 'h1', 'h2', 'h3', 'h4', 'h5', 'scorecard', 'now', 'close', 'methods'];
+const ORDER = ['hero', 'intro', 'history', 'funnel', 'guide', 'start', 'gates', 'h1', 'h2', 'h3', 'h4', 'h5', 'scorecard', 'now', 'close', 'methods'];
 const mods = import.meta.glob('./sections/*/index.js', { eager: true });
 const byId = {};
 for (const k in mods) byId[mods[k].id] = mods[k];
