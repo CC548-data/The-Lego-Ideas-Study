@@ -18,7 +18,7 @@ button{font:inherit;color:inherit}
 
 /* placeholder / flag markers (draft mode only) */
 .ph,.flag{position:relative}
-body[data-draft="on"] .ph{outline:1.5px dashed color-mix(in srgb,var(--ink) 35%,transparent);outline-offset:6px;border-radius:2px}
+body[data-draft="on"] .ph{outline:1px dashed color-mix(in srgb,var(--ink) 30%,transparent);outline-offset:3px;border-radius:2px}
 body[data-draft="on"] .flag::before{content:'placeholder copy';position:absolute;top:-17px;left:-6px;font:600 10px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--page);padding:3px 6px;white-space:nowrap}
 body[data-draft="on"] .flag{outline:1.5px dashed var(--red);outline-offset:6px}
 body[data-draft="on"] .flag::before{content:'check this number';background:var(--red);color:#fff}
@@ -118,3 +118,8 @@ body[data-draft="off"] #draft-toggle::after{content:''}
 .accent{background:linear-gradient(var(--hi),var(--hi)) no-repeat 0 90%/100% .28em;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .04em}
 .pop{color:var(--blue)}
 .statement{font-family:var(--display);font-weight:var(--display-w);letter-spacing:var(--track);font-size:clamp(28px,4.2vw,60px);line-height:1.2;text-align:center;text-wrap:balance;max-width:20ch;margin:0 auto}
+
+/* verdict stamps: room between the gate label and the verdict, and a tighter draft outline so nothing overlaps */
+.stamp .kicker{margin-bottom:7px}
+.stamp{padding:14px 16px}
+body[data-draft="on"] .stamp .ph{outline-offset:2px}
