@@ -26,10 +26,10 @@ export function mount(app) {
     ...C.paras.slice(1).map(para),
   ];
   const legends = [
-    'One figure is one idea. 100 in each queue.',
-    'One figure is one idea. 100 in each queue.',
-    'One figure is one idea. 100 in each queue; the door is 10,000 supporters.',
-    'One figure is one idea. 100 in each queue; the door is LEGO review.',
+    'One figure = one idea. 100 in each queue.',
+    'One figure = one idea. 100 in each queue.',
+    'One figure = one idea. 100 in each queue; the door is 10,000 supporters.',
+    'One figure = one idea. 100 in each queue; the door is LEGO review.',
     'One figure is one set. Gold lanyard: existing IP. No lanyard: original.',
   ];
   const { sec, stage, start } = makeScrolly(app, { id: 'fame', steps, legends });
