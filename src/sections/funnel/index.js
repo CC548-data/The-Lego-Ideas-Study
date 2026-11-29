@@ -4,7 +4,7 @@ import './funnel.css';
 import { initCascade } from './cascade.generated.js';
 import { funnel, funnelClose } from '../../../content/medium.js';
 import d48 from '../../../data/stats_pack/beats_4_8_numbers.json';
-import { num } from '../../lib/section.js';
+import { num, t } from '../../lib/section.js';
 import { svgEl, brickSide } from '../../lib/brick.js';
 import { state, reduced } from '../../lib/state.js';
 
@@ -58,6 +58,7 @@ export function mount(app) {
     p.innerHTML = parts.map((x) => `<span class="pp">${x}</span>`).join('') + (i === 0 ? `<span class="fn">${funnel.footnote}</span>` : '');
     if (l.length > 160) p.classList.add('long');
   });
+  if (pars[6]) pars[6].innerHTML = t(funnel.whole, 'span', 'pp');
   sec.querySelectorAll('.fx-txt .kick').forEach((k) => k.remove());
 
   // ---- Funnel close: guess stack vs actual stack, result line, closing line ----

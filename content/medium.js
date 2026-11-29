@@ -48,6 +48,8 @@ export const funnel = {
     '<b>1,267</b> unlocked 10,000 creator club status (78.1%; 3.8% overall).',
     "Once Lego's own team took over, these final results came in.<br><br><b>78</b> ideas made it into production.<br><br>Status split: 75.4% not approved, 18.5% still pending judgement.",
   ],
+  // the zoom-out stop under the big 0.24%
+  whole: T('of the <b>32,979</b> ideas ever submitted have successfully become officially produced sets.'),
   footnote: '*The data for this project was collected up to 25 October 2026. Since then, the total number of ideas submitted has grown to 33,121 (as at 29 November 2026).',
 };
 
