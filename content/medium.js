@@ -115,7 +115,7 @@ export const fame = {
 
 // Row 22 · Transition: favourite IP (fan shop)
 export const fanshop = {
-  q: N("Speaking of famous names... what's your favourite?"),
+  q: N("Speaking of famous names... what's your favourite franchise?"),
   reveal: N('{N} fans have pitched a {IP} idea. {K} reached 10,000 supporters. {A} became a set.'),
   revealNone: N('{N} fans have pitched a {IP} idea. {K} reached 10,000 supporters. None became a set.'),
   licence: N("Since April 2017, new ideas on licences LEGO already makes can't be submitted, so most of these are from before then."),
