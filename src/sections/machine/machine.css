@@ -208,4 +208,4 @@
 .lt-cab.playing{opacity:1;filter:none}
 .lt-arr .arr-skip{top:0;bottom:auto}
 .arr-actor.comp{position:relative;z-index:3;transform-origin:50% 100%}
-.sg-n{transform-origin:50% 100%}
+.sg-n{transform-origin:50% 0;backface-visibility:hidden}

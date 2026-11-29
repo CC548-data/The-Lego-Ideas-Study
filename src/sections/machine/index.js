@@ -417,7 +417,9 @@ export function mount(app) {
     all.style.setProperty('--x', '0px'); compA.style.transform = 'none';
     const c = compA.getBoundingClientRect(), n = sgN.getBoundingClientRect(), m = mach.getBoundingClientRect(), a = arr.getBoundingClientRect();
     // the companion lands on top of the '3000' part of the sign, and stays perched there
-    climb = { dx: n.left + n.width / 2 - (c.left + c.width / 2), dy: n.top + 2 - c.bottom };
+    // the scene can be scaled down on small screens: convert screen pixels to the scene's own pixels
+    const k = c.width / (compA.offsetWidth || c.width) || 1;
+    climb = { dx: (n.left + n.width / 2 - (c.left + c.width / 2)) / k, dy: (n.top + 2 - c.bottom) / k };
     // zoom target: the machine's nameplate / buttons (about 57% across, 70% down the machine)
     arr.style.transformOrigin = `${m.left - a.left + m.width * 0.57}px ${m.top - a.top + m.height * 0.72}px`;
   };
@@ -434,7 +436,8 @@ export function mount(app) {
     const b = seg(p, 0.34, 0.56);
     if (b > 0) {
       const peak = climb.dy - 46;                                   // above the sign, clear of every other figure
-      const up = ease(seg(b, 0, 0.42)), across = ease(seg(b, 0.28, 0.82)), down = ease(seg(b, 0.74, 1));
+      // strictly straight lines, one after the other: straight up, straight across above everyone, straight down
+      const up = ease(seg(b, 0, 0.3)), across = ease(seg(b, 0.3, 0.72)), down = ease(seg(b, 0.72, 1));
       const ty = peak * up + (climb.dy - peak) * down;
       compA.style.transform = `translate(${(climb.dx * across).toFixed(1)}px,${ty.toFixed(1)}px)`;
     } else compA.style.transform = 'none';
@@ -442,12 +445,12 @@ export function mount(app) {
     const sw = p >= 0.57;
     if (sw !== swapped) {
       swapped = sw;
-      // the stomp: the number squashes flat, flips to the new one, and the sign bounces
-      sgN.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], { duration: 110, fill: 'forwards' }).onfinish = () => {
+      // the stomp: the number flips straight down like a split-flap (hinged on its top edge), and the sign dips straight down
+      sgN.animate([{ transform: 'perspective(240px) rotateX(0deg)' }, { transform: 'perspective(240px) rotateX(-90deg)' }], { duration: 130, easing: 'ease-in', fill: 'forwards' }).onfinish = () => {
         sgN.textContent = swapped ? C.sign[2] : C.sign[1];
-        sgN.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 160, fill: 'forwards' });
+        sgN.animate([{ transform: 'perspective(240px) rotateX(90deg)' }, { transform: 'perspective(240px) rotateX(-12deg)', offset: 0.75 }, { transform: 'perspective(240px) rotateX(0deg)' }], { duration: 260, easing: 'ease-out', fill: 'forwards' });
       };
-      sign.animate([{ transform: 'translateX(-50%) translateY(0)' }, { transform: 'translateX(-50%) translateY(5px) rotate(-2deg)' }, { transform: 'translateX(-50%) translateY(0)' }], { duration: 320 });
+      sign.animate([{ transform: 'translateX(-50%) translateY(0)' }, { transform: 'translateX(-50%) translateY(6px)' }, { transform: 'translateX(-50%) translateY(0)' }], { duration: 320 });
       compA.animate([{ scale: '1 1' }, { scale: '1.15 .8' }, { scale: '1 1' }], { duration: 260, composite: 'add' });
     }
     if (sw && !puffed) { puffed = true; puff(); }
@@ -460,5 +463,6 @@ export function mount(app) {
   if (reduced()) intro.classList.add('still');
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', () => { climb = null; onScroll(); });
+  document.fonts && document.fonts.ready.then(() => { climb = null; onScroll(); });   // the sign's width depends on the display font
   requestAnimationFrame(onScroll);
 }
