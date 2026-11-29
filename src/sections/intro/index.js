@@ -49,10 +49,41 @@ export function mount(app) {
   if (shrug) { const q = document.createElement('span'); q.className = 'shrug-q'; q.textContent = '?'; shrug.appendChild(q); }
 
   const rm = reduced();
+  // A hand-drawn marker loop around the question ("But how many have ever become officially produced sets?").
+  // Drawn in pixels around the sentence itself, so the stroke stays even; it draws itself the first time the
+  // question is read, and stays.
+  const qEl = items[2], qText = qEl && qEl.querySelector('p');
+  if (qText) {
+    qText.classList.add('q-loop-host');
+    const ns = 'http://www.w3.org/2000/svg';
+    const loop = document.createElementNS(ns, 'svg');
+    loop.setAttribute('class', 'q-loop'); loop.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS(ns, 'path'); loop.appendChild(path); qText.appendChild(loop);
+    const draw = () => {
+      const w = qText.offsetWidth, h = qText.offsetHeight, px = innerWidth < 900 ? 6 : 30, py = innerWidth < 900 ? 16 : 22;
+      const W = w + px * 2, H = h + py * 2;
+      loop.setAttribute('width', W); loop.setAttribute('height', H); loop.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      loop.style.left = -px + 'px'; loop.style.top = -py + 'px';
+      const x0 = 4, y0 = 4, x1 = W - 4, y1 = H - 4, cx = W / 2, cy = H / 2;
+      // lopsided loop that overshoots its start, like a quick pen stroke
+      path.setAttribute('d', `M${cx + W * 0.08} ${y0 + 2} C ${x1 - W * 0.12} ${y0 - 2} ${x1 + 2} ${cy - H * 0.3} ${x1} ${cy}`
+        + ` C ${x1 - 2} ${y1 - H * 0.12} ${cx + W * 0.25} ${y1 + 2} ${cx} ${y1}`
+        + ` C ${x0 + W * 0.15} ${y1 - 1} ${x0 - 2} ${cy + H * 0.25} ${x0 + 2} ${cy}`
+        + ` C ${x0 + 6} ${y0 + H * 0.12} ${cx - W * 0.25} ${y0 - 1} ${cx + W * 0.04} ${y0 + 1}`
+        + ` C ${cx + W * 0.16} ${y0 + 2} ${cx + W * 0.24} ${y0 + 6} ${cx + W * 0.3} ${y0 + 12}`);
+      const L = path.getTotalLength();
+      path.style.strokeDasharray = L; path.style.setProperty('--len', L);
+      if (!loop.classList.contains('drawn')) path.style.strokeDashoffset = L;
+    };
+    draw(); addEventListener('resize', draw);
+    if (rm) { loop.classList.add('drawn'); path.style.strokeDashoffset = 0; }
+    qEl._loop = loop; qEl._path = path;
+  }
   let on = -1, tm = 0;
   const set = (i) => {
     if (i === on) return; on = i;
     items.forEach((el, k) => el.classList.toggle('on', k === i));
+    if (i === 2 && qEl && qEl._loop) { qEl._loop.classList.add('drawn'); qEl._path.style.strokeDashoffset = 0; }
     clearTimeout(tm);
     if (lay) { lay._place(); lay.classList.toggle('on', i === 3); }
     if (shrug) {
