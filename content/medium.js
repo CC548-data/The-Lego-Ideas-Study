@@ -46,7 +46,7 @@ export const funnel = {
     '<b>6,044</b> reached the 1,000 supporter milestone (28.7% of those at 100; 18.3% overall).',
     '<b>1,622</b> gathered a following 5,000 strong (26.8%; 4.9% overall).',
     '<b>1,267</b> unlocked 10,000 creator club status (78.1%; 3.8% overall).',
-    "Once Lego's own team took over the results came in.<br><br><b>78</b> ideas <i>ever</i> have been approved for production.<br><br>Status split: 75.4% not approved, 18.5% still pending judgement.",
+    "Once Lego's own team took over, these final results came in.<br><br><b>78</b> ideas made it into production.<br><br>Status split: 75.4% not approved, 18.5% still pending judgement.",
   ],
   footnote: '*The data for this project was collected up to 25 October 2026. Since then, the total number of ideas submitted has grown to 33,121 (as at 29 November 2026).',
 };

@@ -43,12 +43,18 @@ export function mount(app) {
     .replace(/^<b>[\d,.]+%?<\/b>\s*/, '')
     .replace(/^\((\d[\d.]*%)\)\s*/, '$1 ')
     .replace(/(\d[\d.]*%)/g, '<b>$1</b>')
-    .replace('approved for production', '<b>approved for production</b>')
     .replace(/^(\s*)(?!ideas)([a-z])/, (m, a, c) => a + c.toUpperCase());   // '78' / 'ideas ever have been approved…' reads on from the big number
   const pars = sec.querySelectorAll('.fx-txt .blk .par');
   funnel.lines.forEach((l, i) => {
     const p = pars[i]; if (!p) return;
     const parts = lead(l).split(/<br\s*\/?>\s*<br\s*\/?>/);
+    // The 78 stop reads: lead-in line above the big number, then "78 ideas", then "made it into production".
+    if (/^<b>78<\/b>/.test(parts[1] || '')) {
+      const pre = document.createElement('p'); pre.className = 'pre'; pre.innerHTML = parts.shift();
+      p.parentElement.insertBefore(pre, p.parentElement.querySelector('.num'));
+      parts[0] = parts[0].replace(/^<b>78<\/b>\s*ideas\s*/, '').replace('into production', '<b>into production</b>');
+      p.classList.add('after78');
+    }
     p.innerHTML = parts.map((x) => `<span class="pp">${x}</span>`).join('') + (i === 0 ? `<span class="fn">${funnel.footnote}</span>` : '');
     if (l.length > 160) p.classList.add('long');
   });
