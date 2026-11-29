@@ -46,7 +46,6 @@ export function mount(app) {
           <div class="rl-row"><input class="rl-in" id="rl-in" type="number" inputmode="numeric" min="0" step="1" aria-labelledby="rl-q" autocomplete="off">
             <button type="button" class="rl-lock">${rules.lock}</button></div>
           <p class="rl-status" role="status" aria-live="polite"></p>
-          <button type="button" class="rl-skip">${rules.skip}</button>
           <p class="rl-cue" aria-hidden="true">Scroll on ↓</p>
         </div>
       </div>
@@ -110,10 +109,6 @@ export function mount(app) {
     guess.dataset.state = 'locked'; done('Locked in: ' + n.toLocaleString('en-AU'), true);
   });
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter') sec.querySelector('.rl-lock').click(); });
-  sec.querySelector('.rl-skip').addEventListener('click', () => {
-    state.set('guessSkipped', true); state.set('guess', null);
-    input.value = ''; guess.dataset.state = 'skipped'; done('Skipped', false);
-  });
 
   // Beats. Sticky mode: scroll progress through the tall section picks beat 1 or 2.
   // Flow mode (phones, very short screens, reduced motion): both beats stack and nothing is pinned.
