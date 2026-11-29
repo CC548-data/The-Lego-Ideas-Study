@@ -162,13 +162,13 @@ export const scorecard = {
   title: N("Everything we've discovered together today."),
   rows: [
     { hunch: 'Does pace predict the outcome?', g1: ['yes', 'Strong'], g2: ['no', 'No difference'], accent: 'var(--green)', target: 'pace',
-      summary: N('Yes at the crowd gate. 94.7% of ideas with 100 supporters on day one reached 1,000, against 0.9% for ideas that took more than two weeks. No at review: approved and rejected ideas took about the same time to reach 10,000.') },
+      summary: N('<span class="ins-lead">Yes at the crowd gate.</span><span class="pbreak"></span>94.7% of ideas with 100 supporters on day one reached 1,000, against 0.9% for ideas that took more than two weeks.<span class="pbreak"></span><span class="ins-lead">No at review.</span><span class="pbreak"></span>Approved and rejected ideas took about the same time to reach 10,000.') },
     { hunch: 'Does a famous name help?', g1: ['yes', '1.5x'], g2: ['no', 'No difference'], accent: 'var(--blue)', target: 'fame',
-      summary: N('Yes at the crowd gate. Ideas built on existing IP reach 10,000 about 1.5 times as often as originals. No at review: 7.6% against 7.5%. Famous names fill 47 of the 78 sets because more of them reach the door.') },
+      summary: N('<span class="ins-lead">Yes at the crowd gate.</span><span class="pbreak"></span>Ideas built on existing IP reach 10,000 about 1.5 times as often as originals.<span class="pbreak"></span><span class="ins-lead">No at review.</span><span class="pbreak"></span>7.6% against 7.5%. Famous names fill 47 of the 78 sets because more of them reach the door.') },
     { hunch: 'Does the subject matter?', g1: ['yes', 'Screen & media 1.5x'], g2: ['no', 'No group stands out'], accent: 'var(--orange)', target: 'subject',
-      summary: N("Yes at the crowd gate. Screen and media ideas reach 10,000 about 1.5 times as often as the average. No at review: no subject group's approval odds stand out. Film and TV is 14% of ideas but 27% of sets because the crowd sends more of them through.") },
+      summary: N('<span class="ins-lead">Yes at the crowd gate.</span><span class="pbreak"></span>Screen and media ideas reach 10,000 about 1.5 times as often as the average.<span class="pbreak"></span><span class="ins-lead">No at review.</span><span class="pbreak"></span>No subject group\'s approval odds stand out. Film and TV is 14% of ideas but 27% of produced sets because the crowd sends more of them through.') },
     { hunch: 'Does a Staff Pick tip the scale?', g1: ['maybe', 'Follows traction'], g2: ['maybe', 'Faint nudge'], accent: 'var(--yellow)', target: 'staffpick',
-      summary: N('It follows the crowd. Most picks arrive just after an idea passes 1,000 supporters. At review it may count for a little, but with only 78 approvals the range runs from almost nothing to nearly three times the odds.') },
+      summary: N('<span class="ins-lead">It follows the crowd.</span><span class="pbreak"></span>Most picks arrive just after an idea passes 1,000 supporters.<span class="pbreak"></span><span class="ins-lead">At review it may count for a little.</span><span class="pbreak"></span>With only 78 approvals, the range runs from almost nothing to nearly three times the odds.') },
   ],
   g1: 'Gate 1 · The Crowd', g2: 'Gate 2 · Lego Review',
 };
