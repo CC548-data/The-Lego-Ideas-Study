@@ -46,8 +46,6 @@ export function mount(app) {
       <p class="viz-legend fs-key"></p>
     </div>
     <div class="fs-store">
-      <p class="viz-title">All 25 subjects we sorted ideas into</p>
-      <svg class="fs-map viz" viewBox="0 0 600 340" role="img" aria-label="A store floor plan with 25 aisles, one per subject. The fan shop is one aisle among them."></svg>
       <p class="fs-bridge statement">${C.bridge.text}</p>
     </div>` });
   sortingPopover(sec.querySelector('.fs-note'));
@@ -112,33 +110,4 @@ export function mount(app) {
   };
   sec.querySelector('.fs-search').addEventListener('submit', (e) => { e.preventDefault(); run(); });
   input.addEventListener('input', () => { if (FR.some((f) => f.name === input.value)) run(); });
-
-  // ---------- the pull-back: the shop is one aisle in a store of subjects ----------
-  const map = sec.querySelector('.fs-map');
-  const COLS = 5, CW = 112, CH = 58, GX = 8, GY = 8, MX = (600 - (COLS * CW + (COLS - 1) * GX)) / 2, MY = 8;
-  const SHOP = 7;   // grid index of the fan shop aisle
-  const cells = CATS.slice(0, 25).map((c, i) => {
-    const x = MX + (i % COLS) * (CW + GX), y = MY + Math.floor(i / COLS) * (CH + GY);
-    const g = svgEl('g', { class: 'aisle' + (i === SHOP ? ' shop' : '') }, map);
-    svgEl('rect', { x, y, width: CW, height: CH, rx: 4, class: 'ar' }, g);
-    if (i === SHOP) {
-      // little shelves of plain boxes inside the fan shop aisle
-      [0, 1, 2].forEach((r) => { for (let k = 0; k < 4; k++) svgEl('rect', { x: x + 8 + k * 25, y: y + 6 + r * 17, width: 21, height: 12, rx: 1.5, fill: COLOURS[(r * 4 + k) % COLOURS.length], stroke: 'var(--ink)', 'stroke-width': .8 }, g); });
-    } else {
-      svgEl('text', { x: x + CW / 2, y: y + CH / 2 + 4, 'text-anchor': 'middle', class: 'al' }, g).textContent = c.name.length > 22 ? c.name.split(/[,&]/)[0].trim() : c.name;
-    }
-    return { x, y };
-  });
-  const shop = cells[SHOP];
-  const full = [0, 0, 600, 340], zoom = [shop.x - 2, shop.y - 2, CW + 4, CH + 4];
-  const vb = (a) => map.setAttribute('viewBox', a.map((v) => v.toFixed(1)).join(' '));
-  vb(reduced() ? full : zoom);
-  let played = false;
-  new IntersectionObserver((es, ob) => {
-    if (played || !es.some((e) => e.isIntersecting)) return; played = true; ob.disconnect();
-    if (reduced()) return vb(full);
-    const t0 = performance.now(), D = 1700, ease = (x) => 1 - Math.pow(1 - x, 3);
-    const step = (now) => { const p = Math.min(1, (now - t0) / D), e = ease(p); vb(zoom.map((z, i) => z + (full[i] - z) * e)); if (p < 1) requestAnimationFrame(step); };
-    setTimeout(() => requestAnimationFrame(step), 250);
-  }, { threshold: 0.6 }).observe(map);
 }
