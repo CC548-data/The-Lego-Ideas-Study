@@ -12,7 +12,7 @@ export const id = 'funnel';
 
 // Pacing. T = screens of scroll per stage-to-stage fall (the prototype used 1.7), CODA = screens for
 // the zoom-out at the end (was 1.2), DAMP = how gently the bricks catch up with the scroll, in ms (was 130).
-export const PACE = { T: 1.1, CODA: 1.0, DAMP: 240 };
+export const PACE = { T: 1.1, CODA: 0.55, DAMP: 240 };
 
 // Actual approvals and base from the data pack: on shelves + approved awaiting release.
 const ST = d48.base.status;

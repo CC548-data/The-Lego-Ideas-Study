@@ -28,7 +28,7 @@
 .sec-funnel .par .fn{display:block;margin-top:10px;font:italic 400 12.5px/1.4 var(--body);color:#6B675E}
 .sec-funnel .par.long{font-size:16px;line-height:1.45}
 .sec-funnel-close{display:block}
-.sec-funnel-close .fc-beat{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sec-funnel-close .fc-beat{min-height:66vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .sec-funnel-close.no-guess .fc-a{display:none}
 .sec-funnel-close .fc-b{min-height:60vh}
 .sec-funnel-close .fc-vis{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
@@ -80,3 +80,6 @@
 .sec-funnel .par.after78 .pp:first-child{font-size:clamp(20px,1.7vw,26px);font-weight:600}
 .sec-funnel-close .fc-b .statement{text-wrap:balance}
 .sec-funnel-close .fc-b .fc-gap{display:block;height:.55em}
+/* the guess result follows the 0.24% screen closely */
+#app > .sec-funnel-close{margin-top:0}
+@media (min-width:900px){#app > .sec-funnel-close{margin-top:-14vh;position:relative}}   /* the guess result rises into the empty floor under the final pile */

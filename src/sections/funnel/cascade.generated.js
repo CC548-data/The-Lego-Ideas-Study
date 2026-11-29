@@ -56,7 +56,7 @@ var cv=root.querySelector('.fx-cv'),ctx=cv.getContext('2d');
 var W=0,H=0,DPR=1,phone=false,T=0,CODA=0,F=0,F5=0,FL=[],xl=0,xr=0,yTop=0,maxH=0,wallPer=13,visL=0;
 var U=[],SL=[],Z0=1,CODAG=null;
 function sizes(){
-  W=window.innerWidth;H=window.innerHeight;DPR=Math.min(window.devicePixelRatio||1,3);phone=W<900;
+  W=window.innerWidth;H=window.innerHeight;DPR=Math.min(window.devicePixelRatio||1,2);phone=W<900;
   T=PACE.T*H;CODA=PACE.CODA*H;
   if(phone){xl=8;xr=W-8;yTop=Math.round(.30*H)+14;F=Math.round(.78*H);F5=Math.round(.74*H);wallPer=10;visL=0;}
   else{xl=Math.round(.36*W)+22;xr=W-26;yTop=46;F=Math.round(.76*H);F5=Math.round(.68*H);wallPer=13;visL=Math.round(.36*W);}
@@ -444,7 +444,7 @@ function buildLabels(){
       groups.push({d:1,tg:tg});groups.push({d:2,tg:og});
     }else{
       groups.push({d:1,tg:[L.t[0]]});
-      groups.push({d:2,tg:[L.o[0],L.w[6]],last:[false,true]});
+      groups.push({d:2,tg:[L.o[0]]});   // one short arrow to a nearby single brick (no long reach across to the winners)
     }
     var placed=[],base=fy+(phone?40:46);
     groups.forEach(function(g){
