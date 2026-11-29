@@ -84,7 +84,8 @@
 @media (min-width:900px){
   .sec-staffpick .step.perks{min-height:250vh;justify-content:flex-start}
   .sec-staffpick .step.tall{min-height:200vh;justify-content:flex-start}
-  .sec-staffpick .step.perks>.card>p,.sec-staffpick .step.tall>.card>p{position:sticky;top:36vh}
+  .sec-staffpick .step.perks>.card>p,.sec-staffpick .step.tall>.card>p{position:sticky;top:30vh}
+  .sec-staffpick .step.perks.on,.sec-staffpick .step.tall.on{opacity:1}   /* stays fully readable while it is pinned */
 }
 @media (max-width:899px){
   .sec-staffpick .step.perks{min-height:250svh}
