@@ -1,3 +1,4 @@
+import { svgEl, brickSide } from './lib/brick.js';
 import '@fontsource/fredoka/latin-600.css';
 import '@fontsource/figtree/latin-400.css';
 import '@fontsource/figtree/latin-600.css';
@@ -21,6 +22,21 @@ for (const id of ORDER) {
   if (only && !only.split(',').includes(id)) continue;
   if (byId[id]) byId[id].mount(app);
 }
+
+// Chapter dividers: a small studded plate between chapters, so each change of topic reads as a clean break.
+// Placed before these sections (sections that continue the one above, like fanshop after fame, get none).
+const DIVIDE_BEFORE = ['rules', 'funnel', 'guide', 'gates', 'pace', 'fame', 'subject', 'staffpick', 'scorecard', 'predict', 'machine', 'stage', 'methods'];
+const PLATE = ['var(--blue)', 'var(--red)', 'var(--yellow)', 'var(--green)', 'var(--orange)'];
+DIVIDE_BEFORE.forEach((id, i) => {
+  const sec = document.getElementById(id);
+  if (!sec || !sec.previousElementSibling) return;
+  const d = document.createElement('div');
+  d.className = 'sec-div'; d.setAttribute('aria-hidden', 'true');
+  const svg = svgEl('svg', { viewBox: '0 -5 140 18', width: 140, height: 18 });
+  brickSide(svg, 1, 2, 138, 10, PLATE[i % PLATE.length], 8);
+  d.innerHTML = '<i></i>' + svg.outerHTML + '<i></i>';
+  sec.before(d);
+});
 
 journey();
 
