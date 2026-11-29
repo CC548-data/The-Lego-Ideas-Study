@@ -335,7 +335,7 @@ export function mount(app) {
   function build() {
     M = mq.matches; svg.replaceChildren(); ribs = []; grid1 = [];
     L = M ? { W: 390, H: 340, k: 0.62, piv: [195, 104], rw: 2.0, rh: 2.4, cw: 2.1, rows: 40, axY: 300, mx: 22, g1: 12, g1y: 76, stand: [195, 82, 0.58] }
-      : { W: 700, H: 376, k: 1, piv: [350, 150], rw: 3.1, rh: 3.5, cw: 3.3, rows: 44, axY: 395, mx: 36, g1: 15, g1y: 84, stand: [350, 84, 0.74] };
+      : { W: 700, H: 376, k: 1, piv: [350, 150], rw: 3.1, rh: 3.5, cw: 3.3, rows: 44, axY: 395, mx: 36, g1: 15, g1y: 84, stand: [350, 46, 0.74] };   // the scale sits higher, clear of the odds line below
     svg.setAttribute('viewBox', `0 0 ${L.W} ${L.H}`);
 
     // chart title, inside the svg so it always sits just above the chart
