@@ -89,8 +89,9 @@ export function mount(app) {
       </div></div>
     </div>
     <div class="arr-wash" aria-hidden="true"></div>
-    <p class="arr-cue" aria-hidden="true">Keep scrolling ↓</p></div></div>
+    </div></div>
     <div class="lt-main">
+      <ol class="lt-how" aria-label="How to test your idea">${C.how.map((h) => `<li>${t(h, 'span')}</li>`).join('')}</ol>
       <div class="lt-cab" data-run="0">
         <div class="lt-plaque"><span>${C.sign[0]}</span><b>${C.sign[2]}</b></div>
         <div class="lt-screens">

@@ -195,6 +195,10 @@ export const machine = {
   controls: { type: 'Famous name / Original', subject: 'Subject', days: 'Days to your first 100 supporters', staff: 'Staff Pick' },
   typeLabels: ['Existing IP', 'Original idea'], staffLabels: ['Picked', 'Not picked'],
   run: 'Run', random: 'Randomise', again: 'Try again',
+  // how to play, shown as three steps right above the control panel (replaces the old 'Keep scrolling' cue)
+  how: [N('<b>Set the controls</b> to match your idea: famous name or original, subject, how fast it found 100 supporters, Staff Pick.'),
+    N('<b>Press Run</b>, or Randomise to try a mix you hadn\'t thought of.'),
+    N('<b>Read both screens</b> to see how ideas like yours did with the crowd and at LEGO Review, based on our findings.')],
   screens: { g1: 'Gate 1 · The Crowd', g2: 'Gate 2 · Lego Review' },
   g1Lines: ['{A}% of {TYPE} ideas reached 10,000.', '{B}% of {SUBJECT} ideas did.', '{C}% of ideas with a {N} start reached 1,000.', '{D}% of {STAFF} ideas reached 10,000.'],
   g1Lead: 'Ideas like yours:',
