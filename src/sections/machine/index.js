@@ -302,6 +302,9 @@ export function mount(app) {
     if (!tkData) return;
     try {
       const blob = await ticketBlob();
+      // Inside the claude.ai artifact viewer, files go through the downloads capability; elsewhere, a plain link.
+      const dl = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('downloads') : null;
+      if (dl) { try { await dl.save({ filename: 'legotron-4000-ticket.png', data: blob }); } catch (e) { console.warn('save', e && e.code); } return; }
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'legotron-4000-ticket.png';
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     } catch (e) { console.warn('save failed', e); }
