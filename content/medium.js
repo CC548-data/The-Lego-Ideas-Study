@@ -23,7 +23,7 @@ export const intro = {
 export const rules = {
   title: N('The rules of the game.'),
   steps: [
-    { text: 'Submit an idea: 200 to 5,000 pieces.', when: 'Submit', note: 'Ideas have been capped at 3,000 pieces since June 2016. In September 2024 the cap rose to 5,000, with a 200-piece minimum.' },
+    { text: 'Submit an idea: Keep it between 200 to 5,000 pieces.', when: 'Submit', note: 'Ideas have been capped at 3,000 pieces since June 2016. In September 2024 the cap rose to 5,000, with a 200-piece minimum.' },
     { text: 'Get 100 supporters within 60 days.', when: '60 days', note: 'The 60-day rule came in in September 2016. Before it, every idea started with a full year.' },
     { text: 'Reach 1,000 within the next year.', when: '+365 days', note: 'Reaching 100 supporters buys a further 365 days.' },
     { text: 'Reach 5,000 within six more months.', when: '+182 days', note: 'Reaching 1,000 buys 182 more days. The extensions date from 2015.' },
