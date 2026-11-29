@@ -2,7 +2,7 @@
 // finds the detective and the companion (same poses as #trailhead), the brick marquee lights up "1 in 423"
 // (computed from the stats pack), the three stage.lines appear one per scroll step, and on the last the light
 // widens: the white dome grows to hold the cast, the props from the story (race track, VIP rope, shop shelves, balance
-// scale, LEGOtron) walk on one at a time and stand evenly beside the pair, then eight little brick people join.
+// scale, LEGOtron) walk on one at a time, then the story's moving characters hop on beside the pair.
 // Scroll drives it (sticky stage in a tall section).
 import './stage.css';
 import { stage as C } from '../../../content/medium.js';
@@ -90,11 +90,21 @@ export function mount(app) {
   // The cast, left to right. `k` is the order they arrive in: the five props first (one at a time), then the people.
   const cast = sec.querySelector('.cast'), party = sec.querySelector('.party');
   const big = innerWidth >= 1500, H = big ? 86 : 60, PH = big ? 64 : 44;   // bigger cast on big screens
-  const PEOPLE = ['var(--blue)', 'var(--red)', 'var(--green)', 'var(--blue)', 'var(--red)', 'var(--orange)', 'var(--blue)', 'var(--red)'];
+  // The story's moving characters take the curtain call: the four hunch walkers from the gates (their hunch colours),
+  // the bouncer from the 10k Creator Club door, two pace runners, and a fan holding up a sign.
+  const hunch = (c) => person(PH, c);
+  const bouncer = () => { const s = person(PH, 'var(--ink-2)'); const g = s.firstChild;
+    svgEl('rect', { x: 7, y: 5, width: 14, height: 4, fill: 'var(--ink)', stroke: 'var(--ink)', 'stroke-width': 1.2 }, g);          // cap
+    svgEl('rect', { x: 12.5, y: 20, width: 3, height: 12, fill: 'var(--yellow)', stroke: 'var(--ink)', 'stroke-width': .8 }, g); return s; };  // tie
+  const fan = () => { const s = person(PH, 'var(--red)'); s.setAttribute('viewBox', '0 -16 34 64'); s.setAttribute('width', (PH * 34 / 64).toFixed(1));
+    const g = s.firstChild; svgEl('rect', { x: 24, y: -2, width: 2.4, height: 26, fill: 'var(--ink-2)' }, g);
+    svgEl('rect', { x: 17, y: -14, width: 16, height: 13, rx: 1.5, fill: 'var(--page)', stroke: 'var(--ink)', 'stroke-width': 1.2 }, g);
+    svgEl('path', { d: 'M25 -5 l-4 -4 a2 2 0 0 1 4 -2 a2 2 0 0 1 4 2z', fill: 'var(--red)' }, g); return s; };
+  const PEOPLE = [hunch('var(--green)'), hunch('var(--blue)'), hunch('var(--orange)'), hunch('var(--yellow)'), bouncer(), person(PH, 'var(--yellow)'), person(PH, 'var(--yellow)'), fan()];
   const bundle = [
-    [person(PH, PEOPLE[0]), 5, -1], [raceTrack(H), 0, -1], [person(PH, PEOPLE[1]), 6, -1], [vipRope(H), 1, -1], [person(PH, PEOPLE[2]), 7, -1], [shopShelves(H), 2, -1], [person(PH, PEOPLE[3]), 8, -1],
+    [PEOPLE[0], 5, -1], [raceTrack(H), 0, -1], [PEOPLE[1], 6, -1], [vipRope(H), 1, -1], [PEOPLE[2], 7, -1], [shopShelves(H), 2, -1], [PEOPLE[3], 8, -1],
     'PARTY',
-    [person(PH, PEOPLE[4]), 9, 1], [balanceScale(H), 3, 1], [person(PH, PEOPLE[5]), 10, 1], [machine(H, 'LEGOtron'), 4, 1], [person(PH, PEOPLE[6]), 11, 1], [person(PH, PEOPLE[7]), 12, 1],
+    [PEOPLE[4], 9, 1], [balanceScale(H), 3, 1], [PEOPLE[5], 10, 1], [machine(H, 'LEGOtron'), 4, 1], [PEOPLE[6], 11, 1], [PEOPLE[7], 12, 1],
   ];
   bundle.forEach((it) => {
     if (it === 'PARTY') return;
@@ -115,7 +125,7 @@ export function mount(app) {
   };
   if (reduced()) { sec.classList.add('still'); lines.forEach((el) => el.classList.add('on')); rig.classList.add('wide', 'lit'); }
   else {
-    const T = [0.08, 0.3, 0.52], WIDE = 0.58;
+    const T = [0.07, 0.24, 0.41], WIDE = 0.46;   // the last stretch is a long hold so the whole cast gets on stage
     const onScroll = () => {
       const r = sec.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight);
       const p = Math.max(0, Math.min(1, -r.top / span));

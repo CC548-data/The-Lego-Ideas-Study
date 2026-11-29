@@ -52,3 +52,6 @@
   .sec-curtains .btn{font-size:15px;padding:10px 8px;min-height:48px}
 }
 @media (prefers-reduced-motion:reduce){.sec-curtains .curtain,.sec-curtains .plaque{transition:none}}
+
+/* the curtains follow the stage with no gap, so the dark stage carries straight into the curtain call */
+#app > .sec-curtains{margin-top:0}
