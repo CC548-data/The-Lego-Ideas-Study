@@ -1,4 +1,5 @@
 // Hunch 2: a famous name helps. The VIP line: two queues of 100 tiny brick figures at the 10,000 door.
+import { reduced } from '../../lib/state.js';
 import './fame.css';
 import d48 from '../../../data/stats_pack/beats_4_8_numbers.json';
 import { fame as C } from '../../../content/medium.js';
@@ -216,4 +217,17 @@ export function mount(app) {
   // five cards, four visual states: the 'Right?' card is a pause with a question mark over the famous queue
   const VIZ = [0, 0, 1, 2, 3];
   start((i) => { set(VIZ[i] ?? 3); svg.dataset.pause = i === 1 ? '1' : '0'; });
+  // the answer to the last question waits: it appears after a little more scrolling, once the question has had time to land
+  const ans = sec.querySelector('.reveal-ans');
+  if (ans) {
+    const q = ans.closest('.step');
+    let onY = null;
+    const check = () => {
+      const on = q.classList.contains('on');
+      if (on && onY === null) onY = scrollY;
+      if (!on) onY = null;
+      ans.classList.toggle('in', reduced() || (on && scrollY - onY > (innerWidth < 900 ? 45 : 100)));
+    };
+    addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); check();
+  }
 }

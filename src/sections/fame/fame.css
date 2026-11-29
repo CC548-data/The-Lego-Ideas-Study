@@ -52,3 +52,10 @@
 @media (prefers-reduced-motion:reduce){.sec-fame .club-sign .bulb,.sec-fame .club-sign .spark{animation:none}}
 /* the key sits centred under the queues and door, like the queue labels */
 .sec-fame .viz-legend{text-align:center}
+/* the answer appears a beat after its question, with a marker highlight */
+.sec-fame .reveal-ans{font-weight:700;color:var(--ink);background:linear-gradient(transparent 55%,color-mix(in srgb,var(--acc) 40%,transparent) 0) no-repeat 0 0/0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;opacity:0;transition:opacity .35s,background-size .7s .25s ease-out}
+.sec-fame .reveal-ans.in{opacity:1;background-size:100% 100%}
+@media (prefers-reduced-motion:reduce){.sec-fame .reveal-ans{transition:none}}
+/* extra room after the last question, so there is time to read it before the answer and the section moves on
+   (desktop keeps the copy resting at mid-screen: a 100vh step with nothing below centres it) */
+@media (min-width:900px){.sec-fame.scrolly .steps .step:last-child{min-height:100vh}.sec-fame.scrolly .steps{padding-bottom:0}}

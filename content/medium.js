@@ -107,7 +107,7 @@ export const fame = {
     T('Right?'),
     N("<span class=\"ins-lead\">At the first gate, yes.</span><span class=\"pbreak\"></span>Ideas built on existing IP (a film, a game, a band etc.) reach 10,000 supporters about 1.5 times as often as originals: roughly 9 in 100, against 6."),
     N('At LEGO Review that VIP pass stops working.<span class="pbreak"></span>7.6% of famous-name ideas are approved vs. 7.5% of originals - statistically insignificant differences.'),
-    N('So why do ideas based on third-party IP make up 47 of the 78 sets approved for production?<span class="pbreak"></span>Because more of them make it to the door.'),
+    N('So why do ideas based on third-party IP make up 47 of the 78 sets approved for production?<span class="pbreak"></span><span class="reveal-ans">Because more of them make it to the door.</span>'),
   ],
   labels: { famous: '3rd party IP', original: 'Original', door: '10k Creator Club', inside: 'The winning 78 sets' },
   verdict: ['yes', 'no'],
