@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--page);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.5;
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--body);font-size:20px;line-height:1.55;
   /* faint baseplate studs behind everything */
   background-image:radial-gradient(circle at 12px 12px,color-mix(in srgb,var(--ink) 5%,transparent) 0 4.5px,transparent 5px);
   background-size:24px 24px;transition:background-color .3s,color .3s}
@@ -27,7 +27,7 @@ body[data-draft="on"] .flag::before{content:'check this number';background:var(-
 .scrolly{display:grid;grid-template-columns:36fr 64fr;column-gap:clamp(20px,3vw,48px);position:relative}
 .scrolly .steps{grid-column:1;grid-row:1;position:relative;z-index:2}
 .scrolly .stage{grid-column:2;grid-row:1;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:32px 0 24px}
-.step{min-height:70vh;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:var(--o,1);transition:opacity .2s linear}
+.step{min-height:80vh;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:var(--o,1);transition:opacity .2s linear}
 .step h2{font-size:clamp(34px,4.2vw,62px);text-wrap:balance}
 .step h3{font-size:clamp(22px,2.1vw,30px)}
 .step .num{font-size:clamp(46px,5.4vw,84px);font-variant-numeric:tabular-nums}
@@ -137,3 +137,28 @@ body[data-draft="on"] .stamp .ph{outline-offset:2px}
 
 /* the draft toggle steps aside at the curtains so it never covers the fringe buttons */
 body.on-curtains #draft-toggle,body.on-stage #draft-toggle{display:none}
+
+/* ---- 30 Nov review: reading layout and copy hierarchy ---- */
+/* Desktop: the copy column scrolls; the visual stays centred. The first card starts near the middle of the screen,
+   the last one leaves room to finish reading before the section ends. */
+@media (min-width:900px){
+  .scrolly .steps{padding:12vh 0 22vh}
+  .step p{font-size:21px;line-height:1.55}
+}
+/* Paragraph breaks are pauses: give each paragraph room to breathe. */
+.step p + p{margin-top:.35em}
+/* Key numbers and phrases: bold, ink, with a highlighter stroke in the section accent. */
+.step b, .prose b, .copy b{font-weight:700;color:var(--ink);background:linear-gradient(transparent 60%, color-mix(in srgb, var(--acc, var(--yellow)) 45%, transparent) 0);padding:0 .08em}
+/* The active card is the one being read; others step back. */
+@media (min-width:900px){
+  .step.on > .card > *:first-child{position:relative}
+  .step.on > .card > *:first-child::before{content:'';position:absolute;left:-18px;top:.25em;bottom:.25em;width:5px;border-radius:3px;background:var(--acc, var(--yellow))}
+}
+/* Hunch badge: makes each hunch read as a hypothesis being tested. */
+.hunch-badge{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-family:var(--display);font-weight:var(--display-w);font-size:clamp(16px,1.4vw,20px);letter-spacing:.02em;color:var(--ink);background:var(--acc, var(--yellow));border:1.5px solid var(--ink);border-radius:999px;padding:4px 14px 4px 10px;box-shadow:2px 2px 0 var(--ink)}
+.hunch-badge::before{content:'?';display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--page);border:1.5px solid var(--ink);font-size:14px}
+.hunch-q{font-size:clamp(36px,4.4vw,64px);text-wrap:balance}
+/* Every chart gets a title above it. */
+.viz-title{font-family:var(--display);font-weight:var(--display-w);font-size:clamp(15px,1.25vw,19px);color:var(--ink);margin:0 0 8px;letter-spacing:var(--track)}
+/* Even spacing between sections. */
+#app > section + section{margin-top:clamp(48px,8vh,96px)}

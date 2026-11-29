@@ -10,13 +10,12 @@ const P = (text) => ({ src: 'placeholder', text });
 // Row 4 · Intro. One paragraph per beat of the sticky visual.
 export const intro = {
   paras: [
-    T('Lego crowd sources ideas from its fans and those that make it to production bring home 1% of total net sales for every set sold.'),
-    T('Since the inception of its crowd sourcing platform - CUUSOO in 2008, later rebranded to LegoIdeas in 2014, <b>32,979 fan ideas</b> have ever been submitted.'),
+    T('Lego crowd sources ideas from its fans and those that make it to production bring home <b>1%</b> of total net sales for every set sold.'),
+    T('Since the inception of its crowd sourcing platform - CUUSOO in <b>2008</b>, later rebranded to LegoIdeas in <b>2014</b>, <b>32,979 fan ideas</b> have ever been submitted.'),
     T('But how many have ever become officially produced sets?'),
     T('This project analyses all 32k + submissions by category, milestone dates and progression reach as an attempt to predictively model what turns a fan idea into a <span class="goose-mark">golden goose</span>.'),
     T("Spoiler: Variables I identified for meaningful testing contribute to fan community traction but Lego's own go/no-go formula remains undecipherable. So if you're looking for a way to hack the system I can't help you, but if you like fun stats stick around. :)"),
   ],
-  jump: { hunches: 'The hunches', tester: 'Test your idea', methods: 'Methods' },
 };
 
 // Row 8 · Rules + guess
@@ -63,10 +62,11 @@ export const funnelClose = {
 // Row 16 · Guide + start (machine produces the companion)
 export const guide = {
   paras: [
-    T('So the data has spoken the competition is tough.'),
+    T('So the data has spoken, the competition is tough.'),
     T("Now let's go see if there are elements that increase the likelihood of being one of the chosen ones. Pick a companion to come along with you while we go hunt for an answer."),
   ],
   machine: 'LEGOtron 3000',
+  trailhead: N("Meet your partner in crime. Let's go and test some hunches."),
 };
 
 // Row 17 · Gates
@@ -79,11 +79,11 @@ export const gates = {
 
 // Rows 18-20 · Hunch 1 · Pace (horizontal race)
 export const pace = {
-  kicker: 'Hunch 1 of 4',
-  title: T('Pace predicts the outcome.'),
+  kicker: 'Hunch 1',
+  title: T('Does pace predict the outcome?'),
   lead: T('Ideas that start with momentum have a better chance of reaching the finish line.'),
-  guessQ: N('Guess: of ideas that hit 100 supporters within a day, how many reached 1,000?'),
-  guessUnit: 'I think {n} in 10 make it',
+  guessQ: N('Of 10 fast starters (100 supporters within a day), how many make it to 1,000?'),
+  choices: ['Fewer than half', 'About half', 'Most'],
   lock: 'Lock in', skip: 'Skip',
   g1: [N('94.7% of ideas with their first 100 within a day reached 1,000.'), N('If it takes you more than two weeks your odds nose-dive to 0.9%.')],
   g2: N('At the official Lego review stage however, speed and momentum stops mattering: approved and rejected ideas took about the same time to reach 10,000.'),
@@ -93,11 +93,12 @@ export const pace = {
 
 // Row 21 · Hunch 2 · Famous name (VIP line)
 export const fame = {
-  kicker: 'Hunch 2 of 4',
-  title: T('A famous name helps.'),
+  kicker: 'Hunch 2',
+  title: T('Does a famous name help?'),
   paras: [
-    T('Obviously... right?'),
-    N("At the first gate, yes. Ideas built on someone else's name (a film, a game, a band etc.) reach 10,000 supporters about 1.5 times as often as originals: roughly 9 in 100, against 6."),
+    T('A famous name helps, obviously.'),
+    T('Right?'),
+    N("At the first gate, yes. Ideas built on existing IP (a film, a game, a band etc.) reach 10,000 supporters about 1.5 times as often as originals: roughly 9 in 100, against 6."),
     N('At LEGO Review that VIP pass stops working. 7.6% of famous-name ideas are approved vs. 7.5% of originals - statistically insignificant differences.'),
     N('So why do famous names make up 47 of the 78 sets? Because more of them make it to the door.'),
   ],
@@ -107,7 +108,7 @@ export const fame = {
 
 // Row 22 · Transition: favourite IP (fan shop)
 export const fanshop = {
-  q: N("Speaking of famous names... what's your bias?"),
+  q: N("Speaking of famous names... what's your favourite?"),
   reveal: N('{N} fans have pitched a {IP} idea. {K} reached 10,000 supporters. {A} became a set.'),
   revealNone: N('{N} fans have pitched a {IP} idea. {K} reached 10,000 supporters. None became a set.'),
   licence: N("Since April 2017, new ideas on licences LEGO already makes can't be submitted, so most of these are from before then."),
@@ -120,8 +121,8 @@ export const fanshop = {
 
 // Row 23 · Hunch 3 · Subject (grid to bars)
 export const subject = {
-  kicker: 'Hunch 3 of 4',
-  title: T('The subject matters.'),
+  kicker: 'Hunch 3',
+  title: T('Does the subject matter?'),
   paras: [
     N('Every idea was sorted into one of 25 subjects.'),
     N('The favourite thing to build? Towns and modular buildings: 15% of all ideas. Then film and TV (14%) and real-world vehicles (12%).'),
@@ -135,8 +136,8 @@ export const subject = {
 
 // Row 24 · Hunch 4 · Staff Pick (balance scale)
 export const staffpick = {
-  kicker: 'Hunch 4 of 4',
-  title: T("Lego's own signal."),
+  kicker: 'Hunch 4',
+  title: T('Does a Staff Pick tip the scale?'),
   paras: [
     T('Do I smell Lego-tism here?'),
     T('Staff pick gets you a special ribbon, a separate category in filters, a dedicated feature on the homepage AND some even get a creator interview. Surely that tips the scale?'),
@@ -154,10 +155,14 @@ export const staffpick = {
 export const scorecard = {
   title: N("Everything we've discovered together today."),
   rows: [
-    { hunch: 'Pace predicts the outcome.', g1: ['yes', 'Strong'], g2: ['no', 'No difference'], accent: 'var(--green)', target: 'pace' },
-    { hunch: 'A famous name helps.', g1: ['yes', '1.5x'], g2: ['no', 'No difference'], accent: 'var(--blue)', target: 'fame' },
-    { hunch: 'The subject matters.', g1: ['yes', 'Screen & media 1.5x'], g2: ['no', 'No group stands out'], accent: 'var(--orange)', target: 'subject' },
-    { hunch: "Lego's own signal.", g1: ['maybe', 'Follows traction'], g2: ['maybe', 'Faint nudge'], accent: 'var(--yellow)', target: 'staffpick' },
+    { hunch: 'Does pace predict the outcome?', g1: ['yes', 'Strong'], g2: ['no', 'No difference'], accent: 'var(--green)', target: 'pace',
+      summary: N('Yes at the crowd gate. 94.7% of ideas with 100 supporters on day one reached 1,000, against 0.9% for ideas that took more than two weeks. No at review: approved and rejected ideas took about the same time to reach 10,000.') },
+    { hunch: 'Does a famous name help?', g1: ['yes', '1.5x'], g2: ['no', 'No difference'], accent: 'var(--blue)', target: 'fame',
+      summary: N('Yes at the crowd gate. Ideas built on existing IP reach 10,000 about 1.5 times as often as originals. No at review: 7.6% against 7.5%. Famous names fill 47 of the 78 sets because more of them reach the door.') },
+    { hunch: 'Does the subject matter?', g1: ['yes', 'Screen & media 1.5x'], g2: ['no', 'No group stands out'], accent: 'var(--orange)', target: 'subject',
+      summary: N("Yes at the crowd gate. Screen and media ideas reach 10,000 about 1.5 times as often as the average. No at review: no subject group's approval odds stand out. Film and TV is 14% of ideas but 27% of sets because the crowd sends more of them through.") },
+    { hunch: 'Does a Staff Pick tip the scale?', g1: ['maybe', 'Follows traction'], g2: ['maybe', 'Faint nudge'], accent: 'var(--yellow)', target: 'staffpick',
+      summary: N('It follows the crowd. Most picks arrive just after an idea passes 1,000 supporters. At review it may count for a little, but with only 78 approvals the range runs from almost nothing to nearly three times the odds.') },
   ],
   g1: 'Gate 1 · The Crowd', g2: 'Gate 2 · Lego Review',
 };
@@ -169,7 +174,7 @@ export const predict = {
     N("Here's a test. Take two ideas, one that made it and one that didn't, and ask the data to tell you which is which."),
     N('At the crowd gate, it gets it right 92 times out of 100. Speed alone does almost all of the work.'),
     N('At LEGO Review we threw everything at it: type, subject, year, tags, speed, Staff Picks, comments. The best we managed was 64 in 100. The worst was 38, which is statistically worse than guessing.'),
-    N('Your companion, flipping a coin, gets about 50.'),
+    N('Even a coin flip would get about 50.'),
   ],
   small: N('Based on 436 ideas LEGO decided on, only 23 of them approved, so hold the Gate 2 range loosely.'),
   factors: [['Type, subject, year', 38], ['+ tags and speed', 43], ['+ Staff Pick', 56], ['+ comments', 64]],
@@ -180,14 +185,15 @@ export const machine = {
   title: N('Test your own idea.'),
   lead: N('The LEGOtron 4000 is here. Set the controls for your idea and press Run.'),
   sign: ['LEGOtron', '3000', '4000'],
-  controls: { type: 'Famous name / Original', subject: 'Subject', days: 'Days to your first 100 supporters' },
-  run: 'Run', random: 'Randomise', again: 'Try again', save: 'Save', share: 'Share',
+  controls: { type: 'Famous name / Original', subject: 'Subject', days: 'Days to your first 100 supporters', staff: 'Staff Pick' },
+  typeLabels: ['Existing IP', 'Original idea'], staffLabels: ['Picked', 'Not picked'],
+  run: 'Run', random: 'Randomise', again: 'Try again',
   screens: { g1: 'Gate 1 · The Crowd', g2: 'Gate 2 · Lego Review' },
-  g1Lines: ['{A}% of {TYPE} ideas reached 10,000.', '{B}% of {SUBJECT} ideas did.', '{C}% of ideas with a {N} start reached 1,000.'],
+  g1Lines: ['{A}% of {TYPE} ideas reached 10,000.', '{B}% of {SUBJECT} ideas did.', '{C}% of ideas with a {N} start reached 1,000.', '{D}% of {STAFF} ideas reached 10,000.'],
   g1Lead: 'Ideas like yours:',
-  g2Line: N('7.6% of ideas LEGO decided on were approved. Nothing you set changes this.'),
+  g2Line: N('{E}% of {STAFF} ideas LEGO decided on were approved. A Staff Pick nudges this slightly, with a wide margin. Nothing else you set changes it.'),
   g2Rotate: ['Still the same. Nothing you picked moved it.', 'Pick anything. This gate does not budge.', 'No change here, whatever you choose.'],
-  small: N('Three separate patterns from ideas submitted June 2021 to June 2024. Not a forecast.'),
+  small: N('Separate patterns from ideas submitted June 2021 to June 2024. Not a forecast.'),
   companion: P('Your companion reacts here (wording to come).'),
 };
 
@@ -204,5 +210,5 @@ export const stage = {
 // Row 33 · Curtains
 export const curtains = {
   end: N('The End.'),
-  buttons: { again: 'Watch again', share: 'Share your ticket', methods: 'How I did it', extra: 'Extra findings' },
+  buttons: { again: 'Watch again', methods: 'How I did it', extra: 'Extra findings' },
 };

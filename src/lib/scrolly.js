@@ -3,11 +3,11 @@
 //    (TRIGGER of the way down the screen), so the visual changes as the words arrive, not before.
 //  - Fade: a step's text stays at full strength while any of it is inside the reading band
 //    (the middle of the screen) and only dims as it leaves, over FADE of the screen height.
-const TRIGGER = 0.7;          // 70% down the viewport
+const TRIGGER = 0.62;         // a little below the middle, so the visual changes as the words reach the centre
 const TRIGGER_PHONE = 0.92;   // on phones the text card rises from the bottom, so trigger as it appears
 const BAND = [0.14, 0.86];    // reading band, as fractions of viewport height
 const FADE = 0.22;            // distance (fraction of viewport) over which text dims once outside the band
-const DIM = 0.3;              // lowest opacity
+const DIM = 0.25;             // lowest opacity
 
 export function scrolly(root, onStep) {
   const steps = [...root.querySelectorAll('.step')];
