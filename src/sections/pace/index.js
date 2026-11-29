@@ -25,7 +25,7 @@ import { pace as C } from '../../../content/medium.js';
 import d48 from '../../../data/stats_pack/beats_4_8_numbers.json';
 import { num, pct } from '../../lib/section.js';
 import { svgEl, brickSide } from '../../lib/brick.js';
-import { detective, GUIDES, person } from '../../lib/figures.js';
+import { person } from '../../lib/figures.js';
 import { state, reduced } from '../../lib/state.js';
 
 export const id = 'pace';
@@ -72,13 +72,6 @@ function runner(parent, { x, y, s, fill = 'var(--yellow)', ghost = false, flag =
   }
   return g;
 }
-// A figures.js drawing sitting inside a scene.
-function figure(parent, node, x, y) {
-  node.removeAttribute('role'); node.removeAttribute('aria-label'); node.setAttribute('aria-hidden', 'true');
-  node.setAttribute('x', x); node.setAttribute('y', y);
-  parent.appendChild(node); return node;
-}
-const guideName = () => (state.guide && GUIDES[state.guide] ? state.guide : 'duck');
 
 // ---- the one track style ----
 const plate = (parent, x, y, w, h) => svgEl('rect', { class: 'lane', x, y, width: w, height: h, rx: 6 }, parent);
@@ -90,7 +83,7 @@ const seps = (parent, x1, x2, y, n, pitch) => { for (let i = 1; i < n; i++) svgE
 // =====================================================================================
 function buildGuess(svg, c) {
   const { w, h, bl, br, tall } = c;
-  const top = 34, marsh = tall ? 0 : clamp(h * 0.2, 70, 118);
+  const top = 34, marsh = 0;   // no marshals under the track: the journey trail already carries the detective and companion
   const laneH = clamp((h - top - marsh - 12) / 10, 20, 44);
   const s = laneH * 0.78 / RH, rw = RW * s, rh = RH * s;
   const bottom = top + laneH * 10;
@@ -100,10 +93,6 @@ function buildGuess(svg, c) {
   vline(svg, startX, top - 14, bottom + 4); vline(svg, kX, top - 14, bottom + 4);
   text(svg, startX, 18, L.start, { anchor: 'middle', size: 14, cls: 'lab' });
   text(svg, kX, 18, L.mid, { anchor: 'middle', size: 16, cls: 'lab strong' });
-  if (!tall) {   // marshals
-    figure(svg, detective(marsh), 6, bottom + 10);
-    figure(svg, GUIDES[guideName()](marsh * 0.8), 6 + marsh * 0.75 + 14, bottom + 10 + marsh * 0.2).classList.add('companion');
-  }
   const runners = [];
   for (let i = 0; i < 10; i++) {
     const y = top + i * laneH + (laneH - rh) / 2 + 1;
@@ -427,14 +416,6 @@ export function mount(app) {
     const locked = n !== null && n !== undefined;
     sec.classList.toggle('locked', locked);
     lock.textContent = locked ? `✓ ${C.lock}` : C.lock;
-  });
-
-  // ---------- companion marshal follows the guide choice ----------
-  document.addEventListener('guide', (e) => {
-    const name = e.detail && GUIDES[e.detail.name] ? e.detail.name : guideName();
-    const old = svgs[0].querySelector('svg.companion'); if (!old) return;
-    const n = GUIDES[name](+old.getAttribute('height')); n.classList.add('companion'); n.removeAttribute('role'); n.removeAttribute('aria-label'); n.setAttribute('aria-hidden', 'true');
-    n.setAttribute('x', old.getAttribute('x')); n.setAttribute('y', old.getAttribute('y')); old.replaceWith(n);
   });
 
   // ---------- scroll maths: about 80vh of scroll per beat ----------
