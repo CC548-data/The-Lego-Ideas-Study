@@ -132,7 +132,7 @@ export const subject = {
   paras: [
     N('Every idea was sorted into one of 25 subjects.'),
     N('The favourite thing to build? Towns and modular buildings: 15% of all ideas. Then film and TV (14%) and real-world vehicles (12%).'),
-    N('The shelves tell a different story. Film and TV is 14% of ideas but 27% of sets. Animation doubles too, from 7% to 14%. Towns and vehicles, the crowd\'s favourite things to build, shrink to 8% and 5%.'),
+    N('The shelves tell a different story.<br>Film and TV is 14% of ideas but 27% of sets. Animation doubles too, from 7% to 14%. Towns and vehicles, the crowd\'s favourite things to build, shrink to 8% and 5%.'),
     N("So is LEGO picking favourites? Not really. Screen and media ideas reach 10,000 supporters about 1.5 times as often as the average: the crowd does most of the sorting. At review, no subject group's approval odds stand out from the rest."),
   ],
   foot: N('Subjects for expired ideas are model estimates. <a href="#methods-sorting">How the ideas were sorted.</a>'),
