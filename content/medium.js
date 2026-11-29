@@ -214,7 +214,7 @@ export const stage = {
   lines: [
     T('Look, in the end<span class="pbreak"></span>build what resonates.'),
     T('Chances are if it moves the Lego lover in you, the community will rally behind you.'),
-    T("There is no 'hack' for imagination."),
+    T("There is no 'formula' for imagination."),
   ],
 };
 
