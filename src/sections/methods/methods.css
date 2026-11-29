@@ -44,3 +44,7 @@ body[data-draft="on"] .sec-methods .inner>.ph{margin-top:14px}
 .sec-methods .md th,.sec-methods .md td{border:1px solid var(--rule);padding:6px 10px;text-align:left;vertical-align:top;font-variant-numeric:tabular-nums}
 .sec-methods .md thead th{background:var(--plate);font-weight:600}
 .sec-methods .md tbody th{font-weight:400}
+
+/* the Methodology row: one short paragraph per part, each led by a bold label */
+.sec-methods dd .mm{display:block;line-height:1.5}
+.sec-methods dd .mm + .mm{margin-top:10px}
