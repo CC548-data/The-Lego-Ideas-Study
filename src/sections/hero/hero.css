@@ -8,10 +8,16 @@
 .hero-gap{animation:hgap 2.4s ease-in-out infinite}
 @keyframes hgap{0%,100%{opacity:.55}50%{opacity:1}}
 .hero-q{font-family:var(--hand);font-weight:600;font-size:64px;fill:var(--ink-3)!important}
-.hero-det{animation:hdet .8s .9s both cubic-bezier(.3,1.4,.5,1)}
-@keyframes hdet{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+/* the detective pops out from the right edge of the screen, walks along the shelf to his spot, waves his magnifier, then stops */
+.hero-det{transform:translateX(640px)}
+.hero-det.enter{animation:hdet 1.5s cubic-bezier(.25,.7,.35,1) both}
+.hero-det.set{transform:none}
+@keyframes hdet{0%{transform:translateX(640px)}88%{transform:translateX(-6px)}94%{transform:translateX(0) translateY(-6px)}100%{transform:none}}
+.hero-det .det-bob{animation:none}
+.hero-det.enter .det-bob{animation:hdbob .36s ease-in-out infinite}
+@keyframes hdbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @media (max-width:899px){
   .sec-hero.hero{grid-template-columns:1fr;row-gap:24px;padding-top:70px}
   .hero-art{max-width:420px;justify-self:center}
 }
-@media (prefers-reduced-motion:reduce){.hero-set,.hero-det,.hero-gap{animation:none}}
+@media (prefers-reduced-motion:reduce){.hero-set,.hero-det,.hero-gap,.hero-det.enter{animation:none}.hero-det{transform:none}}

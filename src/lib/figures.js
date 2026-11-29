@@ -22,8 +22,9 @@ export function detective(size = 64) {
   svgEl('rect', { x: 22.5, y: 24, width: 2.2, height: 2.2, fill: 'var(--ink)' }, g);
   brick(g, 8, 15, 24, 4, 'var(--green)');           // hat brim plate
   brick(g, 13, 8, 14, 7, 'var(--green)', 2);        // hat crown with studs
-  svgEl('line', { x1: 31, y1: 40, x2: 36, y2: 36, stroke: 'var(--ink)', 'stroke-width': 2.4, 'stroke-linecap': 'round' }, g); // arm + handle
-  svgEl('circle', { cx: 40, cy: 31, r: 6, fill: 'color-mix(in srgb,var(--blue) 18%,var(--page))', stroke: 'var(--ink)', 'stroke-width': 1.8 }, g);
+  const gl = svgEl('g', { class: 'det-glass' }, g);   // arm + magnifier, in one group so it can wave (.wave in base.css)
+  svgEl('line', { x1: 31, y1: 40, x2: 36, y2: 36, stroke: 'var(--ink)', 'stroke-width': 2.4, 'stroke-linecap': 'round' }, gl);
+  svgEl('circle', { cx: 40, cy: 31, r: 6, fill: 'color-mix(in srgb,var(--blue) 18%,var(--page))', stroke: 'var(--ink)', 'stroke-width': 1.8 }, gl);
   return s;
 }
 

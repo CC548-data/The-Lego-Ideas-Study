@@ -5,6 +5,7 @@ import { makeSection, t } from '../../lib/section.js';
 import { svgEl, brickSide } from '../../lib/brick.js';
 import { detective } from '../../lib/figures.js';
 export const id = 'hero';
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const W = 520, H = 440;
 const PLANK = 'color-mix(in srgb,var(--orange) 45%,var(--plate))';
@@ -84,5 +85,18 @@ export function mount(app) {
   // the detective, in front of the lower shelf on the right
   const det = detective(188);
   det.setAttribute('x', 372); det.setAttribute('y', 212); det.removeAttribute('role'); det.setAttribute('aria-hidden', 'true');
-  const dg = svgEl('g', { class: 'hero-det' }, svg); dg.appendChild(det);
+  const dg = svgEl('g', { class: 'hero-det' }, svg);
+  const bobG = svgEl('g', { class: 'det-bob' }, dg); bobG.appendChild(det);
+  // entrance: walk in from the right edge, wave the magnifying glass, stop on the spot
+  dg.addEventListener('animationend', (e) => {
+    if (e.animationName !== 'hdet') return;
+    dg.classList.remove('enter', 'walking'); dg.classList.add('set', 'wave');
+    setTimeout(() => dg.classList.remove('wave'), 1800);
+  });
+  const enter = () => {
+    if (reducedMotion()) { dg.classList.add('set'); return; }
+    dg.classList.remove('set'); dg.classList.add('enter', 'walking');
+  };
+  setTimeout(enter, 900);
+  dg.__enter = enter;
 }

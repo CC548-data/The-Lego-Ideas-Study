@@ -76,7 +76,7 @@ export function mount(app) {
     <div class="fc-beat fc-b"><p class="statement">${funnelClose.close.text.split(/<br\s*\/?>/).map((x) => `<span class="accent">${x}</span>`).join('<span class="fc-gap"></span>')}</p></div>`;
   app.appendChild(close);
 
-  close.querySelector('.fc-det').appendChild(detective(120));
+  close.querySelector('.fc-det').appendChild(detective(86));
   const vis = close.querySelector('.fc-vis'), svg = close.querySelector('.fc-svg'), result = close.querySelector('.fc-result'), gnum = close.querySelector('.fc-gnum');
   const GROUND = 312, TOPY = 18, H78 = 104, BH = 8, BW = 78, GX = 40, AX = 242;
   const gold = 'color-mix(in srgb,var(--yellow) 82%,#fff)', grey = 'color-mix(in srgb,var(--ink-3) 55%,var(--plate))';
@@ -111,12 +111,12 @@ export function mount(app) {
     line = line.replace('{X}', num(g));
     result.innerHTML = line.replace(/(\d[\d.,]* times|\d+% (?:higher|lower)|almost spot on)/, '<b>$1</b>'); gnum.textContent = num(g);
     svg.setAttribute('aria-label', `Two stacks of bricks on the same scale: your guess of ${num(g)}${b.over ? ', which runs off the top' : ''}, and the actual ${ACTUAL}.`);
-    svg.classList.toggle('in', seen || reduced()); vis.classList.toggle('peek', seen || reduced());
+    svg.classList.toggle('in', seen || reduced());
     void a;
   }
   let skipped = false, seen = false;
   state.on('guessSkipped', (v) => { skipped = !!v; render(); });
   state.on('guess', () => render());
-  new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting) && !seen) { seen = true; svg.classList.add('in'); vis.classList.add('peek'); } }, { threshold: 0.3 }).observe(close);
+  new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting) && !seen) { seen = true; svg.classList.add('in'); } }, { threshold: 0.3 }).observe(close);
   render();
 }

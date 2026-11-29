@@ -83,22 +83,20 @@
 /* the guess result follows the 0.24% screen closely */
 #app > .sec-funnel-close{margin-top:0}
 @media (min-width:900px){#app > .sec-funnel-close{margin-top:-14vh;position:relative}}   /* the guess result rises into the empty floor under the final pile */
-/* the guess result sits in a framed card, with the detective peeking out from its side */
-.sec-funnel-close .fc-vis{position:relative;width:min(440px,90vw);background:var(--page);border:1.5px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--ink);padding:22px 18px 24px}
+/* the guess result sits in a framed card. The roaming detective walks up to its left edge and hands over to this one,
+   who leans out from behind the card (see ui/detective-jump.js) */
+.sec-funnel-close .fc-vis{position:relative;width:min(440px,90vw);padding:22px 18px 24px;isolation:isolate}
+.sec-funnel-close .fc-vis::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--page);border:1.5px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--ink)}
 .sec-funnel-close .fc-title{font-family:var(--display);font-weight:var(--display-w);font-size:clamp(22px,2.2vw,28px);line-height:1.15;margin:0 0 8px;text-align:center}
 .sec-funnel-close .fc-vis .fc-svg,.sec-funnel-close .fc-vis .fc-labels{width:min(360px,100%)}
 .sec-funnel-close .fc-result{max-width:22em;text-wrap:balance}
-.sec-funnel-close .fc-det{position:absolute;left:0;bottom:18px;z-index:-1;transform:translateX(-30%);transition:transform .6s cubic-bezier(.3,1.4,.5,1) .5s}
-.sec-funnel-close .fc-det svg{display:block}
-.sec-funnel-close .fc-vis.peek .fc-det{transform:translateX(-82%) rotate(-8deg)}
+.sec-funnel-close .fc-result b{white-space:nowrap}
+.sec-funnel-close .fc-det{position:absolute;left:0;bottom:18px;z-index:-2;line-height:0;opacity:0;transform:translateX(-82%);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.6,.5,1) .05s}
+.sec-funnel-close .fc-vis.here .fc-det{opacity:1}
+.sec-funnel-close .fc-vis.peek .fc-det{transform:translateX(-82%) rotate(-10deg)}
+.sec-funnel-close .fc-vis.peek .fc-det svg{animation:none}
 @media (max-width:600px){
   .sec-funnel-close .fc-vis{width:min(340px,82vw);margin-left:9vw}
-  .sec-funnel-close .fc-det svg{width:66px;height:88px}
-  .sec-funnel-close .fc-vis.peek .fc-det{transform:translateX(-78%) rotate(-8deg)}
+  .sec-funnel-close .fc-det svg{width:43.5px;height:58px}
 }
 @media (prefers-reduced-motion:reduce){.sec-funnel-close .fc-det{transition:none}}
-/* card face on a pseudo-element so the detective can sit behind it and peek out */
-.sec-funnel-close .fc-vis{isolation:isolate;background:none;border:0;box-shadow:none}
-.sec-funnel-close .fc-vis::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--page);border:1.5px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--ink)}
-.sec-funnel-close .fc-det{z-index:-2}
-.sec-funnel-close .fc-result b{white-space:nowrap}

@@ -175,6 +175,12 @@ body.on-curtains #draft-toggle,body.on-stage #draft-toggle{display:none}
 .walking .det-leg-r{animation:detleg .36s ease-in-out -.18s infinite}
 @keyframes detleg{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(20deg)}}
 @media (prefers-reduced-motion:reduce){.walking .det-leg-l,.walking .det-leg-r{animation:none}}
+/* the detective waves his magnifying glass whenever a parent has .wave (he pivots it from the shoulder) */
+.det-glass{transform-box:view-box;transform-origin:31px 40px}
+.wave .det-glass{animation:detwave .42s ease-in-out 4 alternate}
+@keyframes detwave{from{transform:rotate(14deg)}to{transform:rotate(-34deg) translate(-1px,-2px)}}
+@media (prefers-reduced-motion:reduce){.wave .det-glass{animation:none}}
+html,body{overflow-x:clip}   /* characters walk in from off-screen without making the page scroll sideways */
 .pbreak{display:block;height:.8em}
 /* an insight's lead line, set as a small heading (matches Hunch 3's lead lines) */
 .ins-lead{display:block;font-family:var(--display);font-weight:var(--display-w);font-size:clamp(22px,1.9vw,28px);line-height:1.25;letter-spacing:var(--track);color:var(--ink)}
