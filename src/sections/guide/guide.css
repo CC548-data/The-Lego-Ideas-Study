@@ -26,7 +26,7 @@
 @media (max-width:899px){.sec-guide .btn{font-size:16px;padding:12px 16px}}
 
 /* the trail head: a dark screen, called back as a stage at the end of the story */
-.sec-guide .trailhead{min-height:min(84vh,720px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;padding-top:0;border-top:4px solid #000;background:var(--ink);color:var(--page);
+.sec-guide .trailhead{min-height:min(110vh,900px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;padding-top:0;border-top:4px solid #000;background:var(--ink);color:var(--page);
   background-image:radial-gradient(circle at 12px 12px,color-mix(in srgb,var(--page) 9%,transparent) 0 4.5px,transparent 5px);background-size:24px 24px}
 .sec-guide .trailhead[hidden]{display:none}
 .sec-guide .trailhead .party{display:flex;align-items:flex-end;gap:22px;margin-top:auto;padding:34px 46px 0;background:var(--page);border-radius:140px 140px 0 0}
