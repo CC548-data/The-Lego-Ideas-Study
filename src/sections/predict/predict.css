@@ -52,3 +52,7 @@
   .sec-predict .tally{font-size:28px}
 }
 @media (prefers-reduced-motion:reduce){.sec-predict .coin.spin i{animation:none}.sec-predict .pc .bg,.sec-predict .tag{transition:none}}
+/* the coin flip waits for its own line ("Even a coin flip would get about 50"); its space is kept so nothing jumps */
+.sec-predict .pd-coin{opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .4s,transform .5s cubic-bezier(.3,1.5,.5,1),visibility 0s .5s}
+.sec-predict .coin-on .pd-coin{opacity:1;visibility:visible;transform:none;transition:opacity .4s,transform .5s cubic-bezier(.3,1.5,.5,1),visibility 0s}
+@media (prefers-reduced-motion:reduce){.sec-predict .pd-coin{transition:none}}

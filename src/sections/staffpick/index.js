@@ -223,7 +223,7 @@ function buildScrapbook(parent) {
   drawCard(card, { bg: '#CFE0EE', lighthouse: true, ribbon: true, tab: true, text: true, av: 'var(--purple)' });
 
   // --- scene 2: the Filters panel ---
-  const px = 340, py = 58, pw = 280, ph = 318;
+  const px = 340, py = CARD_Y, pw = 280, ph = 330;   // same top and height as the card beside it, so the two line up
   rect(gFilter, px + 5, py + 5, pw, ph, INK, 6, 0);
   rect(gFilter, px, py, pw, ph, '#fff', 6, 1.5);
   svgEl('text', { class: 'sp-fh', x: px + pw / 2 - 8, y: py + 28, 'text-anchor': 'middle' }, gFilter).textContent = 'Filters';
@@ -268,7 +268,7 @@ function buildScrapbook(parent) {
   const labels = C.perks;                        // Ribbon, Staff Picks filter, Homepage feature
   const defn = [
     { parent: gCard, ox: CARD_X, oy: CARD_Y, marks: [markerPath(250 - 36, 36, 56, 54, 11)], note: [250 + 34, 10, -3], arrow: null, lines: [labels[0]] },
-    { parent: gFilter, ox: 0, oy: 0, marks: [markerPath(px + pw / 2, py + 281, 134, 17, 13, 2.2)], note: [px + 78, py + 326, 2], arrow: null, lines: ['Staff Picks', 'filter'] },
+    { parent: gFilter, ox: 0, oy: 0, marks: [markerPath(px + pw / 2, py + 281, 134, 17, 13, 2.2)], note: [px + pw - 136, py + 296, 3], arrow: null, lines: ['Staff Picks', 'filter'] },
     { parent: gHome, ox: 0, oy: 0, marks: [markerPath(168, ty + 16, 57, 24, 12), markerPath(320, 226, 304, 106, 15, 3)], note: [272, 356, -2], arrow: null, lines: ['Homepage', 'feature'] },
   ];
   const out = defn.map((d) => {
@@ -309,7 +309,7 @@ export function mount(app) {
 
   const vt = document.createElement('p'); vt.className = 'viz-title'; stage.insertBefore(vt, stage.firstChild);
   const wrap = document.createElement('div'); wrap.className = 'sp-vis'; stage.insertBefore(wrap, vt.nextSibling);
-  const VT = ['A made-up project page, for illustration', null, 'When picks arrive, by supporters at the time', 'When picks arrive, by supporters at the time', 'Odds of approval: picked vs not picked'];
+  const VT = ['A made-up project page, for illustration purposes only.', null, 'When picks arrive, by number of supporters at the time', 'When picks arrive, by number of supporters at the time', 'Odds of approval: picked vs not picked'];
   VT[1] = VT[0];
   const GRID_T = 'Reached 10,000: picked vs not picked';
   const LEG = ['', '', 'One square = one Staff Pick | Across = supporters when picked (square-root scale)', 'One square = one Staff Pick | Across = supporters when picked (square-root scale)', 'Marker = era-adjusted approval odds, picked vs not | 1.0 = no difference | Bracket = likely range'];

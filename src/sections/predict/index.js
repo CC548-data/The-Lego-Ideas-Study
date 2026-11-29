@@ -162,6 +162,7 @@ export function mount(app) {
   let gate1Done = false, coinDone = false;
   function apply(i) {
     active = i;
+    box.classList.toggle('coin-on', i >= 3);   // the coin flip only appears with 'Even a coin flip would get about 50'
     if (reduced()) {
       P1.paint(i >= 1 ? g1 : 0);
       FL.forEach((_, k) => { if (i >= 2) revealTag(k); });
