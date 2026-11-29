@@ -118,10 +118,17 @@ export function mount(app) {
   const svgEl0 = stage.querySelector('svg.viz');
   const placeCards = () => {                               // park the copy just below the line-up on desktop
     if (innerWidth < 900) { sec.style.removeProperty('--gcard'); return; }
+    // centre the line-up + copy block on the screen: equal space above the scene and below the tallest beat's copy
+    const gap = Math.max(20, innerHeight * 0.035);
+    const cardH = Math.max(...[...sec.querySelectorAll('.step>.card')].map((c) => {
+      const k = [...c.children]; return k.length ? k[k.length - 1].getBoundingClientRect().bottom - k[0].getBoundingClientRect().top : 0; }));
+    const svgH = svgEl0.getBoundingClientRect().height;
+    const top = Math.max(innerHeight * 0.05, (innerHeight - svgH - gap - cardH) / 2);
+    sec.style.setProperty('--gtop', Math.round(top) + 'px');
     const sr = svgEl0.getBoundingClientRect(), st = stage.getBoundingClientRect();
-    sec.style.setProperty('--gcard', Math.round(sr.bottom - st.top + Math.max(20, innerHeight * 0.035)) + 'px');
+    sec.style.setProperty('--gcard', Math.round(sr.bottom - st.top + gap) + 'px');
   };
-  addEventListener('resize', placeCards); placeCards(); setTimeout(placeCards, 300);
+  addEventListener('resize', placeCards); placeCards(); setTimeout(placeCards, 300); document.fonts && document.fonts.ready.then(placeCards);
   const onScroll = () => {
     if (reduced()) { if (prog !== 1) { prog = 1; draw(); } return; }
     const r = sec.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight), secTop = r.top + scrollY;

@@ -54,6 +54,7 @@
    come through Lego Review, so the reader sees the result before the section moves on */
 @media (min-width:900px){
   .sec-gates .step>.card,.sec-gates .step:first-child>.card{top:var(--gcard,52vh)}
+  .sec-gates.scrolly .stage{padding-top:var(--gtop,9vh)}
   .sec-gates.scrolly .steps .step{min-height:70vh}
   .sec-gates.scrolly .steps .step:last-child{min-height:135vh}
 }
