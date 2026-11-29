@@ -101,3 +101,6 @@
 .pace.still .pace-screen{width:auto;height:auto;border-bottom:1.5px dashed color-mix(in srgb,var(--green) 50%,var(--page))}
 .pace.still .ps-in{height:auto;padding-top:48px;padding-bottom:48px}
 .pace.still .pace-dots{display:none}
+/* on the result screens the chart title sits under the chart, so the findings above it have room */
+.pace-screen[data-i="1"] .ps-slot,.pace-screen[data-i="2"] .ps-slot{display:flex;flex-direction:column}
+.pace-screen[data-i="1"] .ps-slot .viz-title,.pace-screen[data-i="2"] .ps-slot .viz-title{order:2;margin:8px 0 0;font-size:14px;font-family:var(--body);font-weight:600;color:var(--ink-2);letter-spacing:0}
