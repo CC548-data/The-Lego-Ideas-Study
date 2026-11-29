@@ -14,3 +14,33 @@
 @media (max-width:699px){.sec-methods .row{grid-template-columns:1fr;gap:4px}}
 body[data-draft="on"] .sec-methods .row{padding-top:24px}
 body[data-draft="on"] .sec-methods .inner>.ph{margin-top:14px}
+
+/* collapsible sections */
+.sec-methods .msec{border-top:1px solid var(--rule)}
+.sec-methods .msec:last-of-type{border-bottom:1px solid var(--rule)}
+.sec-methods .msec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 0;min-height:44px}
+.sec-methods .msec>summary::-webkit-details-marker{display:none}
+.sec-methods .msec>summary::before{content:'';flex:none;width:10px;height:10px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(-45deg);transition:transform .2s}
+.sec-methods .msec[open]>summary::before{transform:rotate(45deg)}
+.sec-methods .msec>summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sec-methods .msec>summary h2,.sec-methods .msec>summary h3{margin:0}
+.sec-methods .msec>summary h3{font-size:22px}
+.sec-methods .mbody{padding:0 0 20px 22px;display:flex;flex-direction:column;gap:12px}
+.sec-methods .msec:target>summary h3{background:linear-gradient(var(--hi),var(--hi)) no-repeat 0 90%/100% .28em}
+.sec-methods .mbody dl .row:first-child{border-top:0}
+.sec-methods .mbody dl .row:last-child{border-bottom:0}
+.sec-methods .mbody>ul>li{margin-bottom:4px}
+/* rendered markdown (extra findings) */
+.sec-methods .md{display:flex;flex-direction:column;gap:12px;font-size:16px}
+.sec-methods .md h3{font-size:21px;margin-top:14px}
+.sec-methods .md h4{font-family:var(--body);font-size:16px;font-weight:600}
+.sec-methods .md p{max-width:42em}
+.sec-methods .md ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.sec-methods .md ul ul{margin-top:6px}
+.sec-methods .md code{font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--plate);padding:1px 5px;border-radius:3px}
+.sec-methods .md hr{border:0;border-top:1px solid var(--rule);margin:8px 0;width:100%}
+.sec-methods .md .tbl{overflow-x:auto}
+.sec-methods .md table{border-collapse:collapse;font-size:14.5px;min-width:60%}
+.sec-methods .md th,.sec-methods .md td{border:1px solid var(--rule);padding:6px 10px;text-align:left;vertical-align:top;font-variant-numeric:tabular-nums}
+.sec-methods .md thead th{background:var(--plate);font-weight:600}
+.sec-methods .md tbody th{font-weight:400}

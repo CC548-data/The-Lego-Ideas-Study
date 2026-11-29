@@ -129,3 +129,22 @@ export function turnstile(size = 80) {
   svgEl('circle', { cx: 35, cy: 34, r: 4.5, fill: 'var(--page)', stroke: 'var(--ink)', 'stroke-width': 1.2 }, g);
   return s;
 }
+
+// The golden goose: square bricks only, like the guide animals. Faces right. Gold is a mix of --yellow.
+// Parts carry classes so scenes can animate them: .gs-wing (shrug), .gs-feet (waddle), .gs-head (peck/bob).
+export const GOLD = 'color-mix(in srgb,var(--yellow) 82%,#fff)';
+export function goose(size = 64) {
+  const [s, g] = root(54, 50, size, 'Brick-built golden goose');
+  const feet = svgEl('g', { class: 'gs-feet' }, g);
+  brick(feet, 13, 42, 7, 7, 'var(--orange)'); brick(feet, 27, 42, 7, 7, 'var(--orange)');   // short feet
+  brick(g, 2, 24, 8, 8, GOLD, 1);                                                           // tail
+  brick(g, 7, 26, 28, 17, GOLD, 0);                                                         // wide body
+  const wing = svgEl('g', { class: 'gs-wing' }, g);
+  brick(wing, 11, 31, 13, 8, 'color-mix(in srgb,var(--yellow) 65%,var(--orange))');         // wing
+  const neck = svgEl('g', { class: 'gs-head' }, g);
+  brick(neck, 30, 16, 8, 12, GOLD, 0);                                                      // short neck
+  brick(neck, 29, 6, 13, 11, GOLD, 1);                                                      // head
+  brick(neck, 42, 10, 9, 4, 'var(--orange)');                                               // flat beak
+  svgEl('rect', { x: 36, y: 9.5, width: 2.2, height: 2.2, fill: 'var(--ink)' }, neck);
+  return s;
+}

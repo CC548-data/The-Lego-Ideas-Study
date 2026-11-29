@@ -1,0 +1,31 @@
+.sec-fame .fame-viz .q,.sec-fame .fame-viz .ifig{transition:transform .9s cubic-bezier(.5,0,.2,1),opacity .5s}
+.sec-fame .fame-viz .ifig{opacity:0;transform:translateY(8px)}
+.sec-fame .fame-viz .inside{opacity:0;pointer-events:none;transition:opacity .5s .5s}
+.sec-fame .fame-viz .inside.on{opacity:1}
+.sec-fame .fame-viz .inside.on .ifig{opacity:1}
+.sec-fame .fame-viz .scene{transition:opacity .5s}
+.sec-fame .fame-viz[data-step="3"] .scene .door,.sec-fame .fame-viz[data-step="3"] .scene .carpet,.sec-fame .fame-viz[data-step="3"] .scene .rope,.sec-fame .fame-viz[data-step="3"] .scene .fans,.sec-fame .fame-viz[data-step="3"] .scene .plate,.sec-fame .fame-viz[data-step="3"] .qlab,.sec-fame .fame-viz[data-step="3"] .qval,.sec-fame .fame-viz[data-step="3"] .bouncer,.sec-fame .fame-viz[data-step="3"] .vip{opacity:0;transition:opacity .4s}
+.sec-fame .fame-viz .doorlab{font:var(--display-w) 22px var(--display);fill:var(--ink)}
+.sec-fame .fame-viz .qlab{font:600 14px var(--body);fill:var(--ink-2)}
+.sec-fame .fame-viz .qval{font:var(--display-w) 16px var(--display);fill:var(--ink);transition:opacity .3s}
+.sec-fame .fame-viz .inlab{font:var(--display-w) 22px var(--display);fill:var(--ink)}
+.sec-fame .fame-viz .incount{font:var(--display-w) 17px var(--display);fill:var(--ink)}
+.sec-fame .fame-viz .incount.f{fill:var(--blue)} .sec-fame .fame-viz .incount.o{fill:var(--red)}
+.sec-fame .fame-viz .leaf{transition:transform .8s cubic-bezier(.5,0,.2,1)}
+.sec-fame .fame-viz .leaf.l{transform-origin:272px 0}.sec-fame .fame-viz .leaf.r{transform-origin:368px 0}
+.sec-fame .fame-viz[data-step="3"] .leaf.l{transform:scaleX(.08)}
+.sec-fame .fame-viz[data-step="3"] .leaf.r{transform:scaleX(.08)}
+.sec-fame .fame-viz .bouncer,.sec-fame .fame-viz .vip{opacity:0;transition:opacity .4s,transform .8s cubic-bezier(.5,0,.2,1)}
+.sec-fame .fame-viz[data-step="2"] .bouncer,.sec-fame .fame-viz[data-step="2"] .vip{opacity:1}
+.sec-fame .fame-viz .qmark{font:var(--display-w) 20px var(--display);fill:var(--ink);opacity:0}
+.sec-fame .fame-viz[data-step="2"] .qmark{opacity:1;transition:opacity .3s 1s}
+.sec-fame .fame-viz .arms{transform-box:fill-box}
+.sec-fame .fame-viz[data-step="2"] .arms{animation:fame-shrug 1.6s 1s ease-in-out infinite}
+@keyframes fame-shrug{0%,100%{transform:translateY(0)}35%,65%{transform:translateY(-3px)}}
+.sec-fame .fame-viz .fan{animation:fame-wave 1.2s calc(var(--k)*.17s) ease-in-out infinite alternate}
+@keyframes fame-wave{to{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.sec-fame .fame-viz .fan,.sec-fame .fame-viz .arms{animation:none!important}}
+@media (max-width:899px){
+  .sec-fame .fame-viz .qlab{font-size:17px}.sec-fame .fame-viz .qval{font-size:19px}
+  .sec-fame .fame-viz .incount{font-size:20px}
+}

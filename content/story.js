@@ -4,7 +4,7 @@
 // Placeholder blocks get a dashed outline when draft markers are switched on.
 export const hero = {
   title: { src: 'placeholder', text: 'Can you game your way onto the shelf?' },
-  sub: { src: 'placeholder', text: '32,979 fan ideas. 78 approved. Five hunches about what gets a LEGO Ideas project made, each tested at both gates.' },
+  sub: { src: 'placeholder', text: '32,979 fan ideas. 78 approved. Four hunches about what gets a LEGO Ideas project made, each tested at both gates.' },
 };
 
 export const hypotheses = [

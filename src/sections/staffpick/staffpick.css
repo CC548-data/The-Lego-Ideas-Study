@@ -1,0 +1,53 @@
+/* Hunch 4: yellow accent, the balance scale. */
+.sec-staffpick{--s3:var(--yellow);--s4:var(--ink-3);--hi:var(--yellow)}
+.sec-staffpick .kicker{display:flex;align-items:center;gap:8px}
+.sec-staffpick .kicker::before{content:'';width:12px;height:12px;border-radius:3px;background:var(--yellow);border:1.2px solid var(--ink)}
+.sec-staffpick svg.viz{max-height:calc(100vh - 70px);margin:0 auto}
+.sec-staffpick .view{transition:opacity .5s}
+.sec-staffpick .scale{transition:opacity .4s}
+.sec-staffpick .scale.off{opacity:0}
+.sec-staffpick .panlab{font:600 15px var(--body);fill:var(--ink)!important;transition:opacity .5s}
+.sec-staffpick .tlab{font:600 12px var(--body);fill:var(--ink-2)!important}
+.sec-staffpick .tlab.ci{font-size:12.5px;fill:var(--ink)!important}
+.sec-staffpick .axis{stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+.sec-staffpick .tick{stroke:var(--ink);stroke-width:1.4}
+.sec-staffpick .refv{stroke:var(--ink-3);stroke-width:1.2;stroke-dasharray:4 3}
+.sec-staffpick .rb{fill:var(--yellow);stroke:#8E6B0C;stroke-width:.35;opacity:0}
+.sec-staffpick .rb.alt{fill:#F2C94C}
+.sec-staffpick .band rect:first-child{fill:color-mix(in srgb,var(--yellow) 22%,transparent);stroke:var(--yellow);stroke-width:1.4;stroke-dasharray:5 4;opacity:0;transition:opacity .7s}
+.sec-staffpick .band .bandlab{font:600 22px var(--display);fill:var(--ink)!important;opacity:0;transition:opacity .7s .2s}
+.sec-staffpick .band.on rect:first-child,.sec-staffpick .band.on .bandlab{opacity:1}
+.sec-staffpick .rowlab{font-family:var(--hand)!important;font-size:21px;font-weight:600}
+.sec-staffpick .pct{font:600 22px var(--display);font-variant-numeric:tabular-nums}
+.sec-staffpick .gtag{opacity:1}
+.sec-staffpick .tagtxt{font:600 12px var(--body);fill:var(--ink)!important}
+.sec-staffpick .chiptxt{font:600 12px var(--body);fill:var(--ink)!important}
+.sec-staffpick .orv{font:600 24px var(--display);fill:var(--ink)!important}
+.sec-staffpick .bracket{opacity:0;transition:opacity .6s .6s;transform-box:fill-box;transform-origin:center}
+.sec-staffpick .bracket.on{opacity:1;animation:sp-wobble 3.2s ease-in-out infinite alternate}
+@keyframes sp-wobble{from{transform:rotate(-.9deg) translateY(-1px)}to{transform:rotate(.9deg) translateY(1.5px)}}
+/* perks appear with a little pop */
+.sec-staffpick .perk{opacity:0;transform:translateY(-14px) scale(.8);transform-box:fill-box;transform-origin:center;transition:opacity .35s,transform .55s cubic-bezier(.3,1.6,.5,1)}
+.sec-staffpick .perk.on{opacity:1;transform:none}
+.sec-staffpick .tappable{cursor:pointer;outline:none}
+.sec-staffpick .tappable:focus-visible .rhit{stroke:var(--ink);stroke-width:2.2;stroke-dasharray:4 3}
+.sec-staffpick .pulse{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:3 3;animation:sp-pulse 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes sp-pulse{0%,100%{opacity:.25;transform:scale(.9)}50%{opacity:.9;transform:scale(1.15)}}
+.sec-staffpick .hit{fill:transparent}
+.sec-staffpick .hit:hover{stroke:var(--ink);stroke-width:1.2}
+.sec-staffpick .whatis{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);z-index:5;width:min(520px,92%);background:var(--page);border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:14px 16px;font-size:15px;line-height:1.45;color:var(--ink)}
+.sec-staffpick .whatis[hidden]{display:none}
+.sec-staffpick .whatis p{max-width:none}
+.sec-staffpick .whatis .x{margin-top:10px;border:1.5px solid var(--ink);background:var(--yellow);padding:3px 12px;font:600 13px var(--body);cursor:pointer}
+.sec-staffpick .whatis .x:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (max-width:899px){
+  .sec-staffpick svg.viz{max-height:calc(54svh - 24px)}
+  .sec-staffpick .whatis{bottom:auto;top:8px;font-size:12.5px;padding:10px 12px}
+  .sec-staffpick .band .bandlab{font-size:16px}
+  .sec-staffpick .rowlab{font-size:17px}
+  .sec-staffpick .pct{font-size:18px}
+  .sec-staffpick .chiptxt,.sec-staffpick .tagtxt{font-size:10.5px}
+  .sec-staffpick .tlab{font-size:10.5px}
+  .sec-staffpick .orv{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){.sec-staffpick .bracket.on,.sec-staffpick .pulse{animation:none}.sec-staffpick .perk{transition:none}}

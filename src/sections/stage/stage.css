@@ -1,0 +1,58 @@
+.sec-stage{height:calc(100vh + 220vh);background:var(--ink);color:var(--page)}
+.sec-stage .rig{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding-top:clamp(18px,4vh,44px);
+  background-image:radial-gradient(circle at 12px 12px,color-mix(in srgb,var(--page) 9%,transparent) 0 4.5px,transparent 5px);background-size:24px 24px}
+.sec-stage .rig>*{position:relative;z-index:1}
+/* spotlight beam from the marquee down to the pair; it widens on the last line */
+.sec-stage .beam{position:absolute;z-index:0;left:50%;top:0;bottom:0;width:52%;transform:translateX(-50%);clip-path:polygon(30% 0,70% 0,100% 100%,0 100%);
+  background:linear-gradient(color-mix(in srgb,var(--hi) 24%,transparent),color-mix(in srgb,var(--hi) 7%,transparent));opacity:0;transition:width 1.4s ease,opacity .8s}
+.sec-stage .rig.lit .beam{opacity:1}
+.sec-stage .rig.wide .beam{width:128%}
+/* brick marquee */
+.sec-stage .marquee{position:relative;padding:14px clamp(26px,5vw,56px) 10px;background:var(--red);border:3px solid var(--page);border-radius:6px;text-align:center;box-shadow:0 0 0 0 transparent;transition:box-shadow .6s}
+.sec-stage .marquee::after{content:'';position:absolute;inset:5px;border:5px dotted var(--hi);border-radius:4px;opacity:.25;pointer-events:none}
+.sec-stage .marquee b{font-family:var(--display);font-weight:var(--display-w);font-size:clamp(44px,8vw,104px);line-height:1;letter-spacing:var(--track);color:color-mix(in srgb,var(--page) 40%,var(--red));display:block;white-space:nowrap}
+.sec-stage .mq-studs{position:absolute;left:50%;top:-12px;width:60%;height:9px;transform:translateX(-50%);background:radial-gradient(circle at 10px 9px,var(--red) 0 4.5px,transparent 5px) 0 0/20px 9px repeat-x}
+.sec-stage .rig.lit .marquee{box-shadow:0 0 44px color-mix(in srgb,var(--hi) 45%,transparent);transition-delay:.8s}
+.sec-stage .rig.lit .marquee::after{animation:stg-flicker 1.4s steps(1,end) .5s forwards}
+.sec-stage .rig.lit .marquee b{animation:stg-text 1.4s steps(1,end) .5s forwards}
+@keyframes stg-text{0%,100%{color:var(--page)}15%,42%,63%{color:color-mix(in srgb,var(--page) 40%,var(--red))}}
+@keyframes stg-flicker{0%,100%{opacity:1}12%,40%,60%{opacity:.25}}
+/* lines in the spotlight: one at a time */
+.sec-stage .lines{flex:1;display:grid;place-items:center;width:min(30em,calc(100% - 48px));min-height:0}
+.sec-stage .line{grid-area:1/1;font-family:var(--display);font-weight:var(--display-w);font-size:clamp(23px,3.1vw,42px);line-height:1.18;letter-spacing:var(--track);text-align:center;text-wrap:balance;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s;pointer-events:none}
+.sec-stage .line.on{opacity:1;transform:none}
+/* props, hidden until the light widens */
+.sec-stage .props{position:relative;margin-top:44px;display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,2.4vw,34px);width:min(960px,100%);padding:0 12px;margin-bottom:12px;line-height:0}
+.sec-stage .props::before{content:'';position:absolute;z-index:0;left:50%;top:50%;width:calc(100% + 80px);height:calc(100% + 70px);transform:translate(-50%,-50%) scaleX(.2);opacity:0;border-radius:50%;
+  background:radial-gradient(ellipse,var(--page) 0 64%,transparent 74%);transition:transform 1.4s ease,opacity 1s}
+.sec-stage .rig.wide .props::before{transform:translate(-50%,-50%) scaleX(1);opacity:.95}
+.sec-stage .props span{position:relative;z-index:1;display:block;opacity:0;transform:translateY(16px) scale(.9);transform-origin:bottom center;transition:opacity .6s,transform .6s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(var(--k,0)*.12s + .5s)}
+.sec-stage .props span:nth-child(2){--k:1}.sec-stage .props span:nth-child(3){--k:2}.sec-stage .props span:nth-child(4){--k:3}.sec-stage .props span:nth-child(5){--k:4}
+.sec-stage .rig.wide .props span{opacity:1;transform:none}
+/* the pair, in the same poses as the trail head */
+.sec-stage .party{display:flex;align-items:flex-end;gap:22px;padding:34px 46px 0;background:var(--page);border-radius:140px 140px 0 0;margin-top:auto}
+.sec-stage .party span{display:block;line-height:0}
+/* brick footlights along the front edge */
+.sec-stage .footlights{align-self:stretch;display:flex;justify-content:space-around;align-items:flex-end;height:30px;padding:0 8px;background:var(--hi);border-top:3px solid var(--ink)}
+.sec-stage .footlights i{display:block;width:clamp(12px,2.4vw,26px);height:14px;margin-bottom:-1px;border-radius:50% 50% 0 0;background:var(--ink-3);border:2px solid var(--ink);border-bottom:0;margin-top:auto;transform:translateY(-3px)}
+.sec-stage .rig.lit .footlights i{animation:stg-bulb .9s steps(1,end) forwards;animation-delay:calc(var(--i)*60ms)}
+@keyframes stg-bulb{0%{background:var(--ink-3)}12%{background:var(--page);box-shadow:0 0 14px var(--hi)}24%{background:var(--ink-3);box-shadow:none}40%,100%{background:var(--page);box-shadow:0 0 14px 2px var(--hi)}}
+@media (max-width:899px){
+  .sec-stage .party svg{transform:scale(.8);transform-origin:bottom center}
+  .sec-stage .party{padding:26px 22px 0;gap:8px}
+  .sec-stage .props svg{max-width:100%;height:auto}
+  .sec-stage .props span{flex:1 1 0;min-width:0}
+  .sec-stage .props svg{width:100%;max-height:60px}
+  .sec-stage .beam{width:90%}
+}
+/* reduced motion: no scrolling stage; everything is shown */
+.sec-stage.still{height:auto}
+.sec-stage.still .rig{position:relative;height:auto;min-height:100vh}
+.sec-stage.still .lines{display:flex;flex-direction:column;gap:18px;flex:none;padding:3vh 0}
+.sec-stage.still .line{opacity:1;transform:none}
+.sec-stage.still .party{margin-top:20px}
+.sec-stage.still .rig *{animation:none!important}
+.sec-stage.still .rig.lit .footlights i{background:var(--page);box-shadow:0 0 14px 2px var(--hi)}
+.sec-stage.still .rig.lit .marquee b{color:var(--page)}
+.sec-stage.still .rig.lit .marquee::after{opacity:1}
+body.on-stage #journey,body.on-curtains #journey{opacity:0!important;pointer-events:none}

@@ -1,55 +1,45 @@
-// Section `guide`: reading text, the LEGOtron machine (pick a random brick-built animal guide), the five-hunch checklist.
+// Section `guide`: reading text (medium.js guide.paras), the LEGOtron machine that picks a brick-built companion,
+// and the trail head: once a companion is chosen the detective and companion stand together on a dark screen
+// (#trailhead). The `stage` section calls that screen back at the end of the story.
 import './guide.css';
-import { guide as C, GUIDE_NAMES } from '../../../content/guide.js';
-import { hypotheses } from '../../../content/story.js';
+import { guide as G } from '../../../content/medium.js';
+import { guide as C, GUIDE_NAMES } from '../../../content/guide.js'; // button / status UI strings only
 import { makeSection, t } from '../../lib/section.js';
 import { svgEl, brickSide } from '../../lib/brick.js';
 import { detective, GUIDES, machine } from '../../lib/figures.js';
 
 export const id = 'guide';
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-
-// Display-only emphasis on two phrases of Tina's sentence (wording untouched in content/guide.js):
-// the yellow underline accent on the first, a colour change on the question.
-const EMPH = [['Lego fans are in no shortage of imagination and creativity, the competition is fierce', 'accent'],
-  ['are there elements that increase the likelihood of being one of the chosen ones?', 'pop']];
-const emph = (html) => EMPH.reduce((h, [phrase, cls]) => h.replace(phrase, `<span class="${cls}">${phrase}</span>`), html);
 
 export function mount(app) {
   const sec = makeSection(app, { id, html: `
-    <div class="prose">
-      ${emph(t(C.read1, 'p', 'big'))}
-      ${t(C.read2, 'p', 'big')}
-    </div>
+    <div class="prose">${G.paras.map((p) => t(p, 'p', 'big')).join('')}</div>
     <div class="part machine-part">
-      <div class="says"><span class="detective-slot"></span>${t(C.blendIn, 'p', 'hand')}</div>
       <div class="scene-wrap"><div class="scene-slot"></div></div>
-      <div class="how">${t(C.howHead, 'h3')}${t(C.how, 'p')}</div>
       <div class="controls">
         <button type="button" class="btn drop">${C.drop.text}</button>
         <button type="button" class="btn alt again" disabled>${C.again.text}</button>
       </div>
       <p class="status" role="status" aria-live="polite">${C.idle.text}</p>
     </div>
-    <div class="part list-part">
-      <div class="says"><span class="detective-slot"></span>${t(C.ideas, 'p', 'hand')}</div>
-      <ol class="checklist">${hypotheses.map((h) => `<li><span class="dot" aria-hidden="true">${h.n}</span><div><b>${h.title}</b><span>${h.line}</span></div></li>`).join('')}</ol>
-      <div class="foot"><span class="detective-slot"></span><span class="guide-slot"></span></div>
+    <div id="trailhead" class="trailhead" hidden>
+      <div class="party" role="img" aria-label="The brick-built detective and the companion stand together at the trail head."><span class="det"></span><span class="pal"></span></div>
+      <div class="trail" aria-hidden="true"></div>
     </div>` });
-  // Order: the detective's ideas (the five hunches) come first, then "but first we need to blend in" and the machine.
-  // The detective and the new guide stand together under the machine.
-  const listPart = sec.querySelector('.list-part'), machPart = sec.querySelector('.machine-part');
-  sec.insertBefore(listPart, machPart); machPart.appendChild(sec.querySelector('.foot'));
-  sec.querySelectorAll('.detective-slot').forEach((n) => n.appendChild(detective(86)));
-  const quote = (n) => { n.innerHTML = '&ldquo;' + n.innerHTML + '&rdquo;'; };
-  sec.querySelectorAll('.hand').forEach(quote);
+  const head = sec.querySelector('#trailhead');
+  head.querySelector('.det').appendChild(detective(150));
+  const pal = head.querySelector('.pal');
+  new IntersectionObserver(([e]) => { head.classList.toggle('in', e.isIntersecting); document.body.classList.toggle('on-start', e.isIntersecting); }, { threshold: 0.45 }).observe(head);
+  const showTrail = (name) => {
+    pal.replaceChildren(GUIDES[name] ? GUIDES[name](118) : GUIDES.duck(118));
+    head.hidden = false;
+  };
 
   // ---------- machine scene (viewBox 300 x 130, ground at y 116) ----------
   const svg = svgEl('svg', { class: 'scene', viewBox: '0 0 310 130', role: 'img', 'aria-label': 'A brick-built machine with a hopper on top and a chute on the side. One brick waits on the ground beside it.' }, null);
   sec.querySelector('.scene-slot').appendChild(svg);
   svgEl('rect', { class: 'ground', x: 0, y: 116, width: 310, height: 8, rx: 2 }, svg);
-  const mach = machine(110, C.machineName.text); mach.setAttribute('x', 70); mach.setAttribute('y', 8);
+  const mach = machine(110, G.machine); mach.setAttribute('x', 70); mach.setAttribute('y', 8);
   svg.appendChild(mach);
   const shake = mach.querySelector('.m-shake');
   const mouth = [70 + 54, 8 + 8], start = [22, 104];
@@ -59,12 +49,10 @@ export function mount(app) {
   const animalHost = svgEl('g', {}, svg);
 
   const status = sec.querySelector('.status'), drop = sec.querySelector('.drop'), again = sec.querySelector('.again');
-  const slot = sec.querySelector('.guide-slot');
   let busy = false, current = null;
 
-  const showFoot = (name) => { slot.replaceChildren(GUIDES[name](78)); };
   const setChoice = (name) => {
-    current = name; window.__guide = name; showFoot(name);
+    current = name; window.__guide = name; showTrail(name);
     document.dispatchEvent(new CustomEvent('guide', { detail: { name } }));
     status.textContent = C.caption.text.replace('{name}', name);
   };
@@ -74,7 +62,7 @@ export function mount(app) {
     a.setAttribute('x', 196); a.setAttribute('y', 116 - 68);
     animalHost.appendChild(a);
   };
-  showFoot(window.__guide && GUIDES[window.__guide] ? window.__guide : 'duck');
+  if (window.__guide && GUIDES[window.__guide]) showTrail(window.__guide);
 
   async function run() {
     if (busy) return;

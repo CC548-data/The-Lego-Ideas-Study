@@ -2,14 +2,24 @@
 // The drawing code is generated from prototypes/k-cascade-pile-medal.html by scripts/embed-funnel.mjs.
 import './funnel.css';
 import { initCascade } from './cascade.generated.js';
-import { lines, flagIndex } from '../../../content/funnel.js';
-import { notes } from '../../lib/section.js';
+import { funnel, funnelClose } from '../../../content/medium.js';
+import d48 from '../../../data/stats_pack/beats_4_8_numbers.json';
+import { num } from '../../lib/section.js';
+import { svgEl, brickSide } from '../../lib/brick.js';
+import { state, reduced } from '../../lib/state.js';
 
 export const id = 'funnel';
 
 // Pacing. T = screens of scroll per stage-to-stage fall (the prototype used 1.7), CODA = screens for
 // the zoom-out at the end (was 1.2), DAMP = how gently the bricks catch up with the scroll, in ms (was 130).
-export const PACE = { T: 2.8, CODA: 1.8, DAMP: 240 };
+export const PACE = { T: 1.1, CODA: 1.0, DAMP: 240 };
+
+// Actual approvals and base from the data pack: on shelves + approved awaiting release.
+const ST = d48.base.status;
+const ACTUAL = ST['On shelves'] + ST['Approved, awaiting release'];   // 78
+const NEAR = 0.05;           // within 5% of the actual
+const TIMES_FROM = 157;      // guesses at or above this read as "N times"
+const DECIMAL_BELOW = 10;    // "N times" shows one decimal below this, a whole number from it
 
 export function mount(app) {
   const sec = document.createElement('section');
@@ -25,19 +35,65 @@ export function mount(app) {
   app.appendChild(sec);
   initCascade(sec, PACE);
 
-  // Tina's v1.0 funnel copy, one paragraph per stop (stops 0 to 5). The zoom-out stop keeps the prototype's line.
-  // Display-only tidying: stage directions dropped, the "* excludes ..." footnote set small.
+  // Copy: funnel.lines for stops 0 to 5 (the zoom-out stop keeps the prototype's line). The footnote sits on stop 0.
   const pars = sec.querySelectorAll('.fx-txt .blk .par');
-  lines.slice(0, 6).forEach((l, i) => {
+  funnel.lines.forEach((l, i) => {
     const p = pars[i]; if (!p) return;
-    p.innerHTML = notes(l).replace(/\*\s*(excludes[^<]*)$/, '<span class="fn">* $1</span>');
-    if (l.length > 300) p.classList.add('long');
-    if (i === flagIndex) p.classList.add('flag');
+    p.innerHTML = l + (i === 0 ? `<span class="fn">${funnel.footnote}</span>` : '');
+    if (l.length > 160) p.classList.add('long');
   });
 
-  // Her closing line for the funnel: centred, with the yellow underline accent, straight after the cascade.
+  // ---- Funnel close: guess stack vs actual stack, result line, closing line ----
   const close = document.createElement('section');
   close.id = 'funnel-close'; close.className = 'sec-funnel-close wrap';
-  close.innerHTML = `<p class="statement"><span class="accent">${notes(lines[6])}</span></p>`;
+  close.innerHTML = `<div class="fc-vis" hidden>
+      <svg class="fc-svg" viewBox="0 0 360 330" role="img"></svg>
+      <div class="fc-labels"><p><b class="fc-gnum"></b><span>${funnelClose.yourGuess}</span></p><p><b>${num(ACTUAL)}</b><span>${funnelClose.actual}</span></p></div>
+      <p class="fc-result" role="status" aria-live="polite"></p>
+    </div>
+    <p class="statement"><span class="accent">${funnelClose.close.text}</span></p>`;
   app.appendChild(close);
+
+  const vis = close.querySelector('.fc-vis'), svg = close.querySelector('.fc-svg'), result = close.querySelector('.fc-result'), gnum = close.querySelector('.fc-gnum');
+  const GROUND = 312, TOPY = 18, H78 = 104, BH = 8, BW = 78, GX = 40, AX = 242;
+  const gold = 'color-mix(in srgb,var(--yellow) 82%,#fff)', grey = 'color-mix(in srgb,var(--ink-3) 55%,var(--plate))';
+  // Same height scale for both stacks: ACTUAL ideas = H78 px. Stacks are drawn bottom-up in bricks of BH px (last one partial).
+  function stack(parent, x, ideas, fill, cls) {
+    const g = svgEl('g', { class: 'fc-stack ' + cls }, parent);
+    const full = ideas * H78 / ACTUAL, h = Math.min(full, GROUND - TOPY);
+    let y = GROUND;
+    for (let k = 0, rem = h; rem > 0.5; k++) {
+      const bh = Math.min(BH, rem); y -= bh; rem -= bh;
+      const b = brickSide(g, x + (k % 2) * 3, y + 0.5, BW - 6, Math.max(1.5, bh - 1), fill, bh >= BH ? 2 : 0);
+      b.style.setProperty('--d', (k * 25) + 'ms');
+    }
+    return { g, over: full > GROUND - TOPY + 1, h };
+  }
+  const word = (g, x, y, txt) => { const e = svgEl('text', { x, y, 'text-anchor': 'middle', class: 'fc-more' }, g); e.textContent = txt; return e; };
+  function render() {
+    const g = state.guess;
+    const hide = skipped || g == null || !isFinite(g);
+    vis.hidden = hide;
+    if (hide) return;
+    svg.innerHTML = '';
+    svgEl('line', { x1: 10, x2: 350, y1: GROUND + 0.8, y2: GROUND + 0.8, class: 'axis-line' }, svg);
+    const a = stack(svg, AX, ACTUAL, gold, 'actual');
+    const b = stack(svg, GX, g, grey, 'guess');
+    if (b.over) { word(svg, GX + BW / 2 - 3, 12, funnelClose.more); b.g.classList.add('over'); }
+    const diff = g - ACTUAL;
+    let line;
+    if (Math.abs(diff) <= ACTUAL * NEAR) line = funnelClose.near;
+    else if (g >= TIMES_FROM) { const n = g / ACTUAL; line = funnelClose.times.replace('{N}', n < DECIMAL_BELOW ? n.toFixed(1) : String(Math.round(n))); }
+    else line = funnelClose.pct.replace('{Y}', String(Math.round(Math.abs(diff) / ACTUAL * 100))).replace('{D}', diff > 0 ? 'higher' : 'lower');
+    line = line.replace('{X}', num(g));
+    result.textContent = line; gnum.textContent = num(g);
+    svg.setAttribute('aria-label', `Two stacks of bricks on the same scale: your guess of ${num(g)}${b.over ? ', which runs off the top' : ''}, and the actual ${ACTUAL}.`);
+    svg.classList.toggle('in', seen || reduced());
+    void a;
+  }
+  let skipped = false, seen = false;
+  state.on('guessSkipped', (v) => { skipped = !!v; render(); });
+  state.on('guess', () => render());
+  new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting) && !seen) { seen = true; svg.classList.add('in'); } }, { threshold: 0.3 }).observe(close);
+  render();
 }

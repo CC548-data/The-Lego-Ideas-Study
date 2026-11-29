@@ -1,0 +1,63 @@
+/* Rules: an instruction-booklet page. Tall section, one pinned screen. */
+.sec-rules{height:300vh;--grey-note:#6B675E}
+.sec-rules.flow{height:auto}
+.sec-rules .rl-pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;padding:14px 0}
+.sec-rules.flow .rl-pin{position:static;height:auto;padding:40px 0}
+.sec-rules .rl-page{background:#FBF9F3;border:2px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 var(--ink);padding:18px clamp(18px,2.6vw,34px) 14px;margin:0 clamp(12px,3vw,40px);max-width:1180px;width:100%;position:relative;display:grid;grid-template-rows:auto 1fr auto auto auto;gap:12px}
+.sec-rules .rl-page::before{content:'';position:absolute;left:0;top:0;width:34px;height:34px;background:var(--yellow);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);border-top-left-radius:4px}
+.sec-rules .rl-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-left:22px}
+.sec-rules .rl-head h2{font-size:clamp(28px,3.4vw,48px)}
+.sec-rules .rl-house{border:1.5px dashed var(--ink-2);border-radius:4px;padding:8px 12px;font-size:13.5px;line-height:1.35;max-width:260px;background:var(--page);flex:none}
+.sec-rules .rl-house b{font-family:var(--display);font-weight:var(--display-w);display:block;margin-bottom:2px}
+.sec-rules .rl-house ul{margin:0;padding-left:16px}
+.sec-rules .rl-main{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(16px,2.4vw,34px);align-items:start}
+.sec-rules .rl-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.sec-rules .rl-step{opacity:.28;transform:translateX(-8px);transition:opacity .45s,transform .45s}
+.sec-rules .rl-step.on{opacity:1;transform:none}
+.sec-rules .rl-btn{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:40px 36px 1fr auto;align-items:center;gap:10px;width:100%;padding:6px 10px;border:1.5px solid var(--ink);border-radius:4px;background:var(--page);font-size:16px;line-height:1.3}
+.sec-rules .rl-btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sec-rules .rl-btn:hover{background:color-mix(in srgb,var(--yellow) 22%,var(--page))}
+.sec-rules .rl-n{font-family:var(--display);font-weight:var(--display-w);font-size:34px;line-height:1;text-align:center}
+.sec-rules .rl-ic svg{display:block}
+.sec-rules .rl-when{font:600 12px/1 var(--body);background:var(--ink);color:var(--page);padding:5px 8px;border-radius:3px;white-space:nowrap}
+.sec-rules .rl-note{margin:4px 0 2px 50px;font-size:14px;line-height:1.4;color:var(--ink-2);border-left:3px solid var(--yellow);padding-left:10px;max-width:38em}
+/* guess panel: the empty "parts needed" box */
+.sec-rules .rl-guess{position:relative;border:2px solid var(--ink);border-radius:6px;background:var(--page);padding:14px 16px 12px;display:flex;flex-direction:column;gap:10px}
+.sec-rules .rl-studs{position:absolute;right:10px;top:-9px;display:flex;gap:5px}
+.sec-rules .rl-studs i{display:none}
+.sec-rules .rl-studs i:nth-child(-n+4){display:block;width:14px;height:9px;border:1.5px solid var(--ink);border-bottom:0;border-radius:3px 3px 0 0;background:var(--page)}
+.sec-rules .rl-q{font-family:var(--display);font-weight:var(--display-w);font-size:clamp(19px,1.8vw,25px);line-height:1.2}
+.sec-rules .rl-row{display:flex;gap:8px;flex-wrap:wrap}
+.sec-rules .rl-in{flex:1 1 120px;min-width:0;font:600 24px/1 var(--display);padding:10px 12px;border:2px dashed var(--ink-2);border-radius:4px;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums}
+.sec-rules .rl-in:focus-visible,.sec-rules .rl-lock:focus-visible,.sec-rules .rl-skip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sec-rules .rl-lock{cursor:pointer;font:600 16px/1 var(--body);padding:12px 16px;border:2px solid var(--ink);border-radius:4px;background:var(--yellow);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.sec-rules .rl-lock:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.sec-rules .rl-skip{all:unset;cursor:pointer;align-self:flex-start;font:600 14px/1 var(--body);color:var(--ink-2);text-decoration:underline;padding:6px 2px}
+.sec-rules .rl-skip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sec-rules .rl-status{min-height:1.2em;font:600 14px/1.2 var(--body);color:var(--green)}
+.sec-rules .rl-guess[data-state=skipped] .rl-status{color:var(--ink-2)}
+/* clock bar */
+.sec-rules .rl-clock{opacity:.25;transition:opacity .4s}
+.sec-rules .rl-clock.on{opacity:1}
+.sec-rules .rl-bar{display:flex;height:34px;border:2px solid var(--ink);border-radius:4px;overflow:hidden;background:var(--plate)}
+.sec-rules .rl-seg{position:relative;border-right:2px solid var(--ink);display:flex;align-items:center;justify-content:center;min-width:0}
+.sec-rules .rl-seg i{position:absolute;inset:0;transform:scaleX(0);transform-origin:left;transition:transform .7s}
+.sec-rules .rl-seg:nth-child(1) i{background:color-mix(in srgb,var(--green) 55%,#fff)}.sec-rules .rl-seg:nth-child(2) i{background:var(--yellow)}.sec-rules .rl-seg:nth-child(3) i{background:var(--orange)}.sec-rules .rl-seg:nth-child(4) i{background:color-mix(in srgb,var(--red) 55%,#fff)}
+.sec-rules .rl-seg.on i{transform:none}
+.sec-rules .rl-seg span{position:relative;font:600 13px/1 var(--body);color:var(--ink);white-space:nowrap}
+.sec-rules .rl-end{flex:0 0 auto;display:flex;align-items:center;padding:0 12px;background:var(--ink);color:var(--page);font:600 13px/1 var(--body);white-space:nowrap}
+.sec-rules .rl-after{opacity:0;transition:opacity .5s;min-height:1.4em;font-size:15.5px}
+.sec-rules .rl-after.on{opacity:1}
+.sec-rules .rl-foot{font:italic 400 12.5px/1.4 var(--body);color:var(--grey-note);max-width:60em}
+@media (max-width:899px){
+  .sec-rules .rl-page{box-shadow:4px 4px 0 var(--ink)}
+  .sec-rules .rl-head{flex-direction:column;padding-left:20px}
+  .sec-rules .rl-house{max-width:none}
+  .sec-rules .rl-main{grid-template-columns:1fr}
+  .sec-rules .rl-btn{grid-template-columns:28px 30px 1fr;font-size:15px}
+  .sec-rules .rl-when{grid-column:3;justify-self:start}
+  .sec-rules .rl-n{font-size:26px}
+  .sec-rules .rl-note{margin-left:8px}
+  .sec-rules .rl-step{min-height:0}
+  .sec-rules .rl-seg span{font-size:11px}
+}

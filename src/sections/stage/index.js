@@ -1,0 +1,110 @@
+// Section `stage`: the dark trail-head screen from the guide, revealed as a stage. Footlights flicker on, a spotlight
+// finds the detective and the companion (same poses as #trailhead), the brick marquee lights up "1 in 423"
+// (computed from the stats pack), the three stage.lines appear one per scroll step, and on the last the light
+// widens to show small brick props from the story. Scroll drives it (sticky stage in a tall section).
+import './stage.css';
+import { stage as C } from '../../../content/medium.js';
+import b48 from '../../../data/stats_pack/beats_4_8_numbers.json';
+import b13 from '../../../data/stats_pack/beats_1_3_numbers.json';
+import { t } from '../../lib/section.js';
+import { svgEl } from '../../lib/brick.js';
+import { detective, GUIDES, machine } from '../../lib/figures.js';
+import { reduced } from '../../lib/state.js';
+
+export const id = 'stage';
+
+// "1 in N": ideas ever submitted / ideas ever approved, rounded (32,979 / 78 = 422.8 -> 423)
+export const odds = () => Math.round(b48.base.base / b13.beat1.ever_approved);
+
+// ---- small brick props (viewBox-based, ink outline, same flat style as the figures) ----
+function root(vw, vh, size, label) {
+  const s = svgEl('svg', { viewBox: `0 0 ${vw} ${vh}`, width: +(size * vw / vh).toFixed(1), height: size, role: 'img', 'aria-label': label });
+  return [s, svgEl('g', {}, s)];
+}
+function brick(g, x, y, w, h, fill, studs = 0) {
+  svgEl('rect', { x, y, width: w, height: h, rx: 1.2, fill, stroke: 'var(--ink)', 'stroke-width': 1.2 }, g);
+  const sw = w / (studs || 1);
+  for (let i = 0; i < studs; i++) svgEl('rect', { x: x + i * sw + sw * 0.22, y: y - 2.6, width: sw * 0.56, height: 2.6, fill, stroke: 'var(--ink)', 'stroke-width': 1.2 }, g);
+}
+const raceTrack = (size) => {
+  const [s, g] = root(92, 56, size, 'A small brick race track with a start line and a finish arch');
+  brick(g, 2, 36, 88, 14, 'var(--green)', 0);
+  for (let x = 10; x < 84; x += 12) svgEl('rect', { x, y: 42, width: 7, height: 2, fill: 'var(--page)' }, g);
+  brick(g, 8, 18, 4, 18, 'var(--ink-2)'); brick(g, 12, 18, 12, 7, 'var(--red)');       // start post and flag
+  brick(g, 66, 14, 5, 22, 'var(--blue)', 1); brick(g, 82, 14, 5, 22, 'var(--blue)', 1); // finish arch
+  brick(g, 64, 8, 25, 7, 'var(--yellow)', 4);
+  brick(g, 30, 28, 6, 8, 'var(--orange)'); brick(g, 30, 21, 6, 7, 'var(--page)', 1);   // a runner
+  return s;
+};
+const vipRope = (size) => {
+  const [s, g] = root(76, 56, size, 'A small brick VIP rope between two posts on a red carpet');
+  brick(g, 2, 46, 72, 6, 'var(--red)', 0);                                              // carpet
+  [8, 56].forEach((x) => { brick(g, x, 44, 12, 4, 'var(--ink-2)'); brick(g, x + 3, 18, 6, 26, 'var(--yellow)'); svgEl('circle', { cx: x + 6, cy: 15, r: 5, fill: 'var(--yellow)', stroke: 'var(--ink)', 'stroke-width': 1.2 }, g); });
+  svgEl('path', { d: 'M15 18 Q38 44 61 18', fill: 'none', stroke: 'var(--ink)', 'stroke-width': 5.5, 'stroke-linecap': 'round' }, g);
+  svgEl('path', { d: 'M15 18 Q38 44 61 18', fill: 'none', stroke: 'var(--red)', 'stroke-width': 3, 'stroke-linecap': 'round' }, g);
+  return s;
+};
+const shopShelves = (size) => {
+  const [s, g] = root(72, 62, size, 'Small brick shop shelves stacked with boxes');
+  brick(g, 4, 4, 5, 56, 'var(--orange)'); brick(g, 63, 4, 5, 56, 'var(--orange)');
+  [18, 38, 56].forEach((y) => brick(g, 4, y, 64, 4, 'var(--orange)'));
+  [['var(--blue)', 12], ['var(--red)', 26], ['var(--yellow)', 40], ['var(--green)', 52]].forEach(([c, x], i) => brick(g, x, 8 + (i % 2) * 2, 10, 10 - (i % 2) * 2, c, 0));
+  [['var(--yellow)', 12], ['var(--blue)', 30], ['var(--red)', 46]].forEach(([c, x]) => brick(g, x, 26, 12, 12, c, 0));
+  [['var(--green)', 14], ['var(--orange)', 28], ['var(--page)', 44]].forEach(([c, x]) => brick(g, x, 45, 12, 11, c, 0));
+  return s;
+};
+const balanceScale = (size) => {
+  const [s, g] = root(84, 62, size, 'A small brick balance scale');
+  brick(g, 26, 54, 32, 6, 'var(--ink-2)'); brick(g, 38, 16, 8, 38, 'var(--yellow)');
+  svgEl('circle', { cx: 42, cy: 14, r: 4, fill: 'var(--page)', stroke: 'var(--ink)', 'stroke-width': 1.2 }, g);
+  const beam = svgEl('g', { transform: 'rotate(-7 42 14)' }, g);
+  brick(beam, 6, 11, 72, 6, 'var(--blue)');
+  [[8, 'var(--yellow)'], [76, 'var(--red)']].forEach(([x, c]) => {
+    svgEl('path', { d: `M${x} 17 L${x - 7} 38 M${x} 17 L${x + 7} 38`, stroke: 'var(--ink)', 'stroke-width': 1, fill: 'none' }, beam);
+    brick(beam, x - 9, 38, 18, 4, c);
+  });
+  brick(beam, 2, 32, 12, 6, 'var(--yellow)');
+  return s;
+};
+
+export function mount(app) {
+  const sec = document.createElement('section');
+  sec.id = id; sec.className = 'sec-stage';
+  const bulbs = Array.from({ length: 16 }, (_, i) => `<i style="--i:${i}"></i>`).join('');
+  sec.innerHTML = `<div class="rig">
+    <div class="beam" aria-hidden="true"></div>
+    <div class="marquee"><span class="mq-studs" aria-hidden="true"></span><b>1 in ${odds()}</b></div>
+    <div class="lines" aria-live="polite">${C.lines.map((l) => t(l, 'p', 'line')).join('')}</div>
+    <div class="props" aria-hidden="true"></div>
+    <div class="party" role="img" aria-label="The brick-built detective and the companion stand centre stage in the spotlight."><span class="det"></span><span class="pal"></span></div>
+    <div class="footlights" aria-hidden="true">${bulbs}</div>
+  </div>`;
+  app.appendChild(sec);
+
+  const rig = sec.querySelector('.rig');
+  sec.querySelector('.det').appendChild(detective(150));
+  const pal = sec.querySelector('.pal');
+  const setGuide = (name) => pal.replaceChildren(GUIDES[name] ? GUIDES[name](118) : GUIDES.duck(118));
+  setGuide(window.__guide); document.addEventListener('guide', (e) => setGuide(e.detail.name));
+  const props = sec.querySelector('.props');
+  [raceTrack(64), vipRope(64), shopShelves(66), balanceScale(66), machine(68, 'LEGOtron')].forEach((p) => { const w = document.createElement('span'); w.appendChild(p); props.appendChild(w); });
+
+  const lines = [...sec.querySelectorAll('.line')];
+  let idx = -2, wide = null, lit = null;
+  const apply = (i, w, l) => {
+    if (i !== idx) { idx = i; lines.forEach((el, k) => el.classList.toggle('on', k === i)); }
+    if (w !== wide) { wide = w; rig.classList.toggle('wide', w); }
+    if (l !== lit) { lit = l; rig.classList.toggle('lit', l); }
+  };
+  if (reduced()) { sec.classList.add('still'); lines.forEach((el) => el.classList.add('on')); rig.classList.add('wide', 'lit'); }
+  else {
+    const T = [0.08, 0.3, 0.52], WIDE = 0.58;
+    const onScroll = () => {
+      const r = sec.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight);
+      const p = Math.max(0, Math.min(1, -r.top / span));
+      apply(T.reduce((a, x, k) => (p >= x ? k : a), -1), p >= WIDE, r.top < innerHeight * 0.35);
+      document.body.classList.toggle('on-stage', r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4);
+    };
+    addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+  }
+}

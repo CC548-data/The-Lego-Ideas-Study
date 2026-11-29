@@ -27,7 +27,7 @@ body[data-draft="on"] .flag::before{content:'check this number';background:var(-
 .scrolly{display:grid;grid-template-columns:36fr 64fr;column-gap:clamp(20px,3vw,48px);position:relative}
 .scrolly .steps{grid-column:1;grid-row:1;position:relative;z-index:2}
 .scrolly .stage{grid-column:2;grid-row:1;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:32px 0 24px}
-.step{min-height:88vh;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:var(--o,1);transition:opacity .2s linear}
+.step{min-height:70vh;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:var(--o,1);transition:opacity .2s linear}
 .step h2{font-size:clamp(34px,4.2vw,62px);text-wrap:balance}
 .step h3{font-size:clamp(22px,2.1vw,30px)}
 .step .num{font-size:clamp(46px,5.4vw,84px);font-variant-numeric:tabular-nums}
@@ -43,7 +43,7 @@ body[data-draft="on"] .flag::before{content:'check this number';background:var(-
   .scrolly{display:block}
   .scrolly .stage{height:100svh;padding:20px 0 46svh;justify-content:center}
   .scrolly .steps{margin-top:-100svh}
-  .step{min-height:100svh;justify-content:flex-end;padding-bottom:22px;opacity:1}
+  .step{min-height:85svh;justify-content:flex-end;padding-bottom:22px;opacity:1}
   .step>.card{background:color-mix(in srgb,var(--page) 94%,transparent);backdrop-filter:blur(3px);border:1.5px solid var(--ink);padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;box-shadow:4px 4px 0 var(--ink)}
   .step:first-child{justify-content:center}
 }
@@ -134,3 +134,6 @@ body[data-draft="on"] .stamp .ph{outline-offset:2px}
 .sec-h4{--s3:var(--yellow);--s4:var(--ink-3);--hi:var(--yellow)}
 .sec-h5{--s3:var(--purple);--s4:var(--ink-3);--hi:var(--purple)}
 .stamp{--hi:var(--yellow)}
+
+/* the draft toggle steps aside at the curtains so it never covers the fringe buttons */
+body.on-curtains #draft-toggle,body.on-stage #draft-toggle{display:none}
