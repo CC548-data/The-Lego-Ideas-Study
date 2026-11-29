@@ -200,7 +200,7 @@ export const machine = {
   g2Line: N('{E}% of {STAFF} ideas LEGO decided on were approved. A Staff Pick nudges this slightly, with a wide margin. Nothing else you set changes it.'),
   g2Rotate: ['Still the same. Nothing you picked moved it.', 'Pick anything. This gate does not budge.', 'No change here, whatever you choose.'],
   small: N('Separate patterns from ideas submitted June 2021 to June 2024. Not a forecast.'),
-  companion: P('Your companion reacts here (wording to come).'),
+  companion: T('{NAME} approves'),   // {NAME} = the companion the reader got (guide.names)
 };
 
 // Row 32 · The stage

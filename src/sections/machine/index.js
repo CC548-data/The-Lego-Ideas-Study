@@ -6,7 +6,7 @@ import './machine.css';
 import d48 from '../../../data/stats_pack/beats_4_8_numbers.json';
 import groupCsv from '../../../data/stats_pack/beat5_group_gates.csv?raw';
 import { csvParse } from 'd3';
-import { machine as C } from '../../../content/medium.js';
+import { machine as C, guide as G } from '../../../content/medium.js';
 import { makeSection, t, hover } from '../../lib/section.js';
 import { svgEl } from '../../lib/brick.js';
 import { detective, GUIDES, machine as machineFig } from '../../lib/figures.js';
@@ -132,7 +132,11 @@ export function mount(app) {
 
   // ---------- companion + detective figures ----------
   const compEls = sec.querySelectorAll('.arr-actor.comp, .b-comp');
-  const mkComp = (name) => { compEls.forEach((el) => el.replaceChildren((GUIDES[name] || GUIDES.duck)(el.classList.contains('b-comp') ? 70 : 84))); };
+  const bubble = $('.bubble p');
+  const mkComp = (name) => {
+    compEls.forEach((el) => el.replaceChildren((GUIDES[name] || GUIDES.duck)(el.classList.contains('b-comp') ? 70 : 84)));
+    bubble.textContent = C.companion.text.replace('{NAME}', G.names[name] || G.names.duck);
+  };
   mkComp(window.__guide);
   document.addEventListener('guide', (e) => mkComp(e.detail && e.detail.name));
   $('.arr-actor.det').appendChild(detective(112));
