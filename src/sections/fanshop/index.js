@@ -95,7 +95,7 @@ export function mount(app) {
     reveal.innerHTML = fmt(tpl, f);
     licence.innerHTML = f.legoMakes ? C.licence.text : '';
     licence.hidden = !f.legoMakes;
-    key.textContent = 'One brick is one idea. Gold: became a set. Blue: reached 10,000 supporters. Grey: the rest.';
+    key.textContent = 'One brick = one idea | Gold = became a set | Blue = reached 10,000 supporters | Grey = the rest';
     open.classList.add('go');
     sec.querySelector('.fs-out').scrollIntoView({ block: 'end', behavior: reduced() ? 'auto' : 'smooth' });
   }

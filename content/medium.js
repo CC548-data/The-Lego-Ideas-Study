@@ -136,7 +136,7 @@ export const subject = {
     N("So is LEGO picking favourites? Not really. Screen and media ideas reach 10,000 supporters about 1.5 times as often as the average: the crowd does most of the sorting. At review, no subject group's approval odds stand out from the rest."),
   ],
   foot: N('Subjects for expired ideas are model estimates. <a href="#methods-sorting">How the ideas were sorted.</a>'),
-  legends: ['', 'Bar: share of all 32,979 ideas.', 'Bar: share of the 78 sets. Faint bar: share of all ideas.', 'Bar: share of the 78 sets. Faint bar: share of all ideas.'],
+  legends: ['', 'Bar = share of all 32,979 ideas', 'Bar = share of the 78 sets | Faint bar = share of all ideas', 'Bar = share of the 78 sets | Faint bar = share of all ideas'],
   verdict: ['yes', 'no'],
 };
 

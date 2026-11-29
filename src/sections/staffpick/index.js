@@ -312,8 +312,8 @@ export function mount(app) {
   const VT = ['A made-up project page, for illustration', null, 'When picks arrive, by supporters at the time', 'When picks arrive, by supporters at the time', 'Odds of approval: picked vs not picked'];
   VT[1] = VT[0];
   const GRID_T = 'Reached 10,000: picked vs not picked';
-  const LEG = ['', '', 'One bar is one Staff Pick ribbon, stacked at the supporter count its idea had when the pick arrived (square-root scale).', 'One bar is one Staff Pick ribbon, stacked at the supporter count its idea had when the pick arrived (square-root scale).', 'Marker: era-adjusted odds of approval, picked vs not picked (1.0 is no difference). Bracket: likely range.'];
-  const GRID_LEG = 'One stud is 1 idea in 100.';
+  const LEG = ['', '', 'One square = one Staff Pick | Across = supporters when picked (square-root scale)', 'One square = one Staff Pick | Across = supporters when picked (square-root scale)', 'Marker = era-adjusted approval odds, picked vs not | 1.0 = no difference | Bracket = likely range'];
+  const GRID_LEG = 'One stud = 1 idea in 100';
 
   const scrap = buildScrapbook(wrap);
 

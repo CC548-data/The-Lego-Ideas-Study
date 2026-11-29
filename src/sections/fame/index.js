@@ -26,11 +26,11 @@ export function mount(app) {
     ...C.paras.slice(1).map(para),
   ];
   const legends = [
-    'One figure = one idea. 100 in each queue.',
-    'One figure = one idea. 100 in each queue.',
-    'One figure = one idea. 100 in each queue; the door is 10,000 supporters.',
-    'One figure = one idea. 100 in each queue; the door is LEGO review.',
-    'One figure is one set. Gold lanyard: existing IP. No lanyard: original.',
+    'One figure = one idea | 100 per queue',
+    'One figure = one idea | 100 per queue',
+    'One figure = one idea | 100 per queue | Door = 10,000 supporters',
+    'One figure = one idea | 100 per queue | Door = LEGO review',
+    'One figure = one set | Gold lanyard = 3rd party IP | No lanyard = original',
   ];
   const { sec, stage, start } = makeScrolly(app, { id: 'fame', steps, legends });
   sec.dataset.hunch = '2'; sec.dataset.verdict = 'yes,no';
