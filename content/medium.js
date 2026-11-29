@@ -108,7 +108,7 @@ export const fame = {
     N('At LEGO Review that VIP pass stops working. 7.6% of famous-name ideas are approved vs. 7.5% of originals - statistically insignificant differences.'),
     N('So why do famous names make up 47 of the 78 sets? Because more of them make it to the door.'),
   ],
-  labels: { famous: 'Famous name', original: 'Original', door: '10,000', inside: 'The 78 sets' },
+  labels: { famous: '3rd party IP', original: 'Original', door: '10,000', inside: 'The 78 sets' },
   verdict: ['yes', 'no'],
 };
 
