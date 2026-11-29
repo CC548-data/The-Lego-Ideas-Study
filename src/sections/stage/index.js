@@ -69,6 +69,22 @@ const balanceScale = (size) => {
   return s;
 };
 
+// A paint splash for "The End.": an uneven blob with a few drips and flecks, as if thrown at the brick wall.
+function splat() {
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const cx = 200, cy = 100, pts = [];
+  for (let i = 0; i < 26; i++) {
+    const a = (i / 26) * Math.PI * 2, wob = 0.82 + rnd() * 0.3 + (i % 5 === 0 ? 0.18 : 0);
+    pts.push([cx + Math.cos(a) * 175 * wob, cy + Math.sin(a) * 78 * wob]);
+  }
+  const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+  let d = `M${mid(pts[25], pts[0]).map((v) => v.toFixed(1)).join(' ')}`;
+  pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length], m = mid(p, q); d += ` Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}`; });
+  const drips = [[118, 34], [176, 52], [262, 26], [300, 40]].map(([x, h]) => `<path d="M${x - 6} 160 L${x - 5} ${160 + h} Q${x} ${168 + h} ${x + 5} ${160 + h} L${x + 6} 160 Z"/>`).join('');
+  const flecks = [[22, 40, 7], [40, 168, 5], [372, 58, 8], [388, 150, 5], [70, 12, 4], [340, 186, 6], [10, 112, 4]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join('');
+  return `<svg viewBox="-10 -10 420 240" preserveAspectRatio="none"><g class="paint"><path d="${d}"/>${drips}${flecks}</g></svg>`;
+}
+
 export function mount(app) {
   const sec = document.createElement('section');
   sec.id = id; sec.className = 'sec-stage';
@@ -81,7 +97,7 @@ export function mount(app) {
     <div class="lane" aria-hidden="true"><span class="goose"><span class="waddle"></span></span><span class="egg"></span></div>
     <div class="footlights" aria-hidden="true">${bulbs}</div>
     <div class="curtain l" aria-hidden="true"></div><div class="curtain r" aria-hidden="true"></div>
-    <div class="plaque"><span class="pl-bricks" aria-hidden="true">${Array.from({ length: 18 }, (_, i) => `<i style="--i:${i};--dx:${Math.round((Math.random() - 0.5) * 900)}px;--dy:${Math.round(-200 - Math.random() * 500)}px;--r:${Math.round((Math.random() - 0.5) * 120)}deg"></i>`).join('')}</span><h2>${END.end.text}</h2></div>
+    <div class="plaque"><span class="splat" aria-hidden="true">${splat()}</span><h2>${END.end.text}</h2></div>
     <div class="fringe">
       <div class="btns">
         <button type="button" class="btn again">${END.buttons.again}</button>
