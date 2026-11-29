@@ -26,9 +26,9 @@ export function mount(app) {
       <p class="status" role="status" aria-live="polite">${C.idle.text}</p>
     </div>
     <div id="trailhead" class="trailhead" hidden>
-      <div class="th-sign"><div class="th-hang"><span class="th-cord l" aria-hidden="true"></span><span class="th-cord r" aria-hidden="true"></span>
-        <div class="marquee"><span class="mq-studs" aria-hidden="true"></span><b class="th-name"></b></div></div></div>
-      <p class="th-line"></p>
+      <p class="th-line"><span class="th-a"></span><span class="th-nw"><span class="th-slot th-sign"><span class="th-hang"><span class="th-cord l" aria-hidden="true"></span><span class="th-cord r" aria-hidden="true"></span>
+        <span class="marquee"><span class="mq-studs" aria-hidden="true"></span><b class="th-name"></b></span></span></span></span><span class="th-b"></span></p>
+      <p class="th-line th-line2"></p>
       <div class="party" role="img" aria-label="The brick-built detective and the companion stand together at the trail head."><span class="det"></span><span class="pal"></span></div>
       <div class="trail" aria-hidden="true"></div>
     </div>` });
@@ -39,16 +39,30 @@ export function mount(app) {
   new IntersectionObserver(([e]) => {
     headSeen = e.isIntersecting;
     if (e.isIntersecting && !head.classList.contains('in')) setTimeout(() => head.classList.add('dropped'), reduced() ? 0 : 1500);
-    if (e.isIntersecting) head.classList.add('in');
+    if (e.isIntersecting) { cords(); head.classList.add('in'); }
     document.body.classList.toggle('on-start', e.isIntersecting);
   }, { threshold: 0.3 }).observe(head);
-  const sign = head.querySelector('.th-hang'), signName = head.querySelector('.th-name'), line = head.querySelector('.th-line');
+  // The name is the hanging sign itself, set into the sentence: "Meet [sign], your detective partner."
+  // Its cords run up to the top edge of the dark screen, so it reads as hung from there.
+  const sign = head.querySelector('.th-hang'), signName = head.querySelector('.th-name');
+  const [beforeName, rest] = G.trailhead.text.split('{NAME}');
+  const [afterName, line2] = rest.split(/<br\s*\/?>/);
+  head.querySelector('.th-a').textContent = beforeName;
+  // keep the comma glued to the sign so it never wraps onto its own line
+  const comma = afterName.match(/^[,.;:]/);
+  if (comma) head.querySelector('.th-slot').insertAdjacentHTML('afterend', `<span class="th-comma">${comma[0]}</span>`);
+  head.querySelector('.th-b').textContent = comma ? afterName.slice(1) : afterName;
+  head.querySelector('.th-line2').textContent = line2 || '';
+  const cords = () => {   // cord length = from the sign's top up to the top of the dark screen
+    const h = head.getBoundingClientRect().top, m = head.querySelector('.th-slot').getBoundingClientRect().top;   // the slot never moves, unlike the dropping sign
+    head.style.setProperty('--cord', Math.max(20, m - h) + 'px');
+  };
+  addEventListener('resize', cords);
   const nameOf = (n) => G.names[n] || G.names.duck;
   const showTrail = (name) => {
     pal.replaceChildren(GUIDES[name] ? GUIDES[name](118) : GUIDES.duck(118));
     signName.textContent = nameOf(name);
-    line.innerHTML = G.trailhead.text.replace('{NAME}', `<span class="th-n">${nameOf(name)}</span>`);
-    head.hidden = false;
+    head.hidden = false; cords();
     // a new companion: the sign drops in again next time the screen comes into view
     head.classList.remove('in'); head.classList.remove('dropped');
     if (headSeen) requestAnimationFrame(() => requestAnimationFrame(() => {

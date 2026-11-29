@@ -72,7 +72,7 @@ export const guide = {
   machine: 'LEGOtron 3000',
   // The LEGOtron's companions, by figure. {NAME} in the trail head line is the one the reader got.
   names: { duck: 'Waddles', dog: 'Biscuit', giraffe: 'Stretch', frog: 'Hopper' },
-  trailhead: N("Meet {NAME}, your detective partner.<br>Now let's go and test some hunches."),
+  trailhead: T("Meet {NAME}, your detective partner.<br>Now let's go and test some hunches together."),
 };
 
 // Row 17 · Gates
