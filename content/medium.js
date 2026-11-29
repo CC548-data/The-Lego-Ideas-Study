@@ -27,7 +27,7 @@ export const rules = {
     { text: 'Get 100 supporters within 60 days.', when: '60 days', note: 'The 60-day rule came in in September 2016. Before it, every idea started with a full year.' },
     { text: 'Reach 1,000 supporters within the next year.', when: '+365 days', note: 'Reaching 100 supporters buys a further 365 days.' },
     { text: 'Reach 5,000 supporters within six months.', when: '+182 days', note: 'Reaching 1,000 buys 182 more days. The extensions date from 2015.' },
-    { text: 'Reach 10,000 within six more months.', when: '+182 days', note: 'Reaching 5,000 buys a second 182 days: 789 days at most from submission to 10,000.' },
+    { text: 'Reach 10,000 supporters within another six months.', when: '+182 days', note: 'Reaching 5,000 buys a second 182 days: 789 days at most from submission to 10,000.' },
   ],
   after: N("Then LEGO's own experts review it, three times a year. Miss a deadline and the idea expires."),
   house: { title: 'House rules', lines: ['200 to 5,000 pieces', 'No licences LEGO already makes (since April 2017)'] },
