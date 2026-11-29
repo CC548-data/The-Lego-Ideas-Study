@@ -2,8 +2,6 @@
 
 These are findings from the LEGO Ideas data that didn't make the main story. Each is true and interesting, but each either tested nothing new, or slowed the story down. They are kept here so the work is on record.
 
-All figures are from the stats pack (`data/stats_pack/`), taken from a snapshot of the LEGO Ideas site as at 25 October 2026, unless a section gives another date.
-
 ---
 
 ## 1. Effort shows (the fifth hunch)
