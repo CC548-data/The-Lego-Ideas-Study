@@ -342,7 +342,7 @@ export function mount(app) {
         <div class="ps-slot"><p class="viz-title">Days to reach 10,000: approved vs rejected</p><div class="pace-viz"><svg class="pace-svg" role="img"></svg></div></div>
       </div></div>
     </div>
-    <nav class="pace-dots" aria-label="${C.title.text}"><i class="fill"></i>${dots.map((d, i) => `<button type="button" data-i="${i}" aria-label="${d}"><i></i><span>${d}</span></button>`).join('')}</nav>
+    <nav class="pace-dots" aria-label="${C.title.text}"><i class="fill"></i><span class="dl" aria-hidden="true">Supporter milestone</span>${dots.map((d, i) => `<button type="button" data-i="${i}" aria-label="${d}"><i></i><span>${d}</span></button>`).join('')}</nav>
   </div>`;
   app.appendChild(sec);
 
@@ -393,6 +393,12 @@ export function mount(app) {
       // how far the slot is from the screen's edges: the track runs to them (full bleed)
       s._ctx = { w, h, bl: Math.max(0, r.left - scr.left), br: Math.max(0, scr.right - r.right), tall };
     });
+    // the milestone legend sits just under the lowest chart (or its caption), not at the foot of the screen
+    const nav = sec.querySelector('.pace-dots'), pr = pin.getBoundingClientRect();
+    const low = Math.max(...screens.map((scr) => scr.querySelector('.ps-slot').getBoundingClientRect().bottom - pr.top));
+    const topPx = Math.min(low + 18, pin.clientHeight - nav.offsetHeight - 16);
+    const dl = nav.querySelector('.dl'); nav.style.setProperty('--dl-w', (dl && dl.offsetWidth ? dl.offsetLeft + dl.offsetWidth + 4 : 0) + 'px');
+    nav.style.setProperty('--dots-top', topPx + 'px'); nav.style.setProperty('--dots-bottom', 'auto');
     g1 = buildGuess(svgs[0], svgs[0]._ctx); g2 = buildGate1(svgs[1], svgs[1]._ctx); g3 = buildGate2(svgs[2], svgs[2]._ctx);
     g1.setN(SHOW[slider.value]); g2.drawGhosts(state.paceGuess);
     if (still || played.h0) g2.playHeat(0, true);
@@ -461,7 +467,7 @@ export function mount(app) {
     const o = clamp(scrollY - secTop(), 0, TOTAL);
     const pan = panAt(o);
     world.style.transform = `translate3d(${(-pan * 100 / 3).toFixed(4)}%,0,0)`;
-    dotFill.style.width = `${(pan / 2) * 100}%`;
+    dotFill.style.width = `calc((100% - var(--dl-w, 0px)) * ${(pan / 2).toFixed(4)})`;
     const idx = Math.round(pan);
     if (idx !== cur) cur = idx;
     dotBtns.forEach((b, i) => { b.setAttribute('aria-current', i === idx ? 'step' : 'false'); b.classList.toggle('on', i <= idx); });

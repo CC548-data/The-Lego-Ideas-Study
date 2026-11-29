@@ -1,8 +1,7 @@
-/* Section `pace`: pinned horizontal race. The world is 3 screens wide; the green baseplate studs are its background. */
+/* Section `pace`: pinned horizontal race. The world is 3 screens wide; it sits on the plain page (no green backdrop). */
 .pace{--acc:var(--green);--tint:color-mix(in srgb,var(--green) 13%,var(--page));--lane:color-mix(in srgb,var(--green) 27%,var(--page));padding:0}
 .pace-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y;
-  background-color:var(--tint);
-  background-image:radial-gradient(circle at 12px 12px,color-mix(in srgb,var(--green) 22%,transparent) 0 5px,transparent 5.5px);background-size:24px 24px}
+  background:none}
 .pace-world{display:flex;width:300%;height:100%;will-change:transform}
 .pace-screen{flex:0 0 33.3333%;width:33.3333%;height:100%;min-width:0}
 /* every screen: the copy and the visual are one group, centred on the same line */
@@ -67,8 +66,8 @@
 .pace button:focus-visible,.pace input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
 /* progress: a little stretch of the same track that fills in as the race extends */
-.pace-dots{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);display:flex;gap:clamp(10px,3vw,46px);z-index:3;background:color-mix(in srgb,var(--page) 90%,transparent);border:1.5px solid var(--ink);border-radius:99px;padding:4px 10px;overflow:hidden}
-.pace-dots .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:color-mix(in srgb,var(--green) 28%,transparent);pointer-events:none}
+.pace-dots{position:absolute;left:50%;top:var(--dots-top,auto);bottom:var(--dots-bottom,58px);transform:translateX(-50%);display:flex;gap:clamp(10px,3vw,46px);z-index:3;background:color-mix(in srgb,var(--page) 90%,transparent);border:1.5px solid var(--ink);border-radius:99px;padding:4px 10px;overflow:hidden}
+.pace-dots .fill{position:absolute;left:var(--dl-w,0px);top:0;bottom:0;width:0;background:color-mix(in srgb,var(--green) 28%,transparent);pointer-events:none}
 .pace-dots button{position:relative;display:flex;align-items:center;gap:7px;background:none;border:0;border-radius:99px;padding:5px 10px;cursor:pointer;font:600 12.5px/1 var(--body);color:var(--ink-2)}
 .pace-dots button i{width:12px;height:12px;border-radius:3px;border:1.5px solid var(--ink);background:var(--plate);flex:none}
 .pace-dots button.on{color:var(--ink)}
@@ -104,3 +103,9 @@
 /* on the result screens the chart title sits under the chart, so the findings above it have room */
 .pace-screen[data-i="1"] .ps-slot,.pace-screen[data-i="2"] .ps-slot{display:flex;flex-direction:column}
 .pace-screen[data-i="1"] .ps-slot .viz-title,.pace-screen[data-i="2"] .ps-slot .viz-title{order:2;margin:8px 0 0;font-size:14px;font-family:var(--body);font-weight:600;color:var(--ink-2);letter-spacing:0}
+
+/* milestone legend label */
+.pace-dots .dl{align-self:center;font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding:0 2px 0 6px;white-space:nowrap}
+@media (max-width:899px){.pace-dots .dl{display:none}}
+.pace-dots button span{white-space:nowrap}
+.pace-dots .dl{border-right:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);padding-right:12px;margin-right:2px}
