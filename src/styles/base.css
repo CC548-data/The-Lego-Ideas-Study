@@ -175,3 +175,4 @@ body.on-curtains #draft-toggle,body.on-stage #draft-toggle{display:none}
 .walking .det-leg-r{animation:detleg .36s ease-in-out -.18s infinite}
 @keyframes detleg{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(20deg)}}
 @media (prefers-reduced-motion:reduce){.walking .det-leg-l,.walking .det-leg-r{animation:none}}
+.pbreak{display:block;height:.8em}
