@@ -392,8 +392,8 @@ export function mount(app) {
 
   // ---------- arrival (scroll-driven, on its own pinned screen) ----------
   // 0.00-0.34  the detective wheels the LEGOtron 3000 on from the left (wheels turn, legs walk)
-  // 0.34-0.52  the companion climbs up beside the sign
-  // 0.52-0.64  the sign swaps 3000 -> 4000 with a puff of brick dust
+  // 0.34-0.54  the companion jumps up onto the '3000' on the sign
+  // 0.56       its landing knocks 3000 off and 4000 on, with a puff of brick dust; it stays perched on the sign
   // 0.68-1.00  the camera zooms into the control panel until its blue fills the screen; the real panel follows
   const intro = $('.lt-intro'), pin = $('.lt-pin'), head = $('.lt-head'), arr = $('.lt-arr'), skipB = $('.arr-skip');
   const all = $('.arr-all'), compA = $('.arr-actor.comp'), detA = $('.arr-actor.det'), mach = $('.arr-mach'), sign = $('.arr-sign');
@@ -414,8 +414,9 @@ export function mount(app) {
   }
   const measure = () => {                       // where the companion has to climb to, and where the camera zooms to
     all.style.setProperty('--x', '0px'); compA.style.transform = 'none';
-    const c = compA.getBoundingClientRect(), sg = sign.getBoundingClientRect(), m = mach.getBoundingClientRect(), a = arr.getBoundingClientRect();
-    climb = { dx: sg.left - 10 - c.width - c.left, dy: sg.bottom + 4 - c.bottom };
+    const c = compA.getBoundingClientRect(), n = sgN.getBoundingClientRect(), m = mach.getBoundingClientRect(), a = arr.getBoundingClientRect();
+    // the companion lands on top of the '3000' part of the sign, and stays perched there
+    climb = { dx: n.left + n.width / 2 - (c.left + c.width / 2), dy: n.top + 2 - c.bottom };
     // zoom target: the machine's nameplate / buttons (about 57% across, 70% down the machine)
     arr.style.transformOrigin = `${m.left - a.left + m.width * 0.57}px ${m.top - a.top + m.height * 0.72}px`;
   };
@@ -430,13 +431,19 @@ export function mount(app) {
     detA.classList.toggle('walking', lastX !== null && Math.abs(x - lastX) > 0.5 && a < 1);
     lastX = x;
     // B: climb (a little hop arc)
-    const b = ease(seg(p, 0.36, 0.52));
-    compA.style.transform = b ? `translate(${(climb.dx * b).toFixed(1)}px,${(climb.dy * b - Math.sin(b * Math.PI) * 36).toFixed(1)}px)` : 'none';
+    const b = ease(seg(p, 0.36, 0.54));
+    compA.style.transform = b ? `translate(${(climb.dx * b).toFixed(1)}px,${(climb.dy * b - Math.sin(b * Math.PI) * 70).toFixed(1)}px)` : 'none';
     // C: swap and dust
-    const sw = p >= 0.58;
+    const sw = p >= 0.56;
     if (sw !== swapped) {
-      swapped = sw; sgN.textContent = sw ? C.sign[2] : C.sign[1];
-      sign.animate([{ transform: 'translateX(-50%) scale(1)' }, { transform: 'translateX(-50%) scale(1.12) rotate(-3deg)' }, { transform: 'translateX(-50%) scale(1)' }], { duration: 380 });
+      swapped = sw;
+      // the stomp: the number squashes flat, flips to the new one, and the sign bounces
+      sgN.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], { duration: 110, fill: 'forwards' }).onfinish = () => {
+        sgN.textContent = swapped ? C.sign[2] : C.sign[1];
+        sgN.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 160, fill: 'forwards' });
+      };
+      sign.animate([{ transform: 'translateX(-50%) translateY(0)' }, { transform: 'translateX(-50%) translateY(5px) rotate(-2deg)' }, { transform: 'translateX(-50%) translateY(0)' }], { duration: 320 });
+      compA.animate([{ scale: '1 1' }, { scale: '1.15 .8' }, { scale: '1 1' }], { duration: 260, composite: 'add' });
     }
     if (sw && !puffed) { puffed = true; puff(); }
     if (p < 0.5) puffed = false;

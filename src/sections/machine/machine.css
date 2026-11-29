@@ -207,3 +207,5 @@
 .arr-mach .whl.l{left:24px}.arr-mach .whl.r{left:142px}
 .lt-cab.playing{opacity:1;filter:none}
 .lt-arr .arr-skip{top:0;bottom:auto}
+.arr-actor.comp{position:relative;z-index:3;transform-origin:50% 100%}
+.sg-n{transform-origin:50% 100%}
