@@ -120,7 +120,7 @@ export const fanshop = {
   licence: N("Since April 2017, new ideas on licences LEGO already makes can't be submitted, so most of these are from before then."),
   noMatch: N("No one has pitched that yet. Could be your chance. You're welcome."),
   search: 'Something else?',
-  bridge: N("But a name is only one way to sort an idea. What about what it's actually about?"),
+  bridge: N('But a name is only one way to sort an idea. What about its actual category?'),
   note: N('How did we sort 32,979 ideas? I trained a model on their titles, descriptions and tags, plus a set of hand-written rules. <a href="#methods-sorting">See how it works.</a>'),
   grid: ['Star Wars', 'Lord of the Rings', 'Disney', 'Batman & DC', 'Zelda', 'Minecraft', 'Studio Ghibli', 'Avatar: The Last Airbender', 'The Simpsons', 'Ghostbusters', 'The Office', 'Doctor Who'],
 };
