@@ -165,7 +165,8 @@ export function mount(app) {
 
   // bouncer, VIP pass and the shrug
   const bouncer = svgEl('g', { class: 'bouncer' }, scene);
-  const bg = svgEl('g', { transform: 'translate(302 96) scale(1.8)' }, bouncer);
+  // stands beside the door on the famous side (on the page, not in front of the blue doors)
+  const bg = svgEl('g', { transform: 'translate(234 100) scale(1.8)' }, bouncer);
   const o = { stroke: 'var(--ink)', 'stroke-width': 1 };
   svgEl('rect', { x: 2.5, y: 15, width: 3.8, height: 7, fill: 'var(--ink)', ...o }, bg);
   svgEl('rect', { x: 7.7, y: 15, width: 3.8, height: 7, fill: 'var(--ink)', ...o }, bg);
@@ -178,7 +179,7 @@ export function mount(app) {
   svgEl('rect', { x: 3, y: 0.5, width: 8, height: 2.6, fill: 'var(--ink)', ...o }, bg);   // cap
   svgEl('rect', { x: 4.6, y: 4, width: 1.5, height: 1.5, fill: 'var(--ink)' }, bg);
   svgEl('rect', { x: 8, y: 4, width: 1.5, height: 1.5, fill: 'var(--ink)' }, bg);
-  const q = svgEl('text', { class: 'qmark', x: 316, y: 88, 'text-anchor': 'middle' }, bouncer); q.textContent = '?';
+  const q = svgEl('text', { class: 'qmark', x: 247, y: 92, 'text-anchor': 'middle' }, bouncer); q.textContent = '?';
   const pass = svgEl('g', { class: 'vip' }, scene);
   svgEl('rect', { x: -9, y: -6, width: 18, height: 12, rx: 2, fill: 'var(--yellow)', stroke: 'var(--ink)', 'stroke-width': 1.2 }, pass);
   svgEl('path', { d: 'M0 -3.4 l1.3 2.7 2.9 .4 -2.1 2 .5 2.9 -2.6 -1.4 -2.6 1.4 .5 -2.9 -2.1 -2 2.9 -.4z', fill: 'var(--ink)' }, pass);
@@ -206,7 +207,7 @@ export function mount(app) {
     apply(famQ, 'f', step); apply(orgQ, 'o', step);
     setVals(step);
     // VIP pass hovers between the famous waiting area and the bouncer at step 2
-    place(pass, step >= 2 ? 287 : 244, step >= 2 ? 124 : 148, 1);
+    place(pass, step >= 2 ? 214 : 244, step >= 2 ? 122 : 148, 1);
     inside.classList.toggle('on', step >= 3);
   };
   set(0);
