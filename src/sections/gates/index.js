@@ -1,12 +1,13 @@
 // Section `gates` (restored from the scroll-driven line-up of b0f88f6 and adapted): four hunches (Pace, Famous name,
 // Subject, Staff Pick), each a little brick person in its hunch accent, queue up and walk through both turnstile gates
 // as the reader scrolls. Every hypothesis is tested at both gates, so all four go through (nobody is turned away).
+// The detective and the chosen companion join the back of the queue and go through too.
 // All copy from content/medium.js `gates`. The one body paragraph is split into its three sentences, one per scroll beat.
 import './gates.css';
 import { gates as C } from '../../../content/medium.js';
 import { makeScrolly, t } from '../../lib/section.js';
 import { svgEl } from '../../lib/brick.js';
-import { person, turnstile } from '../../lib/figures.js';
+import { person, turnstile, detective, GUIDES } from '../../lib/figures.js';
 import { reduced } from '../../lib/state.js';
 
 export const id = 'gates';
@@ -31,13 +32,13 @@ export function mount(app) {
   sec.style.setProperty('--acc', 'var(--yellow)');
 
   const W = 880, H = 226, GY = 196;                                  // ground line
-  const svg = svgEl('svg', { class: 'viz', viewBox: `-14 12 ${W - 20} ${H - 12}`, role: 'img',
-    'aria-label': `Four hunches, ${C.cards.join(', ')}, queue up and each walk through two turnstiles as you scroll: ${C.g1}, then ${C.g2}.` }, stage);
-  svgEl('rect', { class: 'ground', x: 0, y: GY, width: W, height: 14, rx: 2 }, svg);
-  for (let x = 6; x < W; x += 14) svgEl('rect', { class: 'gstud', x, y: GY + 15, width: 6, height: 2.5 }, svg);
+  const svg = svgEl('svg', { class: 'viz', viewBox: `-100 12 1045 ${H - 12}`, role: 'img',
+    'aria-label': `Four hunches, ${C.cards.join(', ')}, queue up with the detective and the companion at the back, and each walk through two turnstiles as you scroll: ${C.g1}, then ${C.g2}.` }, stage);
+  svgEl('rect', { class: 'ground', x: -96, y: GY, width: 1036, height: 14, rx: 2 }, svg);
+  for (let x = -90; x < 936; x += 14) svgEl('rect', { class: 'gstud', x, y: GY + 15, width: 6, height: 2.5 }, svg);
 
   // turnstiles
-  const TS = 76, tx = [250, 520];
+  const TS = 76, tx = [230, 560];
   const turns = [C.g1, C.g2].map((lab, i) => {
     const g = svgEl('g', { class: 'turn' }, svg);
     const ts = turnstile(TS); ts.setAttribute('x', tx[i]); ts.setAttribute('y', GY - TS + 6);
@@ -53,11 +54,13 @@ export function mount(app) {
   const PH = 62, FW = 42;                                            // person height and nominal width
   const STOP1 = tx[0] - FW / 2 + TS / 2 - 26, STOP2 = tx[1] - FW / 2 + TS / 2 - 26;   // standing spots just before each turnstile
   const THRU = 62;                                                   // distance walked through a gate
-  const QSP = 54;                                                    // spacing of people in a queue
-  const A = [0, 1, 2, 3].map((k) => 0.31 + 0.05 * k);                // when person k walks into gate 1
-  const B = [0, 1, 2, 3].map((k) => 0.70 + 0.05 * k);                // ... gate 2
-  const END = (k) => tx[1] + TS + 52 + 48 * k;                      // where they stop after gate 2
-  const WAIT = (k) => STOP2 - 8 - QSP * (3 - k);                    // between the gates, in order
+  const N = C.cards.length + 2;                                      // four hunches, then the detective and the companion
+  const QSP = 47, WSP = 44;                                          // spacing in the first queue, and between the gates
+  const A = [...Array(N).keys()].map((k) => 0.29 + 0.045 * k);       // when walker k walks into gate 1
+  const B = [...Array(N).keys()].map((k) => 0.67 + 0.044 * k);       // ... gate 2
+  const ENDX = [232, 186, 140, 94, 46, 0];                           // where they stop after gate 2: first out goes furthest
+  const END = (k) => tx[1] + TS + 24 + ENDX[k];
+  const WAIT = (k) => STOP2 - 8 - WSP * k;                          // between the gates: first through waits nearest gate 2
   const QUEUE = (k) => STOP1 - 10 - QSP * (k + 1);                  // before gate 1, in order
   const sm = (v) => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
   const lerp = (a, b, f) => a + (b - a) * f;
@@ -71,15 +74,27 @@ export function mount(app) {
     svgEl('text', { class: 'wname', x: FW / 2, y: ly + 1, 'text-anchor': 'middle' }, g).textContent = name;
     return { g };
   });
+  // the detective and the companion join the back of the queue (no name tags)
+  const detW = svgEl('g', { class: 'walker' }, svg);
+  const det = detective(PH); det.setAttribute('x', 0); det.setAttribute('y', -PH); det.setAttribute('aria-hidden', 'true'); detW.appendChild(det);
+  walkers.push({ g: detW });
+  const palW = svgEl('g', { class: 'walker' }, svg); walkers.push({ g: palW });
+  const drawGuide = (name) => {
+    const probe = GUIDES[name](PH), asp = probe.getAttribute('width') / PH, h = Math.min(PH * 0.8, 40 / asp);
+    const node = GUIDES[name](h); node.setAttribute('x', 4); node.setAttribute('y', -h); node.setAttribute('aria-hidden', 'true');
+    palW.replaceChildren(node);
+  };
+  drawGuide(GUIDES[window.__guide] ? window.__guide : 'duck');
+  document.addEventListener('guide', (e) => { if (GUIDES[e.detail.name]) { drawGuide(e.detail.name); draw(); } });
   const pose = (k, p) => {
     const bob = (x) => Math.sin(x / 5) * 1.2;
     // walking up to gate 1 (the queue shuffles forward as the person ahead goes through)
-    let x = lerp(QUEUE(k), STOP1, sm((p - (A[k] - 0.07)) / 0.07));
-    if (p >= A[k]) x = STOP1 + sm((p - A[k]) / 0.05) * THRU;                                       // through gate 1
-    if (p >= A[k] + 0.05) x = lerp(STOP1 + THRU, WAIT(k), sm((p - A[k] - 0.05) / 0.08));           // on to the waiting spot
-    if (p >= B[k] - 0.07) x = lerp(WAIT(k), STOP2, sm((p - (B[k] - 0.07)) / 0.07));               // up to gate 2
-    if (p >= B[k]) x = STOP2 + sm((p - B[k]) / 0.05) * THRU;                                       // through gate 2
-    if (p >= B[k] + 0.05) x = lerp(STOP2 + THRU, END(k), sm((p - B[k] - 0.05) / 0.08));           // and out the far side
+    let x = lerp(QUEUE(k), STOP1, sm((p - (A[k] - 0.045)) / 0.045));
+    if (p >= A[k]) x = STOP1 + sm((p - A[k]) / 0.04) * THRU;                                       // through gate 1
+    if (p >= A[k] + 0.04) x = lerp(STOP1 + THRU, WAIT(k), sm((p - A[k] - 0.04) / 0.07));           // on to the waiting spot
+    if (p >= B[k] - 0.044) x = lerp(WAIT(k), STOP2, sm((p - (B[k] - 0.044)) / 0.044));               // up to gate 2
+    if (p >= B[k]) x = STOP2 + sm((p - B[k]) / 0.04) * THRU;                                       // through gate 2
+    if (p >= B[k] + 0.04) x = lerp(STOP2 + THRU, END(k), sm((p - B[k] - 0.04) / 0.07));           // and out the far side
     return { x, y: bob(x) };
   };
   let prog = 0;
@@ -87,7 +102,7 @@ export function mount(app) {
     const p = prog;
     walkers.forEach((w, k) => { const o = pose(k, p); w.g.setAttribute('transform', `translate(${o.x.toFixed(1)} ${(GY + 4 + o.y).toFixed(1)})`); });
     // each turnstile turns a third of a turn for every person it lets through
-    const turn = (ts) => ts.reduce((d, t0) => d + 120 * sm((p - t0) / 0.05), 0);
+    const turn = (ts) => ts.reduce((d, t0) => d + 120 * sm((p - t0) / 0.04), 0);
     turns[0].arms.style.transform = `rotate(${turn(A)}deg)`;
     turns[1].arms.style.transform = `rotate(${turn(B)}deg)`;
   }
