@@ -45,7 +45,7 @@ export function mount(app) {
   const para = (b) => {
     const [lead, ...rest] = boldNums(b.text).split(/<br\s*\/?>/);
     if (!rest.length) return t({ ...b, text: lead });
-    return t({ ...b, text: lead }, 'p', 'sub-lead') + t({ ...b, text: rest.join(' ') });
+    return t({ ...b, text: lead }, 'p', 'sub-lead') + rest.map((r) => t({ ...b, text: r.trim() })).join('');
   };
   const steps = [
     `<span class="hunch-badge">${C.kicker}</span>${t(C.title, 'h2', 'hunch-q')}${para(C.paras[0])}<div class="sub-foot">${t(C.foot, 'p', 'foot')}</div>`,
