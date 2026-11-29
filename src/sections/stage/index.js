@@ -75,7 +75,7 @@ export function mount(app) {
   const bulbs = Array.from({ length: 16 }, (_, i) => `<i style="--i:${i}"></i>`).join('');
   sec.innerHTML = `<div class="rig">
     <div class="beam" aria-hidden="true"></div>
-    <div class="marquee"><span class="mq-studs" aria-hidden="true"></span><b>1 in ${odds()}</b></div>
+    <div class="marquee"><span class="mq-studs" aria-hidden="true"></span><b>1 in ${odds()}</b><span class="mq-sub">ideas make it onto shelves</span></div>
     <div class="lines" aria-live="polite">${C.lines.map((l) => t(l, 'p', 'line')).join('')}</div>
     <div class="cast"><div class="party" role="img" aria-label="The brick-built detective and the companion stand centre stage in the spotlight."><span class="det"></span><span class="pal"></span></div></div>
     <div class="footlights" aria-hidden="true">${bulbs}</div>

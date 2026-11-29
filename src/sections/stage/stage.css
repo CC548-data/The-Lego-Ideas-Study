@@ -71,3 +71,7 @@ body.on-stage #journey,body.on-curtains #journey{opacity:0!important;pointer-eve
 .sec-stage .rig:not(.lit) .marquee{opacity:.08;transition:opacity .5s}
 .sec-stage .rig.lit .marquee{opacity:1;transition:opacity .5s}
 .sec-stage.still .marquee{opacity:1}
+/* second line of the marquee, lit with the sign */
+.sec-stage .marquee .mq-sub{display:block;font-family:var(--display);font-weight:var(--display-w);font-size:clamp(18px,2.4vw,30px);line-height:1.1;margin-top:4px;color:color-mix(in srgb,var(--page) 40%,var(--red));white-space:nowrap}
+.sec-stage .rig.lit .marquee .mq-sub{animation:stg-text 1.4s steps(1,end) .5s forwards}
+.sec-stage.still .rig.lit .marquee .mq-sub{color:var(--page)}
