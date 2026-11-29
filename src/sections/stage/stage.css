@@ -133,3 +133,13 @@ body.on-stage #journey,body.on-curtains #journey{opacity:0!important;pointer-eve
 .sec-stage .rig.done .fringe{pointer-events:auto}
 .sec-stage .plaque h2{white-space:nowrap}
 @media (max-width:600px){.sec-stage .plaque h2{font-size:clamp(34px,11vw,48px)}}
+
+/* once everyone is on stage they dance: a side-to-side sway, each a little out of step with the next */
+.sec-stage .rig.wide .walk.ppl svg{transform-origin:50% 100%;animation:stg-dance .62s ease-in-out calc(4.6s + var(--k)*.07s) infinite alternate}
+.sec-stage .rig.wide .walk.ppl:nth-child(even) svg{animation-direction:alternate-reverse}
+.sec-stage .party span{transform-origin:50% 100%}
+.sec-stage .rig.wide .party .det{animation:stg-dance .62s ease-in-out 4.6s infinite alternate}
+.sec-stage .rig.wide .party .pal{animation:stg-dance .62s ease-in-out 4.6s infinite alternate-reverse}
+@keyframes stg-dance{0%{transform:translateX(-5px) rotate(-7deg)}50%{transform:translateX(0) translateY(-5px) rotate(0)}100%{transform:translateX(5px) rotate(7deg)}}
+.sec-stage .rig.closed .walk.ppl svg,.sec-stage .rig.closed .party span{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.sec-stage .rig.wide .walk.ppl svg,.sec-stage .rig.wide .party span{animation:none}}

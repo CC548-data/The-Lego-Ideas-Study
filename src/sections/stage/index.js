@@ -152,7 +152,22 @@ export function mount(app) {
     waddle.appendChild(gooseFig(72));
     egg.innerHTML = '<svg viewBox="0 0 24 30" width="24" height="30" role="img" aria-label="A golden egg"><ellipse cx="12" cy="16" rx="10" ry="13" fill="var(--yellow)" stroke="var(--ink)" stroke-width="1.4"/><ellipse cx="8.5" cy="10.5" rx="2.6" ry="4" fill="#fff" opacity=".55" transform="rotate(18 8.5 10.5)"/></svg>';
     const runGoose = () => {
-      const W = rig.clientWidth, dur = 4200, cx = 0.72, at = (cx * W + 75) / (W + 140);
+      // the egg lands in a clear patch of floor: the widest gap between cast members on the front row (nearest 72% across)
+      const W = rig.clientWidth, dur = 4200, rr = rig.getBoundingClientRect(), EW = 24, pad = 10;
+      const items = [...cast.children].map((el) => el.getBoundingClientRect()).filter((r) => r.width > 0);
+      const floor = Math.max(...items.map((r) => r.bottom));
+      const row = items.filter((r) => r.bottom > floor - 12).sort((a, b) => a.left - b.left);
+      const cr = cast.getBoundingClientRect(), edges = [cr.left + 30, ...row.flatMap((r) => [r.left, r.right]), cr.right - 30];
+      let best = null;
+      for (let i = 0; i + 1 < edges.length; i += 2) {
+        const a = edges[i], b = edges[i + 1], gap = b - a;
+        if (gap < EW + pad * 2) continue;
+        const mid = (a + b) / 2 - rr.left, score = gap - Math.abs(mid - W * 0.72) * 0.25;
+        if (!best || score > best.score) best = { mid, score };
+      }
+      const eggX = best ? best.mid : W * 0.72;
+      egg.style.left = (eggX - EW / 2).toFixed(1) + 'px';
+      const at = (eggX - 36 + 110) / (W + 140);
       goose.animate([{ transform: 'translateX(-110px)' }, { transform: `translateX(${W + 30}px)` }], { duration: dur, easing: 'linear', fill: 'forwards' });
       waddle.animate([{ transform: 'rotate(-5deg) translateY(0)' }, { transform: 'rotate(5deg) translateY(-3px)' }], { duration: 340, direction: 'alternate', iterations: Math.ceil(dur / 340) });
       tm.push(setTimeout(() => { rig.classList.add('egg-on');
