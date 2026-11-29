@@ -41,7 +41,12 @@ const setsWord = (n) => `${num(n)} ${n === 1 ? 'set' : 'sets'}`;
 const tipHtml = (c) => `${c.name}: ${num(c.ideas)} ideas, ${setsWord(c.sets)}`;
 
 export function mount(app) {
-  const para = (b) => t({ ...b, text: boldNums(b.text) });
+  // An insight with a <br> is a lead line (slightly bigger), a paragraph break, then the detail.
+  const para = (b) => {
+    const [lead, ...rest] = boldNums(b.text).split(/<br\s*\/?>/);
+    if (!rest.length) return t({ ...b, text: lead });
+    return t({ ...b, text: lead }, 'p', 'sub-lead') + t({ ...b, text: rest.join(' ') });
+  };
   const steps = [
     `<span class="hunch-badge">${C.kicker}</span>${t(C.title, 'h2', 'hunch-q')}${para(C.paras[0])}<div class="sub-foot">${t(C.foot, 'p', 'foot')}</div>`,
     ...C.paras.slice(1).map(para),
