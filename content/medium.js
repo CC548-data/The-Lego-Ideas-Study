@@ -59,7 +59,7 @@ export const funnelClose = {
   near: 'Your guess of {X} was almost spot on: the actual result was 78.',
   times: 'Your guess of {X} was {N} times the actual result: 78.',
   pct: 'Your guess of {X} was {Y}% {D} than the actual result: 78.',
-  close: T('It truly is no small feat to transform from a Lego Idea to an on-shelf Lego Set. Fan odds of success are 1 in 423.'),
+  close: T('It truly is no small feat to transform from a Lego Idea to an on-shelf Lego&nbsp;Set.<br>Fan odds of success are 1&nbsp;in&nbsp;423.'),
   yourGuess: 'Your guess', actual: 'Actual', more: 'keeps going...',
 };
 

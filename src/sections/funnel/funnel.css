@@ -78,3 +78,5 @@
 /* the 78 stop: lead-in line sits above the big number */
 .sec-funnel .blk .pre{font-size:clamp(18px,1.5vw,22px);line-height:1.4;margin:0 0 14px;max-width:24em}
 .sec-funnel .par.after78 .pp:first-child{font-size:clamp(20px,1.7vw,26px);font-weight:600}
+.sec-funnel-close .fc-b .statement{text-wrap:balance}
+.sec-funnel-close .fc-b .fc-gap{display:block;height:.55em}

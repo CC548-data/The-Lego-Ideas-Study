@@ -70,7 +70,7 @@ export function mount(app) {
       <div class="fc-labels"><p><b class="fc-gnum"></b><span>${funnelClose.yourGuess}</span></p><p><b>${num(ACTUAL)}</b><span>${funnelClose.actual}</span></p></div>
       <p class="fc-result" role="status" aria-live="polite"></p>
     </div></div>
-    <div class="fc-beat fc-b"><p class="statement"><span class="accent">${funnelClose.close.text}</span></p></div>`;
+    <div class="fc-beat fc-b"><p class="statement">${funnelClose.close.text.split(/<br\s*\/?>/).map((x) => `<span class="accent">${x}</span>`).join('<span class="fc-gap"></span>')}</p></div>`;
   app.appendChild(close);
 
   const vis = close.querySelector('.fc-vis'), svg = close.querySelector('.fc-svg'), result = close.querySelector('.fc-result'), gnum = close.querySelector('.fc-gnum');
