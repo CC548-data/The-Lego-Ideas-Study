@@ -6,7 +6,6 @@ export const methods = {
     { label: 'What is counted', src: 'placeholder', text: '32,979 product ideas. 527 archived pages and challenge entries are left out.' },
     { label: 'Category labels', src: 'placeholder', text: 'Labels for expired and still-gathering ideas are machine estimates. Read them as indicative.' },
     { label: 'Comparisons', src: 'placeholder', text: 'They show patterns, not causes, and only 78 ideas have ever been approved.' },
-    { label: 'The 67 vs 99 sets note', src: 'placeholder', flag: true, text: 'Brickset lists 99 sets under its Ideas theme, not 67. Fourteen full-size sets sit outside my count: eleven from official challenges, two rescued by fan vote, one second set from a counted idea.' },
     { label: 'Collection', src: 'placeholder', text: 'Pages were saved by hand. No automated scraping.' },
   ],
   sourcesTitle: { src: 'placeholder', text: 'Sources' },
