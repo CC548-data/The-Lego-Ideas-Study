@@ -127,7 +127,8 @@ function buildGate1(svg, c) {
   const s = rp * 0.8 / RH, rw = RW * s, rh = RH * s, cp = rw + 7 * s + 4;
   const b1h = (rows + 1) * rp + 16, b2h = rows * rp + 16;
   const b1 = top, b2 = b1 + b1h + gap;
-  const startX = Math.max(w * (tall ? 0.36 : 0.3), cols * cp + 70), kX = w * 0.8;
+  // desktop: the heat labels sit at the left of each lane, so the start line and the waiting runners keep clear of them
+  const startX = tall ? Math.max(w * 0.36, cols * cp + 70) : Math.max(w * 0.34, cols * cp + 196), kX = w * 0.8;
   text(svg, startX, 18, L.start, { anchor: 'middle', size: 14, cls: 'lab' });
   text(svg, kX, 18, L.mid, { anchor: 'middle', size: 16, cls: 'lab strong' });
   const heats = [
