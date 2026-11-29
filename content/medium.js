@@ -12,7 +12,7 @@ export const intro = {
   heading: N('What this project is about'),
   paras: [
     T('Lego crowd sources ideas from its fans and those that make it to production bring home <b>1%</b> of total net sales for every set sold.<a class="src-ref" href="https://ideas.lego.com/guidelines" target="_blank" rel="noopener" title="LEGO Ideas Product Idea Guidelines, chapter 6, “You Did It!”" aria-label="Source: LEGO Ideas Product Idea Guidelines">source</a>'),
-    T('Since the inception of its crowd sourcing platform - CUUSOO in <b>2008</b>, later rebranded to LegoIdeas in <b>2014</b>, <b>32,979 fan ideas</b> have ever been submitted.'),
+    T('Since the inception of its crowd sourcing platform - CUUSOO in <b>2008</b>, later rebranded to LegoIdeas in <b>2014</b>, <b>32,979 fan ideas</b> have ever been submitted.<a class="src-ref" href="https://ideas.lego.com/blogs/a4ae09b6-0d4c-4307-9da8-3ee9f3d368d6/post/bcaec371-d9ae-4a7e-a68d-0b0a6944d9ad" target="_blank" rel="noopener" title="LEGO Ideas blog: Welcome to LEGO Ideas!" aria-label="Source: LEGO Ideas blog, Welcome to LEGO Ideas">source</a>'),
     T('But how many have ever become officially produced sets?'),
     T('This project analyses all 32k + submissions by category, milestone dates and progression reach as an attempt to predictively model what turns a fan idea into a <span class="goose-mark">golden goose</span>.'),
     T("Spoiler: Variables I identified for meaningful testing contribute to fan community traction but Lego's own go/no-go formula remains undecipherable. So if you're looking for a way to hack the system I can't help you, but if you like fun stats stick around. :)"),

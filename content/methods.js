@@ -26,6 +26,8 @@ export const methods = {
     ['The Brick Blogger on the October 2024 rule update', 'https://thebrickblogger.com/2024/10/lego-ideas-rules-guidelines-updates/'],
     ['The Brothers Brick on the 2020 surge', 'https://www.brothers-brick.com/2020/09/08/will-the-rules-of-lego-ideas-now-change-with-of-a-large-number-of-projects-achieving-10000-votes-news/'],
     ['LEGO Ideas Product Idea Guidelines (1% of total net sales: chapter 6, "You Did It!")', 'https://ideas.lego.com/guidelines'],
+    ['LEGO Ideas blog: "Welcome to LEGO Ideas!" (CUUSOO in 2008, relaunched as LEGO Ideas in 2014)', 'https://ideas.lego.com/blogs/a4ae09b6-0d4c-4307-9da8-3ee9f3d368d6/post/bcaec371-d9ae-4a7e-a68d-0b0a6944d9ad'],
+    ['LEGO History: LEGO Ideas (from CUUSOO to LEGO Ideas)', 'https://www.lego.com/history/articles/j-lego-ideas'],
   ],
   disclaimer: { src: 'placeholder', text: 'An independent fan data project, not affiliated with or endorsed by the LEGO Group.' },
 };
