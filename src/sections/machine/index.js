@@ -79,17 +79,18 @@ export function mount(app) {
 
   const sec = makeSection(app, {
     id,
-    html: `<div class="lt-intro"><div class="lt-head">${t(C.title, 'h2')}${t(C.lead, 'p', 'lead')}</div>
+    html: `<div class="lt-intro"><div class="lt-pin"><div class="lt-head">${t(C.title, 'h2')}${t(C.lead, 'p', 'lead')}</div>
     <div class="lt-arr" aria-hidden="false">
       <div class="arr-scene"><div class="arr-all">
-        <div class="arr-actor det"></div><div class="arr-actor comp"></div>
-        <div class="arr-mach"><span class="mach-fig"></span>
+        <div class="arr-actor comp"></div><div class="arr-actor det"></div>
+        <div class="arr-mach"><span class="mach-fig"></span><i class="whl l"></i><i class="whl r"></i>
           <div class="arr-sign"><span class="sg-w">${C.sign[0]}</span><b class="sg-n">${C.sign[1]}</b></div>
           <div class="dust"></div></div>
       </div></div>
       <button type="button" class="arr-skip">Skip</button>
     </div>
-    <p class="arr-cue" aria-hidden="true">Scroll down to the controls ↓</p></div>
+    <div class="arr-wash" aria-hidden="true"></div>
+    <p class="arr-cue" aria-hidden="true">Keep scrolling ↓</p></div></div>
     <div class="lt-main">
       <div class="lt-cab" data-run="0">
         <div class="lt-plaque"><span>${C.sign[0]}</span><b>${C.sign[2]}</b></div>
@@ -385,18 +386,19 @@ export function mount(app) {
   syncLever(); syncStaff(); syncDrum(); syncDial(); paintGauges(false);
   window.addEventListener('resize', syncDrum);
 
-  // ---------- arrival ----------
-  const arr = $('.lt-arr'), skipB = $('.arr-skip'), all = $('.arr-all'), compA = $('.arr-actor.comp'), mach = $('.arr-mach'), sign = $('.arr-sign'), sgN = $('.sg-n'), dust = $('.dust');
-  const intro = $('.lt-intro');
-  let arrDone = false, playing = false, timers = [];
-  const finishArr = (animate) => {
-    if (arrDone) return; arrDone = true; timers.forEach(clearTimeout);
-    sgN.textContent = C.sign[2];
-    cab.classList.remove('playing');
-    // the arrival keeps its own screen: the scene stays in its final pose and a cue points down to the panel
-    intro.classList.add('done');
-    skipB.hidden = true;
-  };
+  // ---------- arrival (scroll-driven, on its own pinned screen) ----------
+  // 0.00-0.34  the detective wheels the LEGOtron 3000 on from the left (wheels turn, legs walk)
+  // 0.34-0.52  the companion climbs up beside the sign
+  // 0.52-0.64  the sign swaps 3000 -> 4000 with a puff of brick dust
+  // 0.68-1.00  the camera zooms into the control panel until its blue fills the screen; the real panel follows
+  const intro = $('.lt-intro'), pin = $('.lt-pin'), head = $('.lt-head'), arr = $('.lt-arr'), skipB = $('.arr-skip');
+  const all = $('.arr-all'), compA = $('.arr-actor.comp'), detA = $('.arr-actor.det'), mach = $('.arr-mach'), sign = $('.arr-sign');
+  const sgN = $('.sg-n'), dust = $('.dust'), wash = $('.arr-wash'), wheels = [...sec.querySelectorAll('.whl')];
+  cab.classList.remove('playing');
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const seg = (p, a, b) => clamp01((p - a) / (b - a));
+  const ease = (x) => x * x * (3 - 2 * x);
+  let climb = null, swapped = false, puffed = false;
   function puff() {
     dust.innerHTML = '';
     const cols = ['--red', '--yellow', '--blue', '--green', '--orange'];
@@ -406,37 +408,47 @@ export function mount(app) {
       b.animate([{ transform: 'translate(0,0) scale(1) rotate(0)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d - 10}px) scale(.4) rotate(${i * 50}deg)`, opacity: 0 }], { duration: 750, easing: 'ease-out', fill: 'forwards' });
     }
   }
-  function playArr() {
-    if (arrDone) return;
-    if (reduced()) { finishArr(false); return; }
-    playing = true;
-    cab.classList.add('playing');
-    // enter: all slides in from the left
-    all.animate([{ transform: 'translateX(-90vw)' }, { transform: 'translateX(0)' }], { duration: 750, easing: 'cubic-bezier(.2,.8,.25,1)', fill: 'backwards' });
-    timers.push(setTimeout(() => {                         // companion climbs the machine
-      const m = mach.getBoundingClientRect(), c = compA.getBoundingClientRect();
-      const sg = sign.getBoundingClientRect(), dx = sg.left - 10 - c.width - c.left, dy = sg.bottom + 4 - c.bottom;
-      compA.animate([{ transform: 'none' }, { transform: `translate(${dx * 0.5}px,${dy - 36}px)` }, { transform: `translate(${dx}px,${dy}px)` }], { duration: 480, easing: 'ease-out', fill: 'forwards' });
-    }, 800));
-    timers.push(setTimeout(() => {                         // sign swap + brick dust
-      sign.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12) rotate(-3deg)' }, { transform: 'scale(1)' }], { duration: 420 });
-      sgN.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], { duration: 110, fill: 'forwards' }).onfinish = () => {
-        sgN.textContent = C.sign[2]; sgN.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 150, fill: 'forwards' });
-      };
-      puff();
-    }, 1350));
-    timers.push(setTimeout(() => finishArr(true), 2050));  // camera zooms into the panel
-  }
-  skipB.addEventListener('click', () => { finishArr(false); $('.lt-main').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); });
-  // Starts once, when the scene is properly on screen in a normal scroll-through: the section's top has passed the middle
-  // of the screen and the whole scene is visible. (Checked on scroll, so it also catches a jump straight down the page.)
-  if (reduced()) finishArr(false);
-  const watch = () => {
-    if (arrDone || playing) return;
-    const r = arr.getBoundingClientRect(), vh = innerHeight;
-    if (r.bottom < 0) { finishArr(false); removeEventListener('scroll', watch); return; }     // already scrolled past: no show
-    if (r.top >= 0 && r.bottom <= vh * 0.97 && r.top <= vh * 0.6) { removeEventListener('scroll', watch); removeEventListener('resize', watch); playArr(); }
+  const measure = () => {                       // where the companion has to climb to, and where the camera zooms to
+    all.style.setProperty('--x', '0px'); compA.style.transform = 'none';
+    const c = compA.getBoundingClientRect(), sg = sign.getBoundingClientRect(), m = mach.getBoundingClientRect(), a = arr.getBoundingClientRect();
+    climb = { dx: sg.left - 10 - c.width - c.left, dy: sg.bottom + 4 - c.bottom };
+    // zoom target: the machine's nameplate / buttons (about 57% across, 70% down the machine)
+    arr.style.transformOrigin = `${m.left - a.left + m.width * 0.57}px ${m.top - a.top + m.height * 0.72}px`;
   };
-  addEventListener('scroll', watch, { passive: true }); addEventListener('resize', watch);
-  requestAnimationFrame(() => setTimeout(watch, 150));
+  let lastX = null;
+  function frame(p) {
+    if (!climb) measure();
+    const w = innerWidth;
+    // A: wheel on
+    const a = ease(seg(p, 0.02, 0.34)), x = (1 - a) * -0.75 * w;
+    all.style.setProperty('--x', x.toFixed(1) + 'px');
+    wheels.forEach((wh) => { wh.style.transform = `rotate(${(x / 12) * 57.3}deg)`; });
+    detA.classList.toggle('walking', lastX !== null && Math.abs(x - lastX) > 0.5 && a < 1);
+    lastX = x;
+    // B: climb (a little hop arc)
+    const b = ease(seg(p, 0.36, 0.52));
+    compA.style.transform = b ? `translate(${(climb.dx * b).toFixed(1)}px,${(climb.dy * b - Math.sin(b * Math.PI) * 36).toFixed(1)}px)` : 'none';
+    // C: swap and dust
+    const sw = p >= 0.58;
+    if (sw !== swapped) {
+      swapped = sw; sgN.textContent = sw ? C.sign[2] : C.sign[1];
+      sign.animate([{ transform: 'translateX(-50%) scale(1)' }, { transform: 'translateX(-50%) scale(1.12) rotate(-3deg)' }, { transform: 'translateX(-50%) scale(1)' }], { duration: 380 });
+    }
+    if (sw && !puffed) { puffed = true; puff(); }
+    if (p < 0.5) puffed = false;
+    // D: zoom into the panel, then its blue fills the screen
+    const z = seg(p, 0.68, 1);
+    arr.style.transform = z ? `scale(${(1 + ease(z) * 7).toFixed(3)})` : '';
+    head.style.opacity = (1 - seg(p, 0.66, 0.78)).toFixed(3);
+    wash.style.opacity = seg(p, 0.86, 0.99).toFixed(3);
+    intro.classList.toggle('done', p >= 0.6 && p < 0.66);
+    skipB.hidden = p > 0.66;
+  }
+  const progress = () => { const r = intro.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight); return clamp01(-r.top / span); };
+  const onScroll = () => frame(reduced() ? 0.62 : progress());
+  if (reduced()) intro.classList.add('still');
+  skipB.addEventListener('click', () => $('.lt-main').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }));
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', () => { climb = null; onScroll(); });
+  requestAnimationFrame(onScroll);
 }
