@@ -16,7 +16,7 @@ export function journey() {
   document.body.appendChild(bar);
   document.body.classList.add('has-journey');
   const duo = bar.querySelector('.duo'), done = bar.querySelector('.done'), links = [...bar.querySelectorAll('.stop')];
-  duo.querySelector('.det').appendChild(detective(58));
+  duo.querySelector('.det').appendChild(detective(86));
   const pal = duo.querySelector('.pal');
   // The companion joins the trail only once the machine has produced one; until then the detective walks alone.
   const setPal = (name) => {

@@ -162,3 +162,10 @@ body.on-curtains #draft-toggle,body.on-stage #draft-toggle{display:none}
 .viz-title{font-family:var(--display);font-weight:var(--display-w);font-size:clamp(15px,1.25vw,19px);color:var(--ink);margin:0 0 8px;letter-spacing:var(--track)}
 /* Even spacing between sections. */
 #app > section + section{margin-top:clamp(48px,8vh,96px)}
+
+/* detective walk cycle: legs swing from the hip whenever a parent has .walking */
+.det-leg{transform-box:fill-box;transform-origin:50% 8%}
+.walking .det-leg-l{animation:detleg .36s ease-in-out infinite}
+.walking .det-leg-r{animation:detleg .36s ease-in-out -.18s infinite}
+@keyframes detleg{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(20deg)}}
+@media (prefers-reduced-motion:reduce){.walking .det-leg-l,.walking .det-leg-r{animation:none}}

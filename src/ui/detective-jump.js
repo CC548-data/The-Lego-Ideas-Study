@@ -9,12 +9,12 @@
 import { detective } from '../lib/figures.js';
 import { reduced } from '../lib/state.js';
 
-const SIZE = 58;                       // same as the journey trail's detective
+const SIZE = 86;                       // same as the journey trail's detective
 const css = `
 #djump{position:fixed;left:clamp(34px,6vw,90px);bottom:24px;z-index:36;line-height:0;pointer-events:none;opacity:0;transform:translateX(-50%)}
 #djump.on{opacity:1}
 #djump.jump{animation:djump .75s cubic-bezier(.3,.6,.4,1) both}
-#djump.walking .bob{animation:djbob .34s ease-in-out infinite}
+#djump.walking .bob{animation:djbob .36s ease-in-out infinite}
 #djump .bob{display:block}
 #djump.back .bob svg{transform:scaleX(-1)}
 @keyframes djump{
@@ -25,7 +25,7 @@ const css = `
 }
 @keyframes djbob{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-4px) rotate(-4deg)}75%{transform:translateY(-4px) rotate(4deg)}}
 #hero .hero-det{transition:opacity .25s,transform .35s}
-@media (max-width:899px){#djump .bob svg{width:44px;height:auto}}
+@media (max-width:899px){#djump .bob svg{width:42px;height:56px}}
 #hero.det-gone .hero-det{opacity:0!important;transform:translateY(-30px)!important;animation:none!important}
 @media (prefers-reduced-motion:reduce){#djump.jump{animation:none}#djump.walking .bob{animation:none}}
 `;

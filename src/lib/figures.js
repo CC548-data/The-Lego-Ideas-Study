@@ -12,8 +12,9 @@ function brick(g, x, y, w, h, fill, studs = 0) {
 export function detective(size = 64) {
   const s = svgEl('svg', { viewBox: '0 0 48 64', width: size * 0.75, height: size, role: 'img', 'aria-label': 'Brick-built detective' });
   const g = svgEl('g', {}, s);
-  brick(g, 11, 50, 8, 12, 'var(--blue)');          // legs
-  brick(g, 21, 50, 8, 12, 'var(--blue)');
+  // legs, each in its own group so they can swing in a walk cycle (.walking .det-leg in base.css)
+  brick(svgEl('g', { class: 'det-leg det-leg-l' }, g), 11, 50, 8, 12, 'var(--blue)');
+  brick(svgEl('g', { class: 'det-leg det-leg-r' }, g), 21, 50, 8, 12, 'var(--blue)');
   brick(g, 9, 32, 22, 18, 'var(--orange)', 0);      // coat
   svgEl('line', { x1: 20, y1: 32, x2: 20, y2: 50, stroke: 'var(--ink)', 'stroke-width': 1 }, g);
   brick(g, 13, 19, 14, 13, 'var(--page)');          // head
