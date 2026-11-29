@@ -75,3 +75,5 @@
   .sec-rules .rl-clock{padding-bottom:50px}
   .sec-rules .rl-guess{padding:20px 16px}
 }
+
+.sec-rules .rl-gt{font-family:var(--display);font-weight:var(--display-w);font-size:clamp(26px,2.6vw,36px);letter-spacing:var(--track);margin:0 0 .2em;line-height:1.1}

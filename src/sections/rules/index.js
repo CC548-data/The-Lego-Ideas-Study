@@ -41,6 +41,7 @@ export function mount(app) {
       <div class="rl-beat rl-b1">
         <div class="rl-guess" role="group" aria-labelledby="rl-q">
           <div class="rl-studs" aria-hidden="true">${'<i></i>'.repeat(4)}</div>
+          ${t(rules.guessTitle, 'h3', 'rl-gt')}
           ${t(rules.guessQ, 'p', 'rl-q').replace('<p ', '<p id="rl-q" ')}
           <div class="rl-row"><input class="rl-in" id="rl-in" type="number" inputmode="numeric" min="0" step="1" aria-labelledby="rl-q" autocomplete="off">
             <button type="button" class="rl-lock">${rules.lock}</button></div>
