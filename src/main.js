@@ -25,7 +25,7 @@ for (const id of ORDER) {
 
 // Chapter dividers: a small studded plate between chapters, so each change of topic reads as a clean break.
 // Placed before these sections (sections that continue the one above, like fanshop after fame, get none).
-const DIVIDE_BEFORE = ['rules', 'funnel', 'guide', 'gates', 'pace', 'fame', 'subject', 'staffpick', 'scorecard', 'predict', 'machine', 'stage', 'methods'];
+const DIVIDE_BEFORE = ['rules', 'funnel', 'guide', 'gates', 'pace', 'fame', 'subject', 'staffpick', 'scorecard', 'predict', 'machine', 'methods'];   // none before the stage: it follows the LEGOtron straight on
 const PLATE = ['var(--blue)', 'var(--red)', 'var(--yellow)', 'var(--green)', 'var(--orange)'];
 DIVIDE_BEFORE.forEach((id, i) => {
   const sec = document.getElementById(id);
