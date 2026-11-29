@@ -19,7 +19,7 @@
 /* scroll-driven line-up: room to read each beat before the next */
 .sec-gates .step{min-height:85vh}
 .sec-gates .step:first-child{min-height:60vh;justify-content:flex-start;padding-top:10vh}
-@media (min-width:900px){.sec-gates .scrolly .stage{justify-content:flex-start;padding-top:10vh}}
+@media (min-width:900px){.sec-gates.scrolly .stage{justify-content:flex-start;padding-top:10vh}}
 .sec-gates .steps{padding-bottom:12vh}
 @media (max-width:899px){
   .sec-gates .step{min-height:120svh;justify-content:flex-start}
@@ -34,3 +34,18 @@
   .sec-gates.scrolly{grid-template-columns:30fr 70fr}
   .sec-gates .step>.card{max-width:100%}
 }
+/* round 3: a bigger line-up. On desktop the line-up runs the full width at the top of the screen and each beat's copy
+   sits beneath it (the phone layout, scaled up), instead of squeezing the scene into the right-hand column. */
+@media (min-width:900px){
+  .sec-gates.scrolly{display:block}
+  .sec-gates.scrolly .stage{height:100vh;padding:9vh 0 0;justify-content:flex-start}
+  .sec-gates.scrolly .steps{margin-top:-100vh}
+  .sec-gates .step,.sec-gates .step:first-child{min-height:80vh;justify-content:flex-start;padding-top:0}
+  .sec-gates .step>.card{display:flex;flex-direction:column;gap:10px;position:sticky;top:56vh;max-width:640px;margin:0 auto;text-align:center;align-items:center;transition:opacity .3s}
+  .sec-gates .step:not(.on)>.card{opacity:0}
+  .sec-gates .step:first-child>.card{top:52vh}
+  .sec-gates .gate-q{max-width:none}
+}
+.sec-gates .steps{padding-bottom:0}
+.sec-gates .step:last-child{min-height:60vh}
+@media (max-width:899px){.sec-gates .steps{padding-bottom:30svh}}

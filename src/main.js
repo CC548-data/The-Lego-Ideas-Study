@@ -11,7 +11,7 @@ import './ui/detective-jump.js';
 
 // Each folder in src/sections/ exports { id, mount(app) }. ORDER is the story order;
 // a section that does not exist yet is skipped. Add ?only=<id> to the URL to mount one.
-const ORDER = ['hero', 'intro', 'rules', 'funnel', 'guide', 'pace', 'fame', 'fanshop', 'subject', 'staffpick', 'scorecard', 'predict', 'machine', 'stage', 'curtains', 'methods'];
+const ORDER = ['hero', 'intro', 'rules', 'funnel', 'guide', 'gates', 'pace', 'fame', 'fanshop', 'subject', 'staffpick', 'scorecard', 'predict', 'machine', 'stage', 'curtains', 'methods'];
 const mods = import.meta.glob('./sections/*/index.js', { eager: true });
 const byId = {};
 for (const k in mods) byId[mods[k].id] = mods[k];
