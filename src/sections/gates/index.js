@@ -115,13 +115,20 @@ export function mount(app) {
     const textTop = r.top + scrollY + (phone ? 0 : (r.height - hText) / 2);
     return Math.max(0.05, Math.min(0.95, (textTop - innerHeight * (phone ? 0.92 : 0.62) - secTop) / span));
   };
+  const svgEl0 = stage.querySelector('svg.viz');
+  const placeCards = () => {                               // park the copy just below the line-up on desktop
+    if (innerWidth < 900) { sec.style.removeProperty('--gcard'); return; }
+    const sr = svgEl0.getBoundingClientRect(), st = stage.getBoundingClientRect();
+    sec.style.setProperty('--gcard', Math.round(sr.bottom - st.top + Math.max(20, innerHeight * 0.035)) + 'px');
+  };
+  addEventListener('resize', placeCards); placeCards(); setTimeout(placeCards, 300);
   const onScroll = () => {
     if (reduced()) { if (prog !== 1) { prog = 1; draw(); } return; }
     const r = sec.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight), secTop = r.top + scrollY;
     const raw = Math.max(0, Math.min(1, -r.top / span));
     const p1 = arriveAt(stepEls[1], secTop, span), p2 = Math.max(p1 + 0.05, arriveAt(stepEls[2], secTop, span));
     const seg = (x, x0, x1, y0, y1) => y0 + (y1 - y0) * (x - x0) / Math.max(1e-6, x1 - x0);
-    const p = raw < p1 ? seg(raw, 0, p1, 0, 0.29) : raw < p2 ? seg(raw, p1, p2, 0.29, 0.69) : seg(raw, p2, 1, 0.69, 1.02);
+    const p = raw < p1 ? seg(raw, 0, p1, 0, 0.29) : raw < p2 ? seg(raw, p1, p2, 0.29, 0.69) : seg(Math.min(raw, p2 + (1 - p2) * 0.55), p2, p2 + (1 - p2) * 0.55, 0.69, 1.02);
     const q = Math.min(1, p);
     if (Math.abs(q - prog) > 0.0005 || raw === 0 || raw === 1) { prog = q; draw(); }
   };

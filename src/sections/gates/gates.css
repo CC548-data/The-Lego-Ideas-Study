@@ -49,3 +49,11 @@
 .sec-gates .steps{padding-bottom:0}
 .sec-gates .step:last-child{min-height:60vh}
 @media (max-width:899px){.sec-gates .steps{padding-bottom:30svh}}
+
+/* the copy sits right under the line-up (not a screen away), and Gate 2's copy holds on screen after everyone has
+   come through Lego Review, so the reader sees the result before the section moves on */
+@media (min-width:900px){
+  .sec-gates .step>.card,.sec-gates .step:first-child>.card{top:var(--gcard,52vh)}
+  .sec-gates.scrolly .steps .step{min-height:70vh}
+  .sec-gates.scrolly .steps .step:last-child{min-height:135vh}
+}
