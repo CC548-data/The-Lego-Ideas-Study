@@ -79,7 +79,7 @@ export function mount(app) {
 
   const sec = makeSection(app, {
     id,
-    html: `<div class="lt-head">${t(C.title, 'h2')}${t(C.lead, 'p', 'lead')}</div>
+    html: `<div class="lt-intro"><div class="lt-head">${t(C.title, 'h2')}${t(C.lead, 'p', 'lead')}</div>
     <div class="lt-arr" aria-hidden="false">
       <div class="arr-scene"><div class="arr-all">
         <div class="arr-actor det"></div><div class="arr-actor comp"></div>
@@ -89,6 +89,7 @@ export function mount(app) {
       </div></div>
       <button type="button" class="arr-skip">Skip</button>
     </div>
+    <p class="arr-cue" aria-hidden="true">Scroll down to the controls ↓</p></div>
     <div class="lt-main">
       <div class="lt-cab" data-run="0">
         <div class="lt-plaque"><span>${C.sign[0]}</span><b>${C.sign[2]}</b></div>
@@ -386,13 +387,14 @@ export function mount(app) {
 
   // ---------- arrival ----------
   const arr = $('.lt-arr'), skipB = $('.arr-skip'), all = $('.arr-all'), compA = $('.arr-actor.comp'), mach = $('.arr-mach'), sign = $('.arr-sign'), sgN = $('.sg-n'), dust = $('.dust');
+  const intro = $('.lt-intro');
   let arrDone = false, playing = false, timers = [];
   const finishArr = (animate) => {
     if (arrDone) return; arrDone = true; timers.forEach(clearTimeout);
     sgN.textContent = C.sign[2];
     cab.classList.remove('playing');
-    arr.classList.add(animate ? 'zoom' : 'gone');
-    if (animate) timers.push(setTimeout(() => arr.classList.add('gone'), 650));
+    // the arrival keeps its own screen: the scene stays in its final pose and a cue points down to the panel
+    intro.classList.add('done');
     skipB.hidden = true;
   };
   function puff() {
@@ -425,15 +427,15 @@ export function mount(app) {
     }, 1350));
     timers.push(setTimeout(() => finishArr(true), 2050));  // camera zooms into the panel
   }
-  skipB.addEventListener('click', () => finishArr(false));
+  skipB.addEventListener('click', () => { finishArr(false); $('.lt-main').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }); });
   // Starts once, when the scene is properly on screen in a normal scroll-through: the section's top has passed the middle
   // of the screen and the whole scene is visible. (Checked on scroll, so it also catches a jump straight down the page.)
   if (reduced()) finishArr(false);
   const watch = () => {
     if (arrDone || playing) return;
-    const r = arr.getBoundingClientRect(), vh = innerHeight, top = sec.getBoundingClientRect().top;
+    const r = arr.getBoundingClientRect(), vh = innerHeight;
     if (r.bottom < 0) { finishArr(false); removeEventListener('scroll', watch); return; }     // already scrolled past: no show
-    if (top <= vh * 0.5 && r.bottom <= vh * 0.97 && r.top >= 0) { removeEventListener('scroll', watch); removeEventListener('resize', watch); playArr(); }
+    if (r.top >= 0 && r.bottom <= vh * 0.97 && r.top <= vh * 0.6) { removeEventListener('scroll', watch); removeEventListener('resize', watch); playArr(); }
   };
   addEventListener('scroll', watch, { passive: true }); addEventListener('resize', watch);
   requestAnimationFrame(() => setTimeout(watch, 150));

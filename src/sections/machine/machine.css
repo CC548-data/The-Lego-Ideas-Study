@@ -196,3 +196,8 @@
 }
 
 .lt-key{order:0!important;margin:2px 0 0!important;padding:0!important;color:#c9c5ba!important;min-height:0!important;font-size:12px!important}
+/* arrival gets its own screen: heading, lead and the scene centred in a full-height block; the panel is the next screen */
+.lt-intro{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,3vw,36px)}
+.lt-intro .arr-cue{text-align:center;font:600 15px/1 var(--body);color:var(--ink-2);opacity:0;transition:opacity .5s .3s;margin:0}
+.lt-intro.done .arr-cue{opacity:1}
+.lt-cab.playing{opacity:1;filter:none}
