@@ -390,8 +390,9 @@ export function mount(app) {
   window.addEventListener('resize', syncDrum);
 
   // ---------- arrival (scroll-driven, on its own pinned screen) ----------
-  // 0.00-0.34  the detective wheels the LEGOtron 3000 on from the left (wheels turn, legs walk)
-  // 0.34-0.54  the companion jumps up onto the '3000' on the sign
+  // 0.00-0.34  the detective pushes the LEGOtron 3000 on from the left (it slides; legs walk)
+  // 0.34-0.56  the companion hops straight up, clear of everyone, across, then down onto the '3000'
+  //            (a rounded right angle, so it never passes over the detective or the machine)
   // 0.56       its landing knocks 3000 off and 4000 on, with a puff of brick dust; it stays perched on the sign
   // 0.66-0.90  the camera pushes in a little towards the control panel (the scene stays whole and on screen)
   // then the pin lets go and the scene scrolls up like the rest of the page, with the real panel right behind it
@@ -430,10 +431,15 @@ export function mount(app) {
     detA.classList.toggle('walking', lastX !== null && Math.abs(x - lastX) > 0.5 && a < 1);
     lastX = x;
     // B: climb (a little hop arc)
-    const b = ease(seg(p, 0.36, 0.54));
-    compA.style.transform = b ? `translate(${(climb.dx * b).toFixed(1)}px,${(climb.dy * b - Math.sin(b * Math.PI) * 70).toFixed(1)}px)` : 'none';
+    const b = seg(p, 0.34, 0.56);
+    if (b > 0) {
+      const peak = climb.dy - 46;                                   // above the sign, clear of every other figure
+      const up = ease(seg(b, 0, 0.42)), across = ease(seg(b, 0.28, 0.82)), down = ease(seg(b, 0.74, 1));
+      const ty = peak * up + (climb.dy - peak) * down;
+      compA.style.transform = `translate(${(climb.dx * across).toFixed(1)}px,${ty.toFixed(1)}px)`;
+    } else compA.style.transform = 'none';
     // C: swap and dust
-    const sw = p >= 0.56;
+    const sw = p >= 0.57;
     if (sw !== swapped) {
       swapped = sw;
       // the stomp: the number squashes flat, flips to the new one, and the sign bounces
