@@ -22,10 +22,10 @@ export const methods = {
   sources: [
     ['Brickset sets database', 'https://brickset.com/sets'],
     ['LEGO Ideas', 'https://ideas.lego.com'],
-    ['LEGO Ideas Product Idea Guidelines (1% of total net sales: chapter 6, "You Did It!")', 'https://ideas.lego.com/guidelines'],
     ['Lego Ideas on Wikipedia', 'https://en.wikipedia.org/wiki/Lego_Ideas'],
     ['The Brick Blogger on the October 2024 rule update', 'https://thebrickblogger.com/2024/10/lego-ideas-rules-guidelines-updates/'],
     ['The Brothers Brick on the 2020 surge', 'https://www.brothers-brick.com/2020/09/08/will-the-rules-of-lego-ideas-now-change-with-of-a-large-number-of-projects-achieving-10000-votes-news/'],
+    ['LEGO Ideas Product Idea Guidelines (1% of total net sales: chapter 6, "You Did It!")', 'https://ideas.lego.com/guidelines'],
   ],
   disclaimer: { src: 'placeholder', text: 'An independent fan data project, not affiliated with or endorsed by the LEGO Group.' },
 };
