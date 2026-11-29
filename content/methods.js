@@ -4,7 +4,7 @@ export const methods = {
   rows: [
     { label: 'Snapshot date', src: 'placeholder', text: 'Figures are a snapshot of the LEGO Ideas site as at 25 October 2026.' },
     { label: 'What is counted', src: 'placeholder', text: '32,979 product ideas. 527 archived pages and challenge entries are left out.' },
-    { label: 'Category labels', src: 'placeholder', text: 'Labels for expired and still-gathering ideas are machine estimates. Read them as indicative.' },
+    { label: 'Category labels', src: 'new', text: 'My manual human labelling for categorisation only applied to the 1,228 ideas in the Approved, On Shelves, In Review and Not Approved stages. Labels for expired and still-gathering ideas are machine estimates. Read them as indicative.' },
     { label: 'Comparisons', src: 'placeholder', text: 'They show patterns, not causes, and only 78 ideas have ever been approved.' },
     { label: 'Methodology', src: 'new', text: [
       '<span class="mm"><b>How the data was collected.</b> Every page was saved by hand from the LEGO Ideas site; nothing was scraped automatically. The site map gave the full list of product ideas and each one\'s submission date. Listing pages gave supporters, comments, Staff Pick status and stage for the ideas still gathering support or expired. Project pages gave the dates each idea passed 100, 1,000, 5,000 and 10,000 supporters, plus tags and descriptions. Sets on shelves were matched against Brickset. Of 33,506 pages, 527 archived pages and challenge entries were left out, leaving 32,979 ideas.</span>',
