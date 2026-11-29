@@ -29,7 +29,7 @@ export const rules = {
     { text: 'Reach 5,000 supporters within six months.', when: '+182 days', note: 'Reaching 1,000 buys 182 more days. The extensions date from 2015.' },
     { text: 'Reach 10,000 supporters within another six months.', when: '+182 days', note: 'Reaching 5,000 buys a second 182 days: 789 days at most from submission to 10,000.' },
   ],
-  after: N("Then LEGO's own experts review it, three times a year. Miss a deadline and the idea expires."),
+  after: N("Then LEGO's own experts review it, three times a year. If an idea misses its supporter milestone deadline, it expires."),
   house: { title: 'House rules', lines: ['200 to 5,000 pieces', 'No licences LEGO already makes (since April 2017)'] },
   guessQ: N('Your guess: of 32,979 ideas, how many became LEGO sets?'),
   lock: 'Lock in my guess',
