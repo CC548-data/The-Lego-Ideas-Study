@@ -134,17 +134,21 @@ export function turnstile(size = 80) {
 // Parts carry classes so scenes can animate them: .gs-wing (shrug), .gs-feet (waddle), .gs-head (peck/bob).
 export const GOLD = 'color-mix(in srgb,var(--yellow) 82%,#fff)';
 export function goose(size = 64) {
-  const [s, g] = root(54, 50, size, 'Brick-built golden goose');
+  // Upright and squarer than the duck: a long body, a short chunky neck, tall orange legs and a flat orange beak.
+  const [s, g] = root(58, 58, size, 'Brick-built golden goose');
   const feet = svgEl('g', { class: 'gs-feet' }, g);
-  brick(feet, 13, 42, 7, 7, 'var(--orange)'); brick(feet, 27, 42, 7, 7, 'var(--orange)');   // short feet
-  brick(g, 2, 24, 8, 8, GOLD, 1);                                                           // tail
-  brick(g, 7, 26, 28, 17, GOLD, 0);                                                         // wide body
+  brick(feet, 17, 45, 5, 10, 'var(--orange)'); brick(feet, 31, 45, 5, 10, 'var(--orange)');   // tall legs
+  brick(feet, 14, 54, 11, 3, 'var(--orange)'); brick(feet, 28, 54, 11, 3, 'var(--orange)');   // flat feet
+  brick(g, 1, 17, 8, 12, GOLD, 1);                                                          // tail, cocked up
+  brick(g, 6, 25, 36, 21, GOLD, 0);                                                         // long body
+  brick(g, 30, 36, 12, 9, 'color-mix(in srgb,var(--yellow) 45%,#fff)');                    // pale chest
   const wing = svgEl('g', { class: 'gs-wing' }, g);
-  brick(wing, 11, 31, 13, 8, 'color-mix(in srgb,var(--yellow) 65%,var(--orange))');         // wing
+  brick(wing, 10, 30, 19, 11, 'color-mix(in srgb,var(--yellow) 62%,var(--orange))');        // wing
   const neck = svgEl('g', { class: 'gs-head' }, g);
-  brick(neck, 30, 16, 8, 12, GOLD, 0);                                                      // short neck
-  brick(neck, 29, 6, 13, 11, GOLD, 1);                                                      // head
-  brick(neck, 42, 10, 9, 4, 'var(--orange)');                                               // flat beak
-  svgEl('rect', { x: 36, y: 9.5, width: 2.2, height: 2.2, fill: 'var(--ink)' }, neck);
+  brick(neck, 34, 14, 9, 13, GOLD, 0);                                                      // short neck, upright
+  brick(neck, 32, 3, 13, 12, GOLD, 1);                                                      // head
+  brick(neck, 45, 8, 11, 5, 'var(--orange)');                                               // flat orange beak
+  svgEl('rect', { x: 39, y: 7, width: 2.4, height: 2.4, fill: 'var(--ink)' }, neck);
+  svgEl('rect', { x: 37, y: 10.5, width: 5, height: 3, fill: 'var(--page)', stroke: 'var(--ink)', 'stroke-width': 0.8 }, neck); // white cheek patch
   return s;
 }

@@ -11,9 +11,12 @@ import { detective, GUIDES, machine } from '../../lib/figures.js';
 export const id = 'guide';
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Key phrases get the highlighter stroke (plain-text matches, so the copy itself stays in content/medium.js).
+const bold = (s) => s.replace(/(the competition is tough|Pick a companion)/g, '<b>$1</b>');
+
 export function mount(app) {
   const sec = makeSection(app, { id, html: `
-    <div class="prose">${G.paras.map((p) => t(p, 'p', 'big')).join('')}</div>
+    <div class="prose">${G.paras.map((p, i) => t({ ...p, text: bold(p.text) }, 'p', i ? 'g-p' : 'g-lead')).join('')}</div>
     <div class="part machine-part">
       <div class="scene-wrap"><div class="scene-slot"></div></div>
       <div class="controls">
@@ -23,13 +26,14 @@ export function mount(app) {
       <p class="status" role="status" aria-live="polite">${C.idle.text}</p>
     </div>
     <div id="trailhead" class="trailhead" hidden>
+      <p class="th-line">${G.trailhead.text}</p>
       <div class="party" role="img" aria-label="The brick-built detective and the companion stand together at the trail head."><span class="det"></span><span class="pal"></span></div>
       <div class="trail" aria-hidden="true"></div>
     </div>` });
   const head = sec.querySelector('#trailhead');
   head.querySelector('.det').appendChild(detective(150));
   const pal = head.querySelector('.pal');
-  new IntersectionObserver(([e]) => { head.classList.toggle('in', e.isIntersecting); document.body.classList.toggle('on-start', e.isIntersecting); }, { threshold: 0.45 }).observe(head);
+  new IntersectionObserver(([e]) => { head.classList.toggle('in', e.isIntersecting); document.body.classList.toggle('on-start', e.isIntersecting); }, { threshold: 0.3 }).observe(head);
   const showTrail = (name) => {
     pal.replaceChildren(GUIDES[name] ? GUIDES[name](118) : GUIDES.duck(118));
     head.hidden = false;

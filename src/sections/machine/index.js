@@ -1,7 +1,7 @@
 // Machine: the LEGOtron 4000 tester.
 // Arrival (sign swap 3000 -> 4000, skippable) -> control panel (lever / drum / dial / Run / Randomise, all real inputs
-// underneath) -> Gate 1 screen (three 20-stud bar gauges, one stud = 5%, each with an average line) and Gate 2 screen
-// (needle that swings, settles on 7.6% and twitches on changes) -> a printed brick ticket (Save PNG, Share).
+// underneath) -> Gate 1 screen (four 20-stud bar gauges, one stud = 5%, each with an average line) and Gate 2 screen
+// (needle that swings and settles; the Staff Pick switch moves it slightly) -> a printed receipt.
 import './machine.css';
 import d48 from '../../../data/stats_pack/beats_4_8_numbers.json';
 import groupCsv from '../../../data/stats_pack/beat5_group_gates.csv?raw';
@@ -45,72 +45,21 @@ function gauge(colour, avg) {
   };
 }
 
-// ---- the printed ticket (pure SVG string with concrete colours so it can be drawn to a canvas) ----
-const TW = 360, TH = 500;
-function wrap(text, px, maxW) {
-  const ctx = wrap.c || (wrap.c = document.createElement('canvas').getContext('2d'));
-  ctx.font = `600 ${px}px system-ui, sans-serif`;
-  const out = []; let line = '';
-  text.split(' ').forEach((w) => {
-    const tryLine = line ? line + ' ' + w : w;
-    if (ctx.measureText(tryLine).width > maxW && line) { out.push(line); line = w; } else line = tryLine;
-  });
-  if (line) out.push(line);
-  return out;
-}
-function ticketSvg(tk, texts) {
-  const c = { page: cv('--page', '#F4F1EA'), ink: cv('--ink', '#1F1F1F'), ink2: cv('--ink-2', '#55524B'), blue: cv('--blue', '#2F6FB7'), red: cv('--red', '#D1493F'), yellow: cv('--yellow', '#DDA920'), green: cv('--green', '#2E8B62'), orange: cv('--orange', '#E07B39'), off: cv('--stud-off', '#DDD7C9'), offr: cv('--stud-off-ring', '#CFC8B8') };
-  const fam = "Fredoka, 'Arial Rounded MT Bold', system-ui, sans-serif", body = "Figtree, system-ui, sans-serif";
-  let y = 0, s = '';
-  const text = (str, x, yy, size, w, fill, f = body, anchor = 'start') => `<text x="${x}" y="${yy}" font-family="${f}" font-size="${size}" font-weight="${w}" fill="${fill}" text-anchor="${anchor}">${esc(str)}</text>`;
-  const bar = (x0, yy, rate, col) => {
-    let o = '';
-    for (let i = 0; i < NS_STUDS; i++) {
-      const x = x0 + i * 15, f = Math.max(0, Math.min(1, rate / 5 - i));
-      o += `<rect x="${x + 0.5}" y="${yy}" width="14" height="14" rx="2" fill="${c.off}" stroke="${c.offr}" stroke-width=".6"/>`;
-      if (f > 0) o += `<rect x="${x + 0.5}" y="${yy}" width="${(14 * f).toFixed(1)}" height="14" rx="2" fill="${col}" stroke="${c.ink}" stroke-width="1"/>` + (f > 0.55 ? `<circle cx="${x + 7.5}" cy="${yy + 7}" r="3.6" fill="#fff" fill-opacity=".38" stroke="${c.ink}" stroke-width=".8"/>` : '');
-    }
-    return o;
-  };
-  // body + notches
-  s += `<rect x="2" y="12" width="${TW - 4}" height="${TH - 14}" rx="10" fill="${c.page}" stroke="${c.ink}" stroke-width="2"/>`;
-  // header brick strip with studs
-  s += `<rect x="2" y="12" width="${TW - 4}" height="62" rx="10" fill="${c.blue}" stroke="${c.ink}" stroke-width="2"/>`;
-  for (let i = 0; i < 9; i++) s += `<rect x="${22 + i * 37}" y="3" width="26" height="12" rx="3" fill="${c.blue}" stroke="${c.ink}" stroke-width="2"/>`;
-  s += text(C.sign[0], 22, 54, 30, 600, '#fff', fam) + `<rect x="${TW - 112}" y="28" width="90" height="34" rx="5" fill="${c.yellow}" stroke="${c.ink}" stroke-width="2"/>` + text(C.sign[2], TW - 67, 54, 26, 600, c.ink, fam, 'middle');
-  y = 100;
-  s += text(C.g1Lead, 24, y, 15, 600, c.ink2, body);
-  y += 12;
-  const cols = [tk.type === 'Original' ? c.red : c.blue, c.orange, c.green];
-  tk.g1.forEach((v, i) => {
-    const ls = wrap(texts[i], 14, 310);
-    ls.forEach((l, k) => { s += text(l, 24, y + 14 + k * 17, 14, 600, c.ink, body); });
-    const by = y + 14 + (ls.length - 1) * 17 + 10;
-    s += bar(24, by, v, cols[i]);
-    y = by + 14 + 18;
-  });
-  // perforation
-  y += 2;
-  s += `<line x1="22" x2="${TW - 22}" y1="${y}" y2="${y}" stroke="${c.ink2}" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/>`;
-  s += `<circle cx="2" cy="${y}" r="11" fill="${c.page}" stroke="${c.ink}" stroke-width="2"/><circle cx="${TW - 2}" cy="${y}" r="11" fill="${c.page}" stroke="${c.ink}" stroke-width="2"/>`;
-  s += `<rect x="0" y="${y - 12}" width="2" height="24" fill="${c.page}"/>`;
-  y += 22;
-  s += text(C.screens.g2, 24, y, 15, 600, c.ink2, body);
-  y += 42;
-  s += text(`${fmt(tk.g2)}%`, 24, y, 44, 600, c.ink, fam);
-  s += bar(24, y + 12, tk.g2, c.ink2);
-  y += 34;
-  const g2l = wrap(texts[3], 13, 310);
-  g2l.forEach((l, k) => { s += text(l, 24, y + 14 + k * 16, 13, 600, c.ink, body); });
-  y += 14 + g2l.length * 16 + 4;
-  const sm = wrap(texts[4], 11, 312);
-  sm.forEach((l, k) => { s += text(l, 24, y + 14 + k * 14, 11, 600, c.ink2, body); });
-  return { svg: s, h: Math.max(y + 14 + sm.length * 14 + 14, 400) };
-}
-function ticketMarkup(tk, texts, label) {
-  const { svg, h } = ticketSvg(tk, texts);
-  const H = Math.round(h);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${TW} ${H}" width="${TW}" height="${H}" role="img" aria-label="${esc(label)}">${svg}</svg>`;
+// ---- the printed ticket: a plain receipt (HTML, so the text wraps by itself). 20 small cells per bar, one cell = 5%. ----
+const rbar = (rate, col) => `<span class="rc-bar" style="--c:${col}">${Array.from({ length: NS_STUDS }, (_, i) => `<i style="--f:${Math.max(0, Math.min(1, rate / 5 - i)).toFixed(2)}"></i>`).join('')}</span>`;
+function receipt(tk, texts, label, cols) {
+  return `<div class="rc" role="img" aria-label="${esc(label)}">
+    <p class="rc-name">${esc(C.sign[0])} ${esc(C.sign[2])}</p>
+    <hr class="rc-dot">
+    <p class="rc-lab">${esc(C.screens.g1)}</p>
+    ${tk.g1.map((v, i) => `<div class="rc-row"><p>${esc(texts[i])}</p>${rbar(v, cols[i])}</div>`).join('')}
+    <hr class="rc-dot">
+    <p class="rc-lab">${esc(C.screens.g2)}</p>
+    <p class="rc-big">${fmt(tk.g2)}%</p>${rbar(tk.g2, 'var(--ink-2)')}
+    <p class="rc-g2">${esc(texts[tk.g1.length])}</p>
+    <hr class="rc-dot">
+    <p class="rc-small">${esc(texts[tk.g1.length + 1])}</p>
+  </div>`;
 }
 
 export function mount(app) {
@@ -118,13 +67,15 @@ export function mount(app) {
   const g1c = d48.beat4.gate1_cohort;
   const curve = d48.beat6.curves.step1_days_to_100__reach_1k;
   const groups = csvParse(groupCsv).map((r) => ({ name: r.group.replace(/^\d+\s+/, ''), n: +r.cohort_n, k: +r.reach_10k_k, pct: +r.reach_10k_pct, ci: r.reach_10k_ci.replace('-', ' to ') }));
-  const approval = d48.beat5.approval_overall_pct;                        // 7.6
   const sum = (a, f) => a.reduce((x, y) => x + f(y), 0);
   const avgType = 100 * (g1c.Original.r10k.k + g1c['Third-party IP'].r10k.k) / (g1c.Original.n + g1c['Third-party IP'].n);
   const avgGroup = 100 * sum(groups, (g) => g.k) / sum(groups, (g) => g.n);
   const avgBin = 100 * sum(curve, (b) => b.k) / sum(curve, (b) => b.n);
-  const [famLabel, orgLabel] = C.controls.type.split(' / ');
-  const TYPES = [{ key: 'Third-party IP', label: famLabel, col: cv('--blue', '#2F6FB7') }, { key: 'Original', label: orgLabel, col: cv('--red', '#D1493F') }];
+  const TYPES = [{ key: 'Third-party IP', label: C.typeLabels[0], col: cv('--blue', '#2F6FB7') }, { key: 'Original', label: C.typeLabels[1], col: cv('--red', '#D1493F') }];
+  // Staff Pick: Gate 1 from the picked / not-picked cohorts, Gate 2 from the pooled approval rates
+  const sp = d48.beat6.staff_pick;
+  const STAFF = [{ key: 'picked', label: C.staffLabels[0], r10k: sp.cohort_r10k.staff, g2: sp.approval_pooled.picked.rate }, { key: 'not', label: C.staffLabels[1], r10k: sp.cohort_r10k.non_staff, g2: sp.approval_pooled.not_picked.rate }];
+  const PICK_NOTE = 'Picks tend to come after an idea is already climbing.';   // wording from Tina's R2 brief; move to content/medium.js
 
   const sec = makeSection(app, {
     id,
@@ -145,7 +96,7 @@ export function mount(app) {
           <section class="scr g1" aria-labelledby="lt-t1"><h3 id="lt-t1">${C.screens.g1}</h3><p class="scr-lead">${C.g1Lead}</p>
             <div class="gzs"></div><p class="viz-legend lt-key">One stud = 5%</p></section>
           <section class="scr g2" aria-labelledby="lt-t2"><h3 id="lt-t2">${C.screens.g2}</h3>
-            <div class="g2-body"><div class="needle-box"></div><div class="g2-tx"><b class="g2-num">${fmt(approval)}%</b><p class="g2-line">${C.g2Line.text}</p></div></div></section>
+            <div class="g2-body"><div class="needle-box"></div><div class="g2-tx"><b class="g2-num"></b><p class="g2-line"></p></div></div></section>
         </div>
         <p class="sr" id="lt-status" aria-live="polite"></p>
         <div class="lt-panel">
@@ -162,13 +113,15 @@ export function mount(app) {
             <div class="dl-wrap"><input class="vh" id="lt-dial" type="range" min="0" max="${curve.length - 1}" step="1"><div class="dl-svg"></div></div>
             <output class="dl-out" for="lt-dial"></output>
           </div>
+          <fieldset class="ctl staff"><legend>${C.controls.staff}</legend>
+            <div class="lt-sw" data-v="1">${STAFF.map((x) => `<label class="lt-sw-o"><input class="vh" type="radio" name="lt-staff" value="${x.key}"><span>${x.label}</span></label>`).join('')}<i class="lt-sw-knob" aria-hidden="true"></i></div>
+          </fieldset>
           <div class="ctl acts"><button type="button" class="run">${C.run}</button><button type="button" class="rnd"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="8.5" cy="8.5" r="1.7"/><circle cx="15.5" cy="15.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/></svg>${C.random}</button></div>
         </div>
       </div>
       <div class="lt-out">
         <div class="slot" aria-hidden="true"><i></i></div>
         <div class="tk-hold"><div class="tk" hidden></div></div>
-        <div class="tk-btns"><button type="button" class="save" disabled>${C.save}</button><button type="button" class="share" disabled>${C.share}</button><span class="toast" role="status"></span></div>
         <div class="buddy" hidden><span class="b-comp"></span><div class="bubble">${t(C.companion, 'p')}</div></div>
       </div>
     </div>`,
@@ -184,7 +137,7 @@ export function mount(app) {
   $('.mach-fig').appendChild(machineFig(210, ''));
 
   // ---------- state ----------
-  const S = { type: 'Original', subject: 0, bin: curve.findIndex((b) => b.bin === '2-3'), ran: false, rot: 0 };
+  const S = { type: 'Original', subject: 0, bin: curve.findIndex((b) => b.bin === '2-3'), staff: 1, ran: false, rot: 0 };   // staff: index into STAFF (1 = not picked)
   const cab = $('.lt-cab');
 
   // ---------- gauges ----------
@@ -193,9 +146,10 @@ export function mount(app) {
     { col: () => TYPES.find((x) => x.key === S.type).col, avg: avgType },
     { col: () => cv('--orange', '#E07B39'), avg: avgGroup },
     { col: () => cv('--green', '#2E8B62'), avg: avgBin },
+    { col: () => cv('--yellow', '#DDA920'), avg: avgType, note: PICK_NOTE },
   ].map((d, i) => {
     const el = document.createElement('div'); el.className = 'gz';
-    el.innerHTML = '<p class="gz-t"></p><div class="gz-bar"></div>';
+    el.innerHTML = '<p class="gz-t"></p><div class="gz-bar"></div>' + (d.note ? `<p class="gz-n">${d.note}</p>` : '');
     const g = gauge(d.col(), d.avg);
     el.querySelector('.gz-bar').appendChild(g.svg);
     gzs.appendChild(el);
@@ -207,19 +161,23 @@ export function mount(app) {
 
   const vals = () => {
     const ty = g1c[S.type].r10k, gr = groups[S.subject], bn = curve[S.bin];
-    return { a: ty.rate, b: gr.pct, c: bn.pct };
+    return { a: ty.rate, b: gr.pct, c: bn.pct, d: STAFF[S.staff].r10k };
   };
+  const g2rate = () => STAFF[S.staff].g2;
+  const staffWord = () => STAFF[S.staff].label.toLowerCase();
+  const g2text = () => C.g2Line.text.replace('{E}', fmt(g2rate())).replace('{STAFF}', staffWord());
   const texts = () => {
-    const v = vals(), ty = TYPES.find((x) => x.key === S.type).label.toLowerCase();
+    const v = vals(), tyL = TYPES.find((x) => x.key === S.type).label, ty = (/^[A-Z][a-z]/.test(tyL) ? tyL[0].toLowerCase() + tyL.slice(1) : tyL).replace(/ idea$/, '');
     return [
       C.g1Lines[0].replace('{A}', fmt(v.a)).replace('{TYPE}', ty),
       C.g1Lines[1].replace('{B}', fmt(v.b)).replace('{SUBJECT}', groups[S.subject].name),
       C.g1Lines[2].replace('{C}', fmt(v.c)).replace('{N}', ({ '0': 'same-day', '1': 'one-day', '2-3': 'two-to-three-day', '4-7': 'four-to-seven-day', '8-14': 'one-to-two-week', '15-30': 'two-to-four-week', '31+': 'month-plus' })[curve[S.bin].bin] || `${curve[S.bin].bin}-day`),
+      C.g1Lines[3].replace('{D}', fmt(v.d)).replace('{STAFF}', staffWord()),
     ];
   };
-  const avgs = [avgType, avgGroup, avgBin];
+  const avgs = [avgType, avgGroup, avgBin, avgType];
   function paintGauges(fill) {
-    const v = vals(), arr = [v.a, v.b, v.c], tx = texts();
+    const v = vals(), arr = [v.a, v.b, v.c, v.d], tx = texts();
     recolour();
     GZ.forEach((z, i) => {
       z.t.innerHTML = `${esc(tx[i])} <small>avg ${fmt(avgs[i])}%</small>`;
@@ -232,7 +190,7 @@ export function mount(app) {
 
   // ---------- Gate 2 needle ----------
   const nb = $('.needle-box');
-  const NSVG = svgEl('svg', { class: 'needle-svg', viewBox: '0 0 200 118', role: 'img', 'aria-label': `${C.screens.g2}: ${approval}% of ideas LEGO decided on were approved.` });
+  const NSVG = svgEl('svg', { class: 'needle-svg', viewBox: '0 0 200 118', role: 'img', 'aria-label': `${C.screens.g2}: share of ideas LEGO decided on that were approved.` });
   const ang = (pct) => -80 + (pct / 100) * 160;
   const pt = (a, r) => [100 + r * Math.sin(a * Math.PI / 180), 104 - r * Math.cos(a * Math.PI / 180)];
   { const [x0, y0] = pt(-80, 82), [x1, y1] = pt(80, 82);
@@ -241,93 +199,67 @@ export function mount(app) {
       const a = ang(p), [ax, ay] = pt(a, 82), [bx, by] = pt(a, 72), [tx, ty] = pt(a, 61);
       svgEl('line', { x1: ax, y1: ay, x2: bx, y2: by, class: 'tk-l' }, NSVG);
       svgEl('text', { x: tx, y: ty + 3, class: 'tk-n', 'text-anchor': 'middle' }, NSVG).textContent = p;
-    });
-    const [sx0, sy0] = pt(ang(0), 82), [sx1, sy1] = pt(ang(approval), 82), [ix1, iy1] = pt(ang(approval), 70), [ix0, iy0] = pt(ang(0), 70);
-    svgEl('path', { d: `M${sx0} ${sy0} A82 82 0 0 1 ${sx1} ${sy1} L${ix1} ${iy1} A70 70 0 0 0 ${ix0} ${iy0}Z`, class: 'zone' }, NSVG); }
+    }); }
+  const zoneEl = svgEl('path', { class: 'zone', d: '' }, NSVG);
+  const setZone = (pct) => {
+    const [sx0, sy0] = pt(ang(0), 82), [sx1, sy1] = pt(ang(pct), 82), [ix1, iy1] = pt(ang(pct), 70), [ix0, iy0] = pt(ang(0), 70);
+    zoneEl.setAttribute('d', `M${sx0} ${sy0} A82 82 0 0 1 ${sx1} ${sy1} L${ix1} ${iy1} A70 70 0 0 0 ${ix0} ${iy0}Z`);
+  };
   const needle = svgEl('g', { class: 'needle' }, NSVG);
   needle.style.transformOrigin = '100px 104px';
   svgEl('line', { x1: 100, y1: 104, x2: 100, y2: 30, class: 'nd' }, needle);
   svgEl('circle', { cx: 100, cy: 104, r: 8, class: 'hub' }, NSVG);
   nb.appendChild(NSVG);
-  const REST = ang(0), SETTLE = ang(approval);
+  const REST = ang(0);
+  let curAng = REST;                                   // where the needle currently rests
   needle.style.transform = `rotate(${REST}deg)`;
+  setZone(g2rate());
   const g2num = $('.g2-num'), g2line = $('.g2-line');
+  g2num.textContent = fmt(g2rate()) + '%'; g2line.textContent = g2text();
   let nAnim = null;
-  const setNeedle = (a) => { needle.style.transform = `rotate(${a}deg)`; };
-  function swing() {
+  const setNeedle = (a) => { curAng = a; needle.style.transform = `rotate(${a}deg)`; };
+  const settleAng = () => ang(g2rate());
+  function swing() {                                   // first Run: swings wildly, then settles on this idea's value
     nAnim && nAnim.cancel();
-    if (reduced()) { setNeedle(SETTLE); return; }
-    const k = [REST, 72, -52, 60, -30, 38, -12, 20, SETTLE + 4, SETTLE - 2, SETTLE];
+    const T = settleAng();
+    if (reduced()) { setNeedle(T); return; }
+    const k = [curAng, 72, -52, 60, -30, 38, -12, 20, T + 4, T - 2, T];
     nAnim = needle.animate(k.map((a) => ({ transform: `rotate(${a}deg)` })), { duration: 2200, easing: 'ease-in-out', fill: 'forwards' });
-    nAnim.onfinish = () => { setNeedle(SETTLE); nAnim.cancel(); nAnim = null; };
+    nAnim.onfinish = () => { setNeedle(T); nAnim.cancel(); nAnim = null; };
   }
-  function twitch() {
+  function twitch() {                                  // other controls: a little shiver on the spot
     if (reduced() || nAnim) return;
-    const a = SETTLE;
+    const a = curAng;
     needle.animate([a, a + 11, a - 7, a + 4, a - 2, a].map((x) => ({ transform: `rotate(${x}deg)` })), { duration: 520, easing: 'ease-out' });
   }
+  function moveNeedle() {                              // Staff Pick switch: moves slightly to the new value
+    const from = curAng, to = settleAng(), over = to + Math.sign(to - from) * 2.5;
+    setZone(g2rate());
+    if (reduced() || nAnim) { setNeedle(to); return; }
+    setNeedle(to);
+    needle.animate([{ transform: `rotate(${from}deg)` }, { transform: `rotate(${over}deg)`, offset: 0.7 }, { transform: `rotate(${to}deg)` }], { duration: 750, easing: 'cubic-bezier(.3,1.3,.5,1)' });
+  }
   let rot = 0;
-  const nextLine = () => { rot++; g2line.textContent = C.g2Rotate[(rot - 1) % C.g2Rotate.length]; g2line.classList.remove('flash'); void g2line.offsetWidth; g2line.classList.add('flash'); };
+  const flashLine = (txt) => { g2line.textContent = txt; g2line.classList.remove('flash'); void g2line.offsetWidth; g2line.classList.add('flash'); };
+  const nextLine = () => { rot++; flashLine(C.g2Rotate[(rot - 1) % C.g2Rotate.length]); };
 
   // ---------- ticket ----------
-  const tkEl = $('.tk'), saveB = $('.save'), shareB = $('.share'), buddy = $('.buddy');
+  const tkEl = $('.tk'), buddy = $('.buddy');
   let tkData = null, tkTexts = null;
-  const ticketData = () => { const v = vals(); return { type: S.type, subject: groups[S.subject].name, bin: curve[S.bin].bin, g1: [v.a, v.b, v.c], g2: approval }; };
-  const ticketTexts = (tx) => [...tx, C.g2Line.text, C.small.text];
-  function ticketLabel(tx) { return `${C.sign[0]} ${C.sign[2]}. ${tx.join(' ')} ${C.screens.g2}: ${C.g2Line.text}`; }
+  const ticketData = () => { const v = vals(); return { type: S.type, subject: groups[S.subject].name, bin: curve[S.bin].bin, staff: STAFF[S.staff].key, g1: [v.a, v.b, v.c, v.d], g2: g2rate() }; };
+  const ticketTexts = (tx) => [...tx, g2text(), C.small.text];
+  const ticketCols = () => [TYPES.find((x) => x.key === S.type).col, cv('--orange', '#E07B39'), cv('--green', '#2E8B62'), cv('--yellow', '#DDA920')];
+  function ticketLabel(tx) { return `${C.sign[0]} ${C.sign[2]}. ${tx.join(' ')} ${C.screens.g2}: ${g2text()}`; }
   function buildTicket(first) {
     const tx = texts();
     tkData = ticketData(); tkTexts = ticketTexts(tx);
-    tkEl.innerHTML = ticketMarkup(tkData, tkTexts, ticketLabel(tx));
+    tkEl.innerHTML = receipt(tkData, tkTexts, ticketLabel(tx), ticketCols());
     state.set('ticket', tkData);
     if (first) {
-      tkEl.hidden = false; saveB.disabled = false; shareB.disabled = false; buddy.hidden = false;
+      tkEl.hidden = false; buddy.hidden = false;
       if (!reduced()) tkEl.animate([{ transform: 'translateY(-102%)' }, { transform: 'translateY(0)' }], { duration: 1100, easing: 'steps(14,end)', fill: 'backwards' });
     } else if (!reduced()) tkEl.animate([{ transform: 'translateY(-10px)' }, { transform: 'none' }], { duration: 260, easing: 'ease-out' });
   }
-  const toast = $('.toast'); let toastT = 0;
-  const say = (m) => { toast.textContent = m; clearTimeout(toastT); toastT = setTimeout(() => { toast.textContent = ''; }, 2400); };
-  async function ticketBlob() {
-    const svgStr = tkEl.querySelector('svg').outerHTML;
-    const img = new Image();
-    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr); });
-    const w = img.naturalWidth || TW, h = img.naturalHeight || TH, k = 2;
-    const cnv = document.createElement('canvas'); cnv.width = w * k; cnv.height = h * k;
-    const ctx = cnv.getContext('2d');
-    ctx.fillStyle = cv('--page', '#F4F1EA'); ctx.fillRect(0, 0, cnv.width, cnv.height);
-    ctx.drawImage(img, 0, 0, cnv.width, cnv.height);
-    return new Promise((res) => cnv.toBlob(res, 'image/png'));
-  }
-  saveB.addEventListener('click', async () => {
-    if (!tkData) return;
-    try {
-      const blob = await ticketBlob();
-      // Inside the claude.ai artifact viewer, files go through the downloads capability; elsewhere, a plain link.
-      const dl = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('downloads') : null;
-      if (dl) { try { await dl.save({ filename: 'legotron-4000-ticket.png', data: blob }); } catch (e) { console.warn('save', e && e.code); } return; }
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'legotron-4000-ticket.png';
-      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    } catch (e) { console.warn('save failed', e); }
-  });
-  const shareText = () => `${C.sign[0]} ${C.sign[2]}\n${tkTexts.slice(0, 3).join('\n')}\n${C.g2Line.text}\n${C.small.text}`;
-  async function copyText(s) {
-    try { await navigator.clipboard.writeText(s); return true; } catch (e) { /* fall through */ }
-    const ta = document.createElement('textarea'); ta.value = s; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select();
-    let ok = false; try { ok = document.execCommand('copy'); } catch (e) { /* ignore */ } ta.remove(); return ok;
-  }
-  shareB.addEventListener('click', async () => {
-    if (!tkData) return;
-    const text = shareText();
-    if (navigator.share) {
-      try {
-        const blob = await ticketBlob(), file = new File([blob], 'legotron-4000-ticket.png', { type: 'image/png' });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], text, title: `${C.sign[0]} ${C.sign[2]}` });
-        else await navigator.share({ text, title: `${C.sign[0]} ${C.sign[2]}` });
-        return;
-      } catch (e) { if (e && e.name === 'AbortError') return; }
-    }
-    say((await copyText(text)) ? 'Copied' : '');
-  });
 
   // ---------- run / live update ----------
   const status = $('#lt-status');
@@ -339,18 +271,20 @@ export function mount(app) {
     const tx = paintGauges(false);
     void gzs.offsetWidth;
     requestAnimationFrame(() => { const v = vals(); [v.a, v.b, v.c].forEach((x, i) => GZ[i].g.set(x)); });
+    setZone(g2rate());
     swing();
-    g2line.textContent = C.g2Line.text;
+    g2num.textContent = fmt(g2rate()) + '%'; g2line.textContent = g2text(); g2line.classList.remove('flash');
     setTimeout(() => g2num.classList.add('on'), reduced() ? 0 : 2100);
     buildTicket(!tkData || tkEl.hidden);
     if (tkData && !tkEl.hidden && !reduced()) tkEl.animate([{ transform: 'translateY(-102%)' }, { transform: 'none' }], { duration: 900, easing: 'steps(12,end)' });
-    status.textContent = tx.join(' ') + ' ' + C.g2Line.text;
+    status.textContent = tx.join(' ') + ' ' + g2text();
     rot = 0;
   }
-  function changed() {
+  function changed(kind) {
     if (!S.ran) return;
     const tx = paintGauges(true);
-    twitch(); nextLine();
+    if (kind === 'staff') { moveNeedle(); g2num.textContent = fmt(g2rate()) + '%'; flashLine(g2text()); rot = 0; }
+    else { twitch(); nextLine(); }
     buildTicket(false);
     status.textContent = tx.join(' ') + ' ' + g2line.textContent;
   }
@@ -365,6 +299,11 @@ export function mount(app) {
   lv.addEventListener('click', (e) => { const r = lv.getBoundingClientRect(); S.type = e.clientY - r.top < r.height / 2 ? TYPES[0].key : TYPES[1].key; syncLever(); changed(); });
   lv.addEventListener('pointerdown', (e) => { lv.style.cursor = 'grabbing'; });
   lv.addEventListener('pointerup', () => { lv.style.cursor = ''; });
+
+  // ---------- controls: Staff Pick switch ----------
+  const sw = $('.lt-sw'), swRadios = [...sec.querySelectorAll('input[name="lt-staff"]')];
+  const syncStaff = () => { swRadios.forEach((r, i) => { r.checked = i === S.staff; r.closest('.lt-sw-o').classList.toggle('on', i === S.staff); }); sw.dataset.v = S.staff ? '1' : '0'; };
+  swRadios.forEach((r, i) => r.addEventListener('change', () => { if (r.checked && S.staff !== i) { S.staff = i; syncStaff(); changed('staff'); } }));
 
   // ---------- controls: drum ----------
   const box = $('.dr-box'), track = $('.dr-track'), items = [...sec.querySelectorAll('.dr-i')];
@@ -437,16 +376,17 @@ export function mount(app) {
     S.type = TYPES[Math.floor(Math.random() * 2)].key; syncLever();
     S.subject = Math.floor(Math.random() * groups.length); syncDrum();
     S.bin = Math.floor(Math.random() * curve.length); syncDial();
-    changed();
+    const sNew = Math.floor(Math.random() * 2), sChg = sNew !== S.staff; S.staff = sNew; syncStaff();
+    changed(); if (sChg && S.ran) { moveNeedle(); g2num.textContent = fmt(g2rate()) + '%'; flashLine(g2text()); rot = 0; }
     if (!reduced()) { box.animate([{ transform: 'translateY(-3px)' }, { transform: 'none' }], { duration: 200 }); }
   });
 
-  syncLever(); syncDrum(); syncDial(); paintGauges(false);
+  syncLever(); syncStaff(); syncDrum(); syncDial(); paintGauges(false);
   window.addEventListener('resize', syncDrum);
 
   // ---------- arrival ----------
   const arr = $('.lt-arr'), skipB = $('.arr-skip'), all = $('.arr-all'), compA = $('.arr-actor.comp'), mach = $('.arr-mach'), sign = $('.arr-sign'), sgN = $('.sg-n'), dust = $('.dust');
-  let arrDone = false, timers = [];
+  let arrDone = false, playing = false, timers = [];
   const finishArr = (animate) => {
     if (arrDone) return; arrDone = true; timers.forEach(clearTimeout);
     sgN.textContent = C.sign[2];
@@ -467,6 +407,7 @@ export function mount(app) {
   function playArr() {
     if (arrDone) return;
     if (reduced()) { finishArr(false); return; }
+    playing = true;
     cab.classList.add('playing');
     // enter: all slides in from the left
     all.animate([{ transform: 'translateX(-90vw)' }, { transform: 'translateX(0)' }], { duration: 750, easing: 'cubic-bezier(.2,.8,.25,1)', fill: 'backwards' });
@@ -485,8 +426,15 @@ export function mount(app) {
     timers.push(setTimeout(() => finishArr(true), 2050));  // camera zooms into the panel
   }
   skipB.addEventListener('click', () => finishArr(false));
-  // start when the scene scrolls into view (once)
+  // Starts once, when the scene is properly on screen in a normal scroll-through: the section's top has passed the middle
+  // of the screen and the whole scene is visible. (Checked on scroll, so it also catches a jump straight down the page.)
   if (reduced()) finishArr(false);
-  const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); playArr(); } }, { threshold: 0.6 });
-  io.observe(arr);
+  const watch = () => {
+    if (arrDone || playing) return;
+    const r = arr.getBoundingClientRect(), vh = innerHeight, top = sec.getBoundingClientRect().top;
+    if (r.bottom < 0) { finishArr(false); removeEventListener('scroll', watch); return; }     // already scrolled past: no show
+    if (top <= vh * 0.5 && r.bottom <= vh * 0.97 && r.top >= 0) { removeEventListener('scroll', watch); removeEventListener('resize', watch); playArr(); }
+  };
+  addEventListener('scroll', watch, { passive: true }); addEventListener('resize', watch);
+  requestAnimationFrame(() => setTimeout(watch, 150));
 }

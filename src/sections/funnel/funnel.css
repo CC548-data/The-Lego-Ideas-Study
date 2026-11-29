@@ -27,7 +27,10 @@
 .sec-funnel .par b{font-family:var(--display);font-weight:var(--display-w);font-size:1.15em}
 .sec-funnel .par .fn{display:block;margin-top:10px;font:italic 400 12.5px/1.4 var(--body);color:#6B675E}
 .sec-funnel .par.long{font-size:16px;line-height:1.45}
-.sec-funnel-close{min-height:72vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding-top:10vh;padding-bottom:10vh}
+.sec-funnel-close{display:block}
+.sec-funnel-close .fc-beat{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sec-funnel-close.no-guess .fc-a{display:none}
+.sec-funnel-close .fc-b{min-height:80vh}
 .sec-funnel-close .fc-vis{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
 .sec-funnel-close .fc-vis[hidden]{display:none}
 .sec-funnel-close .fc-svg{width:min(360px,86vw);height:auto;display:block;overflow:visible}
@@ -52,3 +55,21 @@
   .sec-funnel .blk{justify-content:flex-end;padding-bottom:24vh}
   .sec-funnel .blk:nth-child(6){padding-bottom:32vh}
 }
+
+/* ---- round 2: no eyebrow; big number, then one sentence; copy level with the cascade ---- */
+.sec-funnel .kick{display:none}
+.sec-funnel .num{margin-bottom:12px}
+.sec-funnel .par .pp{display:block}
+.sec-funnel .par .pp + .pp,.sec-funnel .par .pp + .fn{margin-top:.7em}
+.sec-funnel .par{font-size:21px;line-height:1.5}
+.sec-funnel .par.long{font-size:20px;line-height:1.5}
+.sec-funnel .par b{font-family:var(--body);font-weight:700;font-size:1em;background:linear-gradient(transparent 60%,color-mix(in srgb,var(--yellow) 45%,transparent) 0);padding:0 .08em}
+@media (min-width:900px){
+  .sec-funnel .blk,.sec-funnel .blk:nth-child(6){justify-content:center;padding-bottom:0}
+}
+@media (max-width:899px){
+  .sec-funnel .par,.sec-funnel .par.long{font-size:14px;line-height:1.35}
+  .sec-funnel .par .pp + .pp{margin-top:.4em}
+  .sec-funnel-close .fc-beat,.sec-funnel-close .fc-b{min-height:80svh}
+}
+.sec-funnel-close .fc-result b{font-weight:700;background:linear-gradient(transparent 60%,color-mix(in srgb,var(--yellow) 55%,transparent) 0)}

@@ -4,6 +4,7 @@ import d48 from '../../../data/stats_pack/beats_4_8_numbers.json';
 import { fame as C } from '../../../content/medium.js';
 import { svgEl, rng } from '../../lib/brick.js';
 import { makeScrolly, t } from '../../lib/section.js';
+import { boldNums } from '../fanshop/popover.js';
 
 export const id = 'fame';
 
@@ -18,21 +19,24 @@ const CELL_W = 16, CELL_H = 17, SC = 0.7;           // queue figure cell and sca
 const FAM_X = 72, ORG_X = 412, Q_Y = 226;
 
 export function mount(app) {
+  // one paragraph per beat; key numbers bold
+  const para = (b) => t({ ...b, text: boldNums(b.text) });
   const steps = [
-    `<p class="kicker">${C.kicker}</p>${t(C.title, 'h2')}${t(C.paras[0])}`,
-    t(C.paras[1]), t(C.paras[2]), t(C.paras[3]),
+    `<span class="hunch-badge">${C.kicker}</span>${t(C.title, 'h2', 'hunch-q')}${para(C.paras[0])}`,
+    ...C.paras.slice(1).map(para),
   ];
   const legends = [
     'One figure is one idea. 100 in each queue.',
+    'One figure is one idea. 100 in each queue.',
     'One figure is one idea. 100 in each queue; the door is 10,000 supporters.',
     'One figure is one idea. 100 in each queue; the door is LEGO review.',
-    'One figure is one set. Gold lanyard: a famous name. No lanyard: an original.',
+    'One figure is one set. Gold lanyard: existing IP. No lanyard: original.',
   ];
   const { sec, stage, start } = makeScrolly(app, { id: 'fame', steps, legends });
   sec.dataset.hunch = '2'; sec.dataset.verdict = 'yes,no';
 
   const svg = svgEl('svg', { class: 'viz fame-viz', viewBox: `0 0 ${W} ${H}`, role: 'img',
-    'aria-label': `Two queues of 100 idea figures at the ${C.labels.door} door, famous names in blue and originals in red. About ${N_FAM} famous-name ideas reach 10,000 supporters against ${N_ORG} originals. At LEGO review ${fix(A_FAM.rate)}% of famous-name ideas and ${fix(A_ORG.rate)}% of originals are approved. Inside are the ${A_FAM.approved + A_ORG.approved} sets: ${A_FAM.approved} famous-name ideas with VIP lanyards and ${A_ORG.approved} originals without.` }, stage);
+    'aria-label': `Two queues of 100 idea figures at the ${C.labels.door} door, famous names in blue and originals in red. About ${N_FAM} famous-name ideas reach 10,000 supporters against ${N_ORG} originals. At LEGO review ${fix(A_FAM.rate)}% of famous-name ideas and ${fix(A_ORG.rate)}% of originals are approved. Inside are the ${A_FAM.approved + A_ORG.approved} sets: ${A_FAM.approved} famous-name ideas with VIP lanyards (existing IP) and ${A_ORG.approved} originals (without).` }, stage);
   svg.dataset.step = '0';
 
   // ---- reusable figures: 14 x 22 units ----
@@ -124,6 +128,12 @@ export function mount(app) {
     f.n.classList.toggle('pass', step >= 1 && passer);
   });
 
+  // 'Right?' beat: a question mark over the famous queue
+  const pq = svgEl('g', { class: 'pausemark' }, scene);
+  svgEl('rect', { x: FAM_X + 60, y: 150, width: 40, height: 34, rx: 8, fill: 'var(--page)', stroke: 'var(--ink)', 'stroke-width': 1.4 }, pq);
+  svgEl('path', { d: `M${FAM_X + 74} 184 l-6 12 l16 -12z`, fill: 'var(--page)', stroke: 'var(--ink)', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }, pq);
+  svgEl('text', { x: FAM_X + 80, y: 176, 'text-anchor': 'middle', class: 'pq' }, pq).textContent = '?';
+
   // labels under the queues
   const lab = (x, txt, cls) => svgEl('text', { class: cls, x, y: Q_Y + 10 * CELL_H + 30, 'text-anchor': 'middle' }, scene);
   lab(FAM_X + 80, '', 'qlab').textContent = C.labels.famous;
@@ -171,7 +181,7 @@ export function mount(app) {
     inFigs.push(n);
   }
   const brace = (txt, x, cls) => { const e = svgEl('text', { class: 'incount ' + cls, x, y: 366, 'text-anchor': 'middle' }, inside); e.textContent = txt; };
-  brace(`${nF} in VIP lanyards`, 190, 'f'); brace(`${nO} without`, 450, 'o');
+  brace(`${nF} existing IP`, 190, 'f'); brace(`${nO} original`, 450, 'o');
 
   // ---- step states ----
   const set = (step) => {
@@ -185,5 +195,7 @@ export function mount(app) {
   set(0);
   // Start with the queue empty for the first reveal, then let step 0 fade it in.
   [...famQ, ...orgQ].forEach((f) => { f.n.style.opacity = 0; });
-  start((i) => set(i));
+  // five cards, four visual states: the 'Right?' card is a pause with a question mark over the famous queue
+  const VIZ = [0, 0, 1, 2, 3];
+  start((i) => { set(VIZ[i] ?? 3); svg.dataset.pause = i === 1 ? '1' : '0'; });
 }

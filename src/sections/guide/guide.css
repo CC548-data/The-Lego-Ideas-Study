@@ -1,7 +1,12 @@
 .sec-guide.wrap{max-width:none;padding:0}
 .sec-guide .prose,.sec-guide .part{padding-inline:clamp(20px,4vw,56px)}
+/* copy hierarchy: a lead line, then supporting paragraphs */
+.sec-guide .prose{padding-top:12vh;padding-bottom:4vh;gap:.9em}
+.sec-guide .g-lead{font-family:var(--display);font-weight:var(--display-w);font-size:clamp(32px,4.4vw,64px);line-height:1.1;letter-spacing:var(--track);text-wrap:balance;max-width:16ch}
+.sec-guide .g-p{font-size:clamp(18px,1.6vw,21px);line-height:1.55;max-width:30em;color:var(--ink-2)}
+.sec-guide .g-p b{color:var(--ink)}
 .sec-guide .part{max-width:calc(980px + 2 * clamp(20px,4vw,56px));margin:0 auto}
-.sec-guide .machine-part{display:flex;flex-direction:column;gap:14px;padding-top:4vh;padding-bottom:10vh}
+.sec-guide .machine-part{display:flex;flex-direction:column;gap:14px;padding-top:2vh;padding-bottom:5vh}
 .sec-guide .scene-wrap{display:flex;flex-direction:column;gap:6px}
 .sec-guide .scene{width:100%;max-width:760px;height:auto;display:block;overflow:visible;margin:0 auto}
 .sec-guide .ground{fill:var(--plate);stroke:var(--rule);stroke-width:.8}
@@ -21,16 +26,18 @@
 @media (max-width:899px){.sec-guide .btn{font-size:16px;padding:12px 16px}}
 
 /* the trail head: a dark screen, called back as a stage at the end of the story */
-.sec-guide .trailhead{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;background:var(--ink);color:var(--page);
+.sec-guide .trailhead{min-height:min(74vh,640px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;padding-top:clamp(28px,7vh,72px);background:var(--ink);color:var(--page);
   background-image:radial-gradient(circle at 12px 12px,color-mix(in srgb,var(--page) 9%,transparent) 0 4.5px,transparent 5px);background-size:24px 24px}
 .sec-guide .trailhead[hidden]{display:none}
 .sec-guide .trailhead .party{display:flex;align-items:flex-end;gap:22px;margin-top:auto;padding:34px 46px 0;background:var(--page);border-radius:140px 140px 0 0}
 .sec-guide .trailhead .party span{display:block;line-height:0;transform:translateY(-60px);opacity:0;transition:transform .6s cubic-bezier(.3,1.6,.5,1),opacity .3s}
 .sec-guide .trailhead .party .pal{transition-delay:.18s}
 .sec-guide .trailhead.in .party span{transform:none;opacity:1}
-.sec-guide .trailhead .trail{align-self:stretch;height:22px;margin-bottom:10vh;background:var(--hi);border-top:3px solid var(--ink);
+.sec-guide .trailhead .trail{align-self:stretch;height:22px;margin-bottom:5vh;background:var(--hi);border-top:3px solid var(--ink);
   background-image:radial-gradient(circle at 11px 6px,color-mix(in srgb,var(--hi) 80%,#fff) 0 4px,transparent 4.5px);background-size:22px 22px;background-repeat:repeat-x}
 
+.sec-guide .trailhead .th-line{font-family:var(--display);font-weight:var(--display-w);letter-spacing:var(--track);font-size:clamp(26px,3.4vw,50px);line-height:1.15;text-align:center;text-wrap:balance;max-width:20ch;margin:0 auto 4vh;padding-inline:20px;color:var(--page);opacity:0;transform:translateY(14px);transition:opacity .6s .35s,transform .6s .35s}
+.sec-guide .trailhead.in .th-line{opacity:1;transform:none}
 @media (max-width:899px){.sec-guide .trailhead .party svg{transform:scale(.8);transform-origin:bottom center}.sec-guide .trailhead .party{padding:26px 22px 0;gap:8px}}
-@media (prefers-reduced-motion:reduce){.sec-guide .trailhead .party span{transition:none}}
+@media (prefers-reduced-motion:reduce){.sec-guide .trailhead .party span,.sec-guide .trailhead .th-line{transition:none}}
 body.on-start #journey{opacity:0!important;pointer-events:none}

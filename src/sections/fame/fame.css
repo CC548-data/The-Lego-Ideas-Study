@@ -1,3 +1,9 @@
+.sec-fame{--acc:var(--blue)}
+/* slow triggers: a full screen of scroll per card so each can be read before the next beat */
+.sec-fame .step{min-height:100vh}
+.sec-fame .fame-viz .pausemark{opacity:0;transition:opacity .4s}
+.sec-fame .fame-viz[data-pause="1"] .pausemark{opacity:1}
+.sec-fame .fame-viz .pq{font:var(--display-w) 26px var(--display);fill:var(--ink)}
 .sec-fame .fame-viz .q,.sec-fame .fame-viz .ifig{transition:transform .9s cubic-bezier(.5,0,.2,1),opacity .5s}
 .sec-fame .fame-viz .ifig{opacity:0;transform:translateY(8px)}
 .sec-fame .fame-viz .inside{opacity:0;pointer-events:none;transition:opacity .5s .5s}

@@ -1,6 +1,6 @@
 // Predict: "spot the winner". Two 10x10 grids of brick pairs (one idea that made it, one that didn't).
 // Gate 1: the magnifying glass sweeps and 92 of 100 pairs light green with a tick (AUC 0.922).
-// Gate 2: the lit count wobbles as each factor is added (AUCs 0.38 / 0.43 / 0.56 / 0.64) and never settles.
+// Gate 2: the sweep goes through the four factors once (AUCs 0.38 / 0.43 / 0.56 / 0.64) and stops on the last (64). No looping.
 // The companion flips a brick coin; its tally lands on about 50.
 import './predict.css';
 import d48 from '../../../data/stats_pack/beats_4_8_numbers.json';
@@ -81,6 +81,9 @@ function coinFlips() {
   return Array.from({ length: 100 }, (_, i) => i % 2 === 0);
 }
 
+// Key numbers in the copy get the highlighter stroke (wrapped here, the words stay in content/medium.js).
+const hl = (s) => s.replace(/(\d+ times out of 100|\d+ in 100|about \d+)/g, '<b>$1</b>').replace(/(worst was )(\d+)/, '$1<b>$2</b>');
+
 export function mount(app) {
   const M = d48.beat6.models;
   const g1 = Math.round(M.step1_speed.auc * 100);
@@ -91,17 +94,17 @@ export function mount(app) {
 
   const { sec, stage, legend, start } = makeScrolly(app, {
     id,
-    steps: [t(C.title, 'h2') + t(C.paras[0]), t(C.paras[1]), t(C.paras[2]), t(C.paras[3])],
+    steps: [t(C.title, 'h2') + t({ ...C.paras[0], text: hl(C.paras[0].text) }), ...C.paras.slice(1).map((p) => t({ ...p, text: hl(p.text) }))],
     legends: ['', '', C.small.text, C.small.text],
   });
   const box = document.createElement('div'); box.className = 'pd';
   box.innerHTML = `<div class="pd-panels">
-      <figure class="pd-panel" data-g="1"><figcaption><span class="kicker">${SC.g1}</span><span class="cnt" aria-hidden="true"><b>0</b></span></figcaption><div class="host"></div></figure>
-      <figure class="pd-panel" data-g="2"><figcaption><span class="kicker">${SC.g2}</span><span class="cnt" aria-hidden="true"><b>0</b></span></figcaption><div class="host"></div></figure>
+      <figure class="pd-panel" data-g="1"><figcaption><span class="viz-title">${SC.g1}: which one made it?</span><span class="cnt" aria-hidden="true"><b>0</b></span></figcaption><div class="host"></div></figure>
+      <figure class="pd-panel" data-g="2"><figcaption><span class="viz-title">${SC.g2}: adding one factor at a time</span><span class="cnt" aria-hidden="true"><b>0</b></span></figcaption><div class="host"></div></figure>
     </div>
     <div class="pd-tags" role="group" aria-label="${SC.g2}">${FL.map((f, i) => `<button type="button" class="tag" data-i="${i}" tabindex="-1" aria-hidden="true">${f.label}</button>`).join('')}</div>
     <p class="pd-read" aria-live="polite"></p>
-    <div class="pd-coin"><span class="comp"></span><span class="coin" aria-hidden="true"><i></i></span><span class="tally" aria-hidden="true"><b>0</b></span></div>`;
+    <div class="pd-coin"><span class="viz-title">Coin flip: heads in 100 flips</span><span class="comp"></span><span class="coin" aria-hidden="true"><i></i></span><span class="tally" aria-hidden="true"><b>0</b></span></div>`;
   stage.insertBefore(box, stage.firstChild);
 
   const P1 = panel(box.querySelector('[data-g="1"] .host'), SC.g1, 11);
@@ -122,8 +125,8 @@ export function mount(app) {
   showComp(window.__guide);
   document.addEventListener('guide', (e) => showComp(e.detail && e.detail.name));
 
-  // ---- Gate 2 wobble ----
-  let shown = 0, curF = -1, wob = 0, hold = 0, active = -1, wr = rng(5);
+  // ---- Gate 2 sweep: through the four factors once, then it stops on the last ----
+  let shown = 0, curF = -1, seq = 0, seqRunning = false, seqDone = false, wantCoin = false, active = -1;
   const showFactor = (i, dur) => {
     curF = i;
     tags.forEach((b, k) => b.classList.toggle('cur', k === i));
@@ -131,16 +134,13 @@ export function mount(app) {
     P2.sweep(FL[i].score, dur);
   };
   const revealTag = (i) => { const b = tags[i]; b.classList.add('on'); b.removeAttribute('aria-hidden'); b.tabIndex = 0; };
-  const stopWobble = () => { clearTimeout(wob); wob = 0; };
-  function wobbleTick() {
-    if (active !== 2) return;
-    if (shown < FL.length) { revealTag(shown); showFactor(shown, 1100); shown++; wob = setTimeout(wobbleTick, 1700); return; }
-    if (performance.now() < hold) { wob = setTimeout(wobbleTick, 600); return; }
-    let n; do { n = Math.floor(wr() * FL.length); } while (n === curF);
-    showFactor(n, 1000);
-    wob = setTimeout(wobbleTick, 1900);
+  function seqTick() {
+    if (shown < FL.length) { revealTag(shown); showFactor(shown, 1300); shown++; seq = setTimeout(seqTick, 2000); return; }
+    seqRunning = false; seqDone = true;                       // stopped on the last factor (64)
+    if (wantCoin) { wantCoin = false; coinGo(); }
   }
-  tags.forEach((b, i) => b.addEventListener('click', () => { hold = performance.now() + 6000; showFactor(i, 700); }));
+  const startSeq = () => { if (seqRunning || seqDone) return; seqRunning = true; seq = setTimeout(seqTick, 500); };
+  tags.forEach((b, i) => b.addEventListener('click', () => { if (seqRunning) return; showFactor(i, 700); }));
 
   // ---- coin ----
   let coinRun = 0;
@@ -158,23 +158,20 @@ export function mount(app) {
     }, 45);
   }
 
-  // The grids and tags settle in one of four states, one per step.
+  // One thing moves at a time, once: step 1 sweeps Gate 1, step 2 runs Gate 2 through its factors, step 3 flips the coin.
+  let gate1Done = false, coinDone = false;
   function apply(i) {
     active = i;
-    stopWobble();
     if (reduced()) {
       P1.paint(i >= 1 ? g1 : 0);
       FL.forEach((_, k) => { if (i >= 2) revealTag(k); });
       if (i >= 2) { showFactor(FL.length - 1, 0); shown = FL.length; } else { P2.paint(0); read.textContent = ''; }
-      if (i >= 3) { tallyEl.textContent = flips.filter(Boolean).length; } else tallyEl.textContent = 0;
+      tallyEl.textContent = i >= 3 ? flips.filter(Boolean).length : 0;
       return;
     }
-    if (i === 0) { P1.clear(); P2.clear(); shown = 0; curF = -1; tags.forEach((b) => { b.classList.remove('on', 'cur'); b.setAttribute('aria-hidden', 'true'); b.tabIndex = -1; }); read.textContent = ''; coinReset(); return; }
-    if (i === 1) { P2.clear(); shown = 0; curF = -1; tags.forEach((b) => { b.classList.remove('on', 'cur'); b.setAttribute('aria-hidden', 'true'); b.tabIndex = -1; }); read.textContent = ''; coinReset(); if (P1.count !== g1) P1.sweep(g1, 2300); return; }
-    if (P1.count !== g1) P1.paint(g1);
-    if (i === 2) { coinReset(); wob = setTimeout(wobbleTick, 300); return; }
-    if (i >= 3) { FL.forEach((_, k) => revealTag(k)); shown = FL.length; if (!tallyEl.textContent || tallyEl.textContent === '0') coinGo(); }
+    if (i >= 1 && !gate1Done) { gate1Done = true; P1.sweep(g1, 2300); }
+    if (i >= 2) startSeq();
+    if (i >= 3 && !coinDone) { coinDone = true; if (seqDone) coinGo(); else wantCoin = true; }
   }
   start((i) => apply(i));
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stopWobble(); else if (active === 2) wob = setTimeout(wobbleTick, 300); });
 }

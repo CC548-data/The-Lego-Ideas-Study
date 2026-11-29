@@ -5,22 +5,29 @@
   background-image:radial-gradient(circle at 12px 12px,color-mix(in srgb,var(--green) 22%,transparent) 0 5px,transparent 5.5px);background-size:24px 24px}
 .pace-world{display:flex;width:300%;height:100%;will-change:transform}
 .pace-screen{flex:0 0 33.3333%;width:33.3333%;height:100%;min-width:0}
-.ps-in{height:100%;max-width:var(--maxw);margin:0 auto;padding:clamp(20px,3.4vh,40px) clamp(20px,4vw,56px) 124px;display:flex;flex-direction:column;gap:clamp(8px,1.6vh,18px)}
-.ps-head{display:flex;flex-direction:column;gap:8px;flex:none}
-.ps-head .kicker{color:var(--green);filter:brightness(.8)}
-.ps-title{font-size:clamp(30px,4.2vw,60px);text-wrap:balance;max-width:16ch}
-.ps-lead{font-size:clamp(16px,1.5vw,20px);color:var(--ink-2);max-width:38em}
-.ps-big{font-family:var(--display);font-weight:var(--display-w);letter-spacing:var(--track);font-size:clamp(20px,2.3vw,32px);line-height:1.18;max-width:30em;text-wrap:balance}
-.ps-head.two{display:grid;grid-template-columns:1.25fr 1fr;gap:12px 36px;align-items:end}
-.ps-head.two .ps-lead{color:var(--ink);font-weight:600}
-.pace-viz{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
-.pace-svg{width:100%;height:100%;display:block;overflow:visible}
+/* every screen: the copy and the visual are one group, centred on the same line */
+.ps-in{height:100%;max-width:var(--maxw);margin:0 auto;padding:28px clamp(20px,4vw,56px) 124px;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2vh,22px)}
+.ps-in.grid{flex-direction:row;align-items:center;gap:clamp(24px,3vw,48px)}
+.ps-in.grid .ps-copy{flex:0 0 38%;max-width:38%}
+.ps-in.grid .ps-slot{flex:1;min-width:0}
+.ps-copy{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ps-copy.two{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;align-items:start}
+.ps-title{max-width:14ch}
+.ps-lead{font-size:clamp(17px,1.45vw,21px);color:var(--ink-2);max-width:26em}
+.ps-big{font-family:var(--display);font-weight:var(--display-w);letter-spacing:var(--track);font-size:clamp(20px,2.1vw,30px);line-height:1.2;max-width:26em;text-wrap:balance;margin:0}
+.pace b{font-weight:700;color:var(--ink);background:linear-gradient(transparent 60%,color-mix(in srgb,var(--green) 45%,transparent) 0);padding:0 .08em}
+.ps-big.beat{transition:opacity .5s}
+.ps-big.beat.dim{opacity:.28}
+.ps-slot .viz-title{margin-bottom:6px}
+.pace-viz{display:block;position:relative}
+.pace-svg{display:block;overflow:visible;position:absolute;inset:0;width:100%;height:100%}
 .pace-svg text{fill:var(--ink);font-family:var(--body)}
 .pace-svg .lab{font-weight:600;fill:var(--ink-2)}
 .pace-svg .lab.strong{fill:var(--ink)}
 .pace-svg .big{font-family:var(--display);font-weight:var(--display-w);font-variant-numeric:tabular-nums;fill:var(--ink)}
 .pace-svg .flag-t{font-weight:600;fill:var(--ink)}
-.pace-svg .lane{fill:var(--lane);stroke:color-mix(in srgb,var(--green) 55%,var(--page));stroke-width:1}
+/* the one track style */
+.pace-svg .lane{fill:var(--lane);stroke:color-mix(in srgb,var(--green) 55%,var(--page));stroke-width:1.2}
 .pace-svg .sep{stroke:color-mix(in srgb,var(--page) 70%,transparent);stroke-width:1;stroke-dasharray:5 6}
 .pace-svg .mark{stroke:var(--ink);stroke-width:2.2;stroke-dasharray:7 5}
 .pace-svg .rn{transition:transform .9s cubic-bezier(.4,.05,.25,1)}
@@ -29,26 +36,29 @@
 .pace-svg .rn.raw{transition:none}
 .pace-svg.instant .rn,.pace-svg.instant .medal{transition:none!important}
 .pace-svg .pctv,.pace-svg .ghosts,.pace-svg .ghost-lab{transition:opacity .6s .5s}
-.pace-svg:not(.go) .pctv,.pace-svg:not(.go) .ghosts{opacity:0}
+.pace-svg:not(.go0) .pctv[data-heat="0"],.pace-svg:not(.go0) .ghosts{opacity:0}
+.pace-svg:not(.go1) .pctv[data-heat="1"]{opacity:0}
 .pace-svg.instant .pctv,.pace-svg.instant .ghosts{transition:none}
-.pace-svg .pfw{fill:none;stroke:var(--ink);stroke-width:1.6}
-.pace-svg .pfc{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
-.pace-svg .chk{fill:repeating-conic-gradient(var(--ink) 0 25%,var(--page) 0 50%);fill:var(--ink);opacity:.18}
-.pace-svg .flash{fill:#fff;opacity:0;pointer-events:none;transition:opacity .45s}
-.pace-svg .flash.pop{opacity:.95;transition:none}
 .pace-svg .medal{opacity:0;transition:transform 1s cubic-bezier(.3,.7,.3,1),opacity .3s}
 .pace-svg .medal.on{opacity:1}
 
-/* guess panel */
-.guess{flex:none;display:grid;grid-template-columns:1fr auto;gap:14px 28px;align-items:end;background:color-mix(in srgb,var(--page) 92%,transparent);border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:14px 18px}
-.gq{font-weight:600;font-size:clamp(15px,1.4vw,18px);line-height:1.3}
-.g-row{display:flex;align-items:center;gap:18px;margin-top:10px;flex-wrap:wrap}
-.g-out{font-family:var(--display);font-weight:var(--display-w);font-size:clamp(18px,1.8vw,24px);min-width:11.5em}
-.guess input[type=range]{-webkit-appearance:none;appearance:none;flex:1 1 220px;max-width:420px;height:30px;background:transparent;cursor:pointer;margin:0}
+/* guess panel: question, a three-stop slider, the choice, Lock in / Skip */
+.guess{display:flex;flex-direction:column;gap:12px;background:color-mix(in srgb,var(--page) 92%,transparent);border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:16px 18px;max-width:30em}
+.gq{font-weight:600;font-size:clamp(16px,1.35vw,19px);line-height:1.3}
+.g-slider{display:flex;flex-direction:column;gap:2px}
+.guess input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;cursor:pointer;margin:0}
 .guess input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:3px;border:1.5px solid var(--ink);background:linear-gradient(var(--green),var(--green)) 0/var(--p,50%) 100% no-repeat,var(--plate)}
-.guess input[type=range]::-moz-range-track{height:12px;border-radius:3px;border:1.5px solid var(--ink);background:linear-gradient(var(--green),var(--green)) 0/var(--p,50%) 100% no-repeat,var(--plate)}
+.guess input[type=range]::-moz-range-track{height:12px;border-radius:3px;border:1.5px solid var(--ink);background:var(--plate)}
+.guess input[type=range]::-moz-range-progress{height:12px;background:var(--green)}
 .guess input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:4px;background:var(--yellow);border:1.5px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
 .guess input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:4px;background:var(--yellow);border:1.5px solid var(--ink)}
+.g-stops{display:grid;grid-template-columns:1fr 1fr 1fr}
+.g-stops button{background:none;border:0;padding:4px 2px;font:600 15px/1.2 var(--body);color:var(--ink-2);cursor:pointer}
+.g-stops button:nth-child(1){text-align:left}.g-stops button:nth-child(2){text-align:center}.g-stops button:nth-child(3){text-align:right}
+.g-stops button.on{color:var(--ink)}
+.g-stops button.on::after{content:'';display:block;height:3px;border-radius:2px;background:var(--green);margin-top:3px}
+.g-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.g-out{font-family:var(--display);font-weight:var(--display-w);font-size:clamp(20px,1.8vw,26px);min-width:6em}
 .g-btns{display:flex;align-items:center;gap:18px}
 .pace .btn{background:var(--ink);color:var(--page);border:0;border-radius:4px;padding:11px 20px;font:600 16px/1 var(--body);cursor:pointer;box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 50%,#000)}
 .pace .btn:active{transform:translateY(2px);box-shadow:0 1px 0 #000}
@@ -56,37 +66,38 @@
 .pace.locked .btn.lock{background:var(--green);color:#fff}
 .pace button:focus-visible,.pace input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
-/* progress dots */
-.pace-dots{position:absolute;left:50%;bottom:66px;transform:translateX(-50%);display:flex;gap:8px;z-index:3;background:color-mix(in srgb,var(--page) 90%,transparent);border:1.5px solid var(--ink);border-radius:99px;padding:4px 6px}
-.pace-dots button{display:flex;align-items:center;gap:7px;background:none;border:0;border-radius:99px;padding:5px 10px;cursor:pointer;font:600 12.5px/1 var(--body);color:var(--ink-2)}
+/* progress: a little stretch of the same track that fills in as the race extends */
+.pace-dots{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);display:flex;gap:clamp(10px,3vw,46px);z-index:3;background:color-mix(in srgb,var(--page) 90%,transparent);border:1.5px solid var(--ink);border-radius:99px;padding:4px 10px;overflow:hidden}
+.pace-dots .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:color-mix(in srgb,var(--green) 28%,transparent);pointer-events:none}
+.pace-dots button{position:relative;display:flex;align-items:center;gap:7px;background:none;border:0;border-radius:99px;padding:5px 10px;cursor:pointer;font:600 12.5px/1 var(--body);color:var(--ink-2)}
 .pace-dots button i{width:12px;height:12px;border-radius:3px;border:1.5px solid var(--ink);background:var(--plate);flex:none}
 .pace-dots button.on{color:var(--ink)}
 .pace-dots button.on i{background:var(--green)}
 
 @media (max-width:899px){
-  .ps-in{padding:14px 16px 112px;gap:6px}
+  .ps-in,.ps-in.grid{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:16px 16px 70px;gap:8px}
+  .ps-in.grid .ps-copy{flex:none;max-width:none}
+  .ps-copy{gap:8px}
   .ps-title{font-size:28px;max-width:none}
-  .ps-lead{font-size:14.5px;line-height:1.35}
+  .hunch-q.ps-title{font-size:28px}
+  .ps-lead{display:none}
   .ps-big{font-size:19px}
-  .ps-head.two{grid-template-columns:1fr;gap:6px}
-  .ps-head.two .ps-lead{font-size:14.5px}
-  .ps-head{gap:5px}
-  .guess{grid-template-columns:1fr;padding:10px 12px;gap:8px;box-shadow:3px 3px 0 var(--ink)}
+  .ps-copy.two{grid-template-columns:1fr;gap:6px}
+  .guess{padding:10px 12px;gap:6px;box-shadow:3px 3px 0 var(--ink)}
   .gq{font-size:14px}
-  .g-row{margin-top:4px;gap:10px}
+  .g-stops button{font-size:13px}
   .g-out{font-size:17px;min-width:0}
-  .g-btns{justify-content:space-between}
   .pace-dots button span{display:none}
   .pace-dots button{padding:6px 9px}
   .pace-dots{bottom:62px}
+  .ps-in{padding-top:14px}
+  .ps-slot .viz-title{font-size:14px}
 }
-@media (max-height:640px) and (min-width:900px){ .ps-title{font-size:34px} .ps-lead{display:none} }
+@media (max-height:640px) and (min-width:900px){ .ps-lead{display:none} }
 
 /* reduced motion: no pin, no pan, three still frames stacked */
 .pace.still .pace-pin{position:static;height:auto;overflow:visible}
 .pace.still .pace-world{display:block;width:auto;transform:none!important}
 .pace.still .pace-screen{width:auto;height:auto;border-bottom:1.5px dashed color-mix(in srgb,var(--green) 50%,var(--page))}
 .pace.still .ps-in{height:auto;padding-top:48px;padding-bottom:48px}
-.pace.still .pace-viz{flex:none;display:block}
-.pace.still .pace-svg{height:auto;max-width:1000px;margin:0 auto}
 .pace.still .pace-dots{display:none}

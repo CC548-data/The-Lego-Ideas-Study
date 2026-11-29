@@ -1,7 +1,5 @@
 /* Hunch 4: yellow accent, the balance scale. */
-.sec-staffpick{--s3:var(--yellow);--s4:var(--ink-3);--hi:var(--yellow)}
-.sec-staffpick .kicker{display:flex;align-items:center;gap:8px}
-.sec-staffpick .kicker::before{content:'';width:12px;height:12px;border-radius:3px;background:var(--yellow);border:1.2px solid var(--ink)}
+.sec-staffpick{--s3:var(--yellow);--s4:var(--ink-3);--hi:var(--yellow);--acc:var(--yellow)}
 .sec-staffpick svg.viz{max-height:calc(100vh - 70px);margin:0 auto}
 .sec-staffpick .view{transition:opacity .5s}
 .sec-staffpick .scale{transition:opacity .4s}
@@ -26,9 +24,6 @@
 .sec-staffpick .bracket{opacity:0;transition:opacity .6s .6s;transform-box:fill-box;transform-origin:center}
 .sec-staffpick .bracket.on{opacity:1;animation:sp-wobble 3.2s ease-in-out infinite alternate}
 @keyframes sp-wobble{from{transform:rotate(-.9deg) translateY(-1px)}to{transform:rotate(.9deg) translateY(1.5px)}}
-/* perks appear with a little pop */
-.sec-staffpick .perk{opacity:0;transform:translateY(-14px) scale(.8);transform-box:fill-box;transform-origin:center;transition:opacity .35s,transform .55s cubic-bezier(.3,1.6,.5,1)}
-.sec-staffpick .perk.on{opacity:1;transform:none}
 .sec-staffpick .tappable{cursor:pointer;outline:none}
 .sec-staffpick .tappable:focus-visible .rhit{stroke:var(--ink);stroke-width:2.2;stroke-dasharray:4 3}
 .sec-staffpick .pulse{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:3 3;animation:sp-pulse 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
@@ -50,4 +45,55 @@
   .sec-staffpick .tlab{font-size:10.5px}
   .sec-staffpick .orv{font-size:20px}
 }
-@media (prefers-reduced-motion:reduce){.sec-staffpick .bracket.on,.sec-staffpick .pulse{animation:none}.sec-staffpick .perk{transition:none}}
+@media (prefers-reduced-motion:reduce){.sec-staffpick .bracket.on,.sec-staffpick .pulse{animation:none}}
+
+/* ---- scrapbook: marker circles and hand-written notes ---- */
+.sec-staffpick .viz-title{text-align:center;margin:0 0 6px}
+.sec-staffpick .sp-vis{display:grid;width:100%}
+.sec-staffpick .sp-vis>svg{grid-area:1/1;align-self:center;justify-self:center;transition:opacity .5s}
+.sec-staffpick .sp-vis>svg.off{opacity:0;pointer-events:none}
+.sec-staffpick svg.viz{max-height:calc(100vh - 150px)}
+.sec-staffpick svg.scrap text{font-family:var(--body)}
+.sec-staffpick .sp-chip{font:600 14px var(--body);fill:var(--ink)!important}
+.sec-staffpick .sp-tag{font:700 10.5px var(--body);letter-spacing:.08em;fill:var(--ink)!important}
+.sec-staffpick .sp-title{font:var(--display-w) 22px var(--display);fill:var(--ink)!important}
+.sec-staffpick .sp-title.big{font-size:24px}
+.sec-staffpick .sp-meta{font:600 13px var(--body);fill:var(--ink-2)!important}
+/* scenes of the mock-up */
+.sec-staffpick .sc{transition:opacity .45s,transform .8s cubic-bezier(.5,0,.2,1);transform-box:view-box}
+.sec-staffpick .sp-user{font:600 14px var(--body);fill:var(--ink)!important}
+.sec-staffpick .sp-ct{font:600 13px var(--body);fill:var(--ink-2)!important}
+.sec-staffpick .sp-tabtxt{font:800 11px var(--body);letter-spacing:.08em;fill:var(--ink)!important}
+.sec-staffpick .sp-rib{font:800 8.6px var(--body);letter-spacing:.13em;fill:#fff!important}
+.sec-staffpick .sp-fh{font:var(--display-w) 19px var(--display);fill:var(--ink)!important}
+.sec-staffpick .sp-fhd{font:600 14px var(--body);fill:var(--ink)!important}
+.sec-staffpick .sp-fopt{font:500 13px var(--body);fill:var(--ink)!important}
+.sec-staffpick .sp-pill{font:600 13px var(--body);fill:var(--ink)!important}
+.sec-staffpick .sp-pill.on{fill:#fff!important}
+.sec-staffpick .mk-text{font-family:var(--hand)!important;font-weight:600;font-size:25px;fill:var(--ink)!important}
+.sec-staffpick .mk-loop{opacity:.92;transition:opacity .5s,stroke-dashoffset .8s}
+.sec-staffpick .mk .mk-note{opacity:0;transition:opacity .45s,transform .45s cubic-bezier(.3,1.5,.5,1)}
+.sec-staffpick .mk.cur .mk-note{opacity:1}
+.sec-staffpick .mk.done .mk-note{opacity:0}
+.sec-staffpick .mk.done .mk-loop{opacity:.4}
+.sec-staffpick .axlab{font:600 13px var(--body);fill:var(--ink-2)!important}
+/* the perk phrase in the copy lights up as its perk is circled */
+.sec-staffpick .step b.perk-b{background:none;transition:background .4s}
+.sec-staffpick .step b.perk-b.on{background:linear-gradient(transparent 55%,color-mix(in srgb,var(--yellow) 85%,transparent) 0);box-shadow:0 0 0 2px color-mix(in srgb,var(--yellow) 30%,transparent)}
+/* the two tall cards: the paragraph stays pinned while the visual changes under it */
+@media (min-width:900px){
+  .sec-staffpick .step.perks{min-height:250vh;justify-content:flex-start}
+  .sec-staffpick .step.tall{min-height:200vh;justify-content:flex-start}
+  .sec-staffpick .step.perks>.card>p,.sec-staffpick .step.tall>.card>p{position:sticky;top:36vh}
+}
+@media (max-width:899px){
+  .sec-staffpick .step.perks{min-height:250svh}
+  .sec-staffpick .step.tall{min-height:190svh}
+  .sec-staffpick .step.perks>.card,.sec-staffpick .step.tall>.card{position:sticky;bottom:58px;margin-top:auto}
+  .sec-staffpick .mk-text{font-size:25px}
+}
+@media (max-width:899px){ .sec-staffpick svg.viz{max-height:calc(54svh - 40px)} }
+.sec-staffpick .sp-title.sm{font-size:20px}
+.sec-staffpick .ctitle{font:var(--display-w) 17px var(--display);fill:var(--ink)!important}
+@media (max-width:899px){.sec-staffpick .ctitle{font-size:14px}}
+.sec-staffpick .viz-legend{text-align:center}

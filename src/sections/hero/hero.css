@@ -1,0 +1,17 @@
+.sec-hero.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;column-gap:clamp(20px,4vw,64px);padding-top:60px}
+.sec-hero .hero-copy{display:flex;flex-direction:column;gap:22px}
+.sec-hero.hero h1{font-size:clamp(44px,6.4vw,104px);max-width:11ch}
+.hero-art{width:100%;max-width:640px;justify-self:end}
+.hero-svg{width:100%;height:auto;display:block;overflow:visible;max-height:calc(100vh - 100px)}
+.hero-set{animation:hset .6s var(--d,0ms) both cubic-bezier(.3,1.5,.5,1);transform-box:fill-box;transform-origin:50% 100%}
+@keyframes hset{from{opacity:0;transform:translateY(-26px) scale(.9)}to{opacity:1;transform:none}}
+.hero-gap{animation:hgap 2.4s ease-in-out infinite}
+@keyframes hgap{0%,100%{opacity:.55}50%{opacity:1}}
+.hero-q{font-family:var(--hand);font-weight:600;font-size:64px;fill:var(--ink-3)!important}
+.hero-det{animation:hdet .8s .9s both cubic-bezier(.3,1.4,.5,1)}
+@keyframes hdet{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+@media (max-width:899px){
+  .sec-hero.hero{grid-template-columns:1fr;row-gap:24px;padding-top:70px}
+  .hero-art{max-width:420px;justify-self:center}
+}
+@media (prefers-reduced-motion:reduce){.hero-set,.hero-det,.hero-gap{animation:none}}

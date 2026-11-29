@@ -1,10 +1,10 @@
-.sec-scorecard{padding-top:12vh;padding-bottom:12vh;display:flex;flex-direction:column;gap:clamp(28px,4vw,48px)}
+.sec-scorecard{--acc:var(--yellow);padding-top:12vh;padding-bottom:12vh;display:flex;flex-direction:column;gap:clamp(28px,4vw,48px)}
 .sec-scorecard h2{font-size:clamp(30px,3.8vw,56px);text-wrap:balance;max-width:18em}
 .sc-grid{display:grid;gap:14px;max-width:1040px}
 .sc-head,.sc-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr) 22px;gap:14px;align-items:center}
 .sc-head{padding:0 19.5px 0 29.5px;font:600 13px/1.2 var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2)}
 .sc-head span:first-child{grid-column:1}
-.sc-row{position:relative;text-decoration:none;color:var(--ink);background:var(--page);border:1.5px solid var(--ink);border-left:12px solid var(--acc);padding:16px 18px 16px 16px;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s;cursor:pointer}
+.sc-row{position:relative;text-align:left;font:inherit;width:100%;text-decoration:none;color:var(--ink);background:var(--page);border:1.5px solid var(--ink);border-left:12px solid var(--acc);padding:16px 18px 16px 16px;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s;cursor:pointer}
 .sc-row:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
 .sc-row:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
 .sc-row:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 7px var(--yellow),4px 4px 0 var(--ink)}
@@ -26,3 +26,36 @@
   .sc-row .pill::before{content:attr(data-g);font:600 10px/1.2 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
 }
 @media (prefers-reduced-motion:reduce){.sc-row,.sc-row .go{transition:none}}
+
+.sc-row.sel{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);background:color-mix(in srgb,var(--acc) 14%,var(--page))}
+/* drawer: slides in from the right; bottom sheet on phones */
+body.sc-lock{overflow:hidden}
+.sc-scrim{position:fixed;inset:0;z-index:60;background:rgba(31,31,31,.42);opacity:0;transition:opacity .3s}
+.sc-scrim.open{opacity:1}
+.sc-drawer{position:fixed;z-index:61;top:0;right:0;bottom:0;width:min(480px,92vw);background:var(--page);border-left:2px solid var(--ink);box-shadow:-8px 0 0 var(--acc);padding:clamp(28px,6vh,56px) clamp(22px,3vw,36px) 32px;overflow:auto;transform:translateX(105%);transition:transform .32s cubic-bezier(.2,.8,.25,1);outline:none}
+.sc-drawer.open{transform:none}
+.sc-drawer[hidden],.sc-scrim[hidden]{display:none}
+.sc-close{position:absolute;top:14px;right:14px;width:44px;height:44px;display:grid;place-items:center;background:var(--page);border:1.5px solid var(--ink);border-radius:6px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;padding:0}
+.sc-close svg{width:18px;height:18px}
+.sc-close:hover{background:var(--plate)}
+.sc-close:focus-visible,.sc-row:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sc-body{display:flex;flex-direction:column;gap:22px;padding-top:30px}
+.sc-body .hunch-q{font-size:clamp(28px,2.6vw,38px);border-left:8px solid var(--acc);padding-left:14px}
+.sc-verdicts{display:grid;gap:12px}
+.sc-verdicts .vd{display:flex;flex-direction:column;gap:6px;border:1.5px solid var(--ink);background:var(--plate);padding:12px 14px;box-shadow:3px 3px 0 var(--ink)}
+.sc-verdicts .kicker{font-size:12px}
+.sc-verdicts .pill{display:flex;align-items:center;gap:12px}
+.sc-verdicts .pill svg{width:44px;height:44px;flex:none}
+.sc-verdicts .pill b{font-family:var(--display);font-weight:var(--display-w);font-size:22px;line-height:1.12}
+.sc-sum{font-size:19px;line-height:1.55}
+@media (max-width:899px){
+  .sc-drawer{top:auto;left:0;right:0;bottom:0;width:auto;max-height:82svh;border-left:0;border-top:2px solid var(--ink);border-radius:16px 16px 0 0;box-shadow:0 -6px 0 var(--acc);transform:translateY(105%);padding:26px 18px 28px}
+  .sc-drawer.open{transform:none}
+  .sc-drawer::before{content:'';position:absolute;left:50%;top:10px;width:46px;height:5px;margin-left:-23px;border-radius:3px;background:var(--ink-3)}
+  .sc-body{padding-top:34px;gap:16px}
+  .sc-close{top:12px;right:12px;width:40px;height:40px}
+  .sc-body .hunch-q{font-size:27px}
+  .sc-sum{font-size:16.5px}
+  .sc-verdicts .pill::before{content:none}
+}
+@media (prefers-reduced-motion:reduce){.sc-drawer,.sc-scrim{transition:none}}

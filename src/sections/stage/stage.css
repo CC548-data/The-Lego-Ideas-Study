@@ -1,4 +1,6 @@
 .sec-stage{height:calc(100vh + 220vh);background:var(--ink);color:var(--page)}
+/* clear space before the stage, so the marquee does not peek in under the LEGOtron above */
+#app > .sec-stage{margin-top:clamp(160px,32vh,340px)}
 .sec-stage .rig{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding-top:clamp(18px,4vh,44px);
   background-image:radial-gradient(circle at 12px 12px,color-mix(in srgb,var(--page) 9%,transparent) 0 4.5px,transparent 5px);background-size:24px 24px}
 .sec-stage .rig>*{position:relative;z-index:1}
@@ -21,28 +23,33 @@
 .sec-stage .lines{flex:1;display:grid;place-items:center;width:min(30em,calc(100% - 48px));min-height:0}
 .sec-stage .line{grid-area:1/1;font-family:var(--display);font-weight:var(--display-w);font-size:clamp(23px,3.1vw,42px);line-height:1.18;letter-spacing:var(--track);text-align:center;text-wrap:balance;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s;pointer-events:none}
 .sec-stage .line.on{opacity:1;transform:none}
-/* props, hidden until the light widens */
-.sec-stage .props{position:relative;margin-top:44px;display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,2.4vw,34px);width:min(960px,100%);padding:0 12px;margin-bottom:12px;line-height:0}
-.sec-stage .props::before{content:'';position:absolute;z-index:0;left:50%;top:50%;width:calc(100% + 80px);height:calc(100% + 70px);transform:translate(-50%,-50%) scaleX(.2);opacity:0;border-radius:50%;
-  background:radial-gradient(ellipse,var(--page) 0 64%,transparent 74%);transition:transform 1.4s ease,opacity 1s}
-.sec-stage .rig.wide .props::before{transform:translate(-50%,-50%) scaleX(1);opacity:.95}
-.sec-stage .props span{position:relative;z-index:1;display:block;opacity:0;transform:translateY(16px) scale(.9);transform-origin:bottom center;transition:opacity .6s,transform .6s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(var(--k,0)*.12s + .5s)}
-.sec-stage .props span:nth-child(2){--k:1}.sec-stage .props span:nth-child(3){--k:2}.sec-stage .props span:nth-child(4){--k:3}.sec-stage .props span:nth-child(5){--k:4}
-.sec-stage .rig.wide .props span{opacity:1;transform:none}
-/* the pair, in the same poses as the trail head */
-.sec-stage .party{display:flex;align-items:flex-end;gap:22px;padding:34px 46px 0;background:var(--page);border-radius:140px 140px 0 0;margin-top:auto}
+/* the cast: a white dome that widens on the last line to hold the pair, the five props and eight little people */
+.sec-stage .cast{display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,1.1vw,16px);width:min(330px,94vw);margin-top:auto;padding:34px 0 0;background:var(--page);border-radius:50% 50% 0 0 / 100% 100% 0 0;overflow:hidden;transition:width 1.3s cubic-bezier(.5,0,.2,1)}
+.sec-stage .rig.wide .cast{width:min(1240px,96vw)}
+.sec-stage .party{display:flex;align-items:flex-end;gap:22px;flex:none;margin:0 clamp(4px,1vw,14px)}
 .sec-stage .party span{display:block;line-height:0}
+.sec-stage .walk{flex:none;display:block;line-height:0;opacity:0}
+.sec-stage .walk svg{display:block}
+.sec-stage .rig.wide .walk{animation:stg-walk .95s linear calc(1.4s + var(--k)*.95s) both}
+.sec-stage .rig.wide .walk svg{animation:stg-wob .24s ease-in-out calc(1.4s + var(--k)*.95s) 4 alternate}
+.sec-stage .rig.wide .walk.ppl{animation:stg-hop .5s cubic-bezier(.3,1.6,.5,1) calc(1.4s + 4.8s + (var(--k) - 5)*.2s) both}
+.sec-stage .rig.wide .walk.ppl svg{animation:none}
+@keyframes stg-walk{0%{opacity:0;transform:translateX(calc(var(--dir)*520px))}10%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes stg-wob{from{transform:rotate(-4deg) translateY(0)}to{transform:rotate(4deg) translateY(-4px)}}
+@keyframes stg-hop{0%{opacity:0;transform:translateY(-40px)}30%{opacity:1}100%{opacity:1;transform:none}}
 /* brick footlights along the front edge */
 .sec-stage .footlights{align-self:stretch;display:flex;justify-content:space-around;align-items:flex-end;height:30px;padding:0 8px;background:var(--hi);border-top:3px solid var(--ink)}
 .sec-stage .footlights i{display:block;width:clamp(12px,2.4vw,26px);height:14px;margin-bottom:-1px;border-radius:50% 50% 0 0;background:var(--ink-3);border:2px solid var(--ink);border-bottom:0;margin-top:auto;transform:translateY(-3px)}
 .sec-stage .rig.lit .footlights i{animation:stg-bulb .9s steps(1,end) forwards;animation-delay:calc(var(--i)*60ms)}
 @keyframes stg-bulb{0%{background:var(--ink-3)}12%{background:var(--page);box-shadow:0 0 14px var(--hi)}24%{background:var(--ink-3);box-shadow:none}40%,100%{background:var(--page);box-shadow:0 0 14px 2px var(--hi)}}
 @media (max-width:899px){
-  .sec-stage .party svg{transform:scale(.8);transform-origin:bottom center}
-  .sec-stage .party{padding:26px 22px 0;gap:8px}
-  .sec-stage .props svg{max-width:100%;height:auto}
-  .sec-stage .props span{flex:1 1 0;min-width:0}
-  .sec-stage .props svg{width:100%;max-height:60px}
+  .sec-stage .party svg{transform:scale(.7);transform-origin:bottom center;margin:0 -10px -0px}
+  .sec-stage .party{gap:0}
+  .sec-stage .cast{flex-wrap:wrap;gap:6px 8px;padding:18px 10px 0;border-radius:50% 50% 0 0 / 60px 60px 0 0;align-content:flex-end}
+  .sec-stage .rig.wide .cast{width:100%}
+  .sec-stage .walk svg{height:34px;width:auto}
+  .sec-stage .walk:not(.ppl) svg{height:42px}
+  .sec-stage .party{order:-1;flex-basis:100%;justify-content:center;margin:0}
   .sec-stage .beam{width:90%}
 }
 /* reduced motion: no scrolling stage; everything is shown */
@@ -50,9 +57,17 @@
 .sec-stage.still .rig{position:relative;height:auto;min-height:100vh}
 .sec-stage.still .lines{display:flex;flex-direction:column;gap:18px;flex:none;padding:3vh 0}
 .sec-stage.still .line{opacity:1;transform:none}
-.sec-stage.still .party{margin-top:20px}
+
 .sec-stage.still .rig *{animation:none!important}
 .sec-stage.still .rig.lit .footlights i{background:var(--page);box-shadow:0 0 14px 2px var(--hi)}
 .sec-stage.still .rig.lit .marquee b{color:var(--page)}
 .sec-stage.still .rig.lit .marquee::after{opacity:1}
 body.on-stage #journey,body.on-curtains #journey{opacity:0!important;pointer-events:none}
+.sec-stage.still .cast{width:min(1240px,96vw)}
+.sec-stage.still .walk{opacity:1;animation:none!important}
+@media (min-width:1500px){.sec-stage .rig.wide .cast,.sec-stage.still .cast{width:min(1640px,96vw)}}
+.sec-stage .walk svg{overflow:visible}
+/* the marquee stays dark (and nearly invisible) until the stage lights come up, so it never peeks in under the LEGOtron */
+.sec-stage .rig:not(.lit) .marquee{opacity:.08;transition:opacity .5s}
+.sec-stage .rig.lit .marquee{opacity:1;transition:opacity .5s}
+.sec-stage.still .marquee{opacity:1}

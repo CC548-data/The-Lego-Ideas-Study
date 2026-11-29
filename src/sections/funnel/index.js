@@ -36,22 +36,34 @@ export function mount(app) {
   initCascade(sec, PACE);
 
   // Copy: funnel.lines for stops 0 to 5 (the zoom-out stop keeps the prototype's line). The footnote sits on stop 0.
+  // Each stop leads with the big number (from the cascade), so the sentence under it must not repeat it: the leading
+  // number is stripped here. Every <br><br> in a line is a pause and becomes its own paragraph.
+  const lead = (l) => l
+    .replace(/the <b>32,979<\/b>\*( ideas)/, 'all the$1*')
+    .replace(/^<b>[\d,.]+%?<\/b>\s*/, '')
+    .replace(/^\((\d[\d.]*%)\)\s*/, '$1 ')
+    .replace(/(\d[\d.]*%)/g, '<b>$1</b>')
+    .replace('approved for production', '<b>approved for production</b>')
+    .replace(/^(\s*)(?!ideas)([a-z])/, (m, a, c) => a + c.toUpperCase());   // '78' / 'ideas ever have been approved…' reads on from the big number
   const pars = sec.querySelectorAll('.fx-txt .blk .par');
   funnel.lines.forEach((l, i) => {
     const p = pars[i]; if (!p) return;
-    p.innerHTML = l + (i === 0 ? `<span class="fn">${funnel.footnote}</span>` : '');
+    const parts = lead(l).split(/<br\s*\/?>\s*<br\s*\/?>/);
+    p.innerHTML = parts.map((x) => `<span class="pp">${x}</span>`).join('') + (i === 0 ? `<span class="fn">${funnel.footnote}</span>` : '');
     if (l.length > 160) p.classList.add('long');
   });
+  sec.querySelectorAll('.fx-txt .kick').forEach((k) => k.remove());
 
   // ---- Funnel close: guess stack vs actual stack, result line, closing line ----
   const close = document.createElement('section');
   close.id = 'funnel-close'; close.className = 'sec-funnel-close wrap';
-  close.innerHTML = `<div class="fc-vis" hidden>
+  close.style.setProperty('--acc', 'var(--yellow)');
+  close.innerHTML = `<div class="fc-beat fc-a"><div class="fc-vis" hidden>
       <svg class="fc-svg" viewBox="0 0 360 330" role="img"></svg>
       <div class="fc-labels"><p><b class="fc-gnum"></b><span>${funnelClose.yourGuess}</span></p><p><b>${num(ACTUAL)}</b><span>${funnelClose.actual}</span></p></div>
       <p class="fc-result" role="status" aria-live="polite"></p>
-    </div>
-    <p class="statement"><span class="accent">${funnelClose.close.text}</span></p>`;
+    </div></div>
+    <div class="fc-beat fc-b"><p class="statement"><span class="accent">${funnelClose.close.text}</span></p></div>`;
   app.appendChild(close);
 
   const vis = close.querySelector('.fc-vis'), svg = close.querySelector('.fc-svg'), result = close.querySelector('.fc-result'), gnum = close.querySelector('.fc-gnum');
@@ -73,7 +85,7 @@ export function mount(app) {
   function render() {
     const g = state.guess;
     const hide = skipped || g == null || !isFinite(g);
-    vis.hidden = hide;
+    vis.hidden = hide; close.classList.toggle('no-guess', hide);
     if (hide) return;
     svg.innerHTML = '';
     svgEl('line', { x1: 10, x2: 350, y1: GROUND + 0.8, y2: GROUND + 0.8, class: 'axis-line' }, svg);
@@ -86,7 +98,7 @@ export function mount(app) {
     else if (g >= TIMES_FROM) { const n = g / ACTUAL; line = funnelClose.times.replace('{N}', n < DECIMAL_BELOW ? n.toFixed(1) : String(Math.round(n))); }
     else line = funnelClose.pct.replace('{Y}', String(Math.round(Math.abs(diff) / ACTUAL * 100))).replace('{D}', diff > 0 ? 'higher' : 'lower');
     line = line.replace('{X}', num(g));
-    result.textContent = line; gnum.textContent = num(g);
+    result.innerHTML = line.replace(/(\d[\d.,]* times|\d+% (?:higher|lower)|almost spot on)/, '<b>$1</b>'); gnum.textContent = num(g);
     svg.setAttribute('aria-label', `Two stacks of bricks on the same scale: your guess of ${num(g)}${b.over ? ', which runs off the top' : ''}, and the actual ${ACTUAL}.`);
     svg.classList.toggle('in', seen || reduced());
     void a;

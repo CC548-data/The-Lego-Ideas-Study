@@ -6,6 +6,7 @@ import { fanshop as C } from '../../../content/medium.js';
 import { svgEl, rng } from '../../lib/brick.js';
 import { makeSection, t, num } from '../../lib/section.js';
 import { reduced } from '../../lib/state.js';
+import { sortingPopover } from './popover.js';
 
 export const id = 'fanshop';
 
@@ -23,7 +24,8 @@ const matches = (q) => { const n = norm(q); return n ? FR.filter((f) => norm(f.n
 
 export function mount(app) {
   const sec = makeSection(app, { id: 'fanshop', cls: 'fanshop', html: `
-    <div class="fs-head">${t(C.q, 'h2')}</div>
+    <div class="fs-head">${t(C.q, 'h2')}
+      <p class="note fs-note"><svg viewBox="0 0 16 16" aria-hidden="true" width="14" height="14"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="7.2" y="7" width="1.6" height="5" fill="currentColor"/><circle cx="8" cy="4.6" r="1" fill="currentColor"/></svg><span>${C.note.text}</span></p></div>
     <div class="fs-shop">
       <div class="fs-shelves" role="group" aria-label="Franchise shelves">
         ${[0, 1, 2].map((r) => `<div class="fs-shelf">${C.grid.slice(r * 4, r * 4 + 4).map((n, k) => `<button type="button" class="fs-box" data-name="${esc(n)}" aria-pressed="false" style="--c:${COLOURS[(r * 4 + k) % COLOURS.length]}"><span class="fs-lid"></span><span class="fs-label">${esc(n)}</span></button>`).join('')}</div>`).join('')}
@@ -38,23 +40,25 @@ export function mount(app) {
     <div class="fs-out" aria-live="polite">
       <div class="fs-open" hidden>
         <svg class="fs-pile" viewBox="0 0 400 230" role="img"></svg>
-        <div class="fs-text"><p class="fs-reveal"></p><p class="fs-licence"></p></div>
+        <div class="fs-text"><div class="fs-reveal"></div><p class="fs-licence"></p></div>
       </div>
       <p class="fs-none" hidden>${C.noMatch.text}</p>
       <p class="viz-legend fs-key"></p>
     </div>
     <div class="fs-store">
+      <p class="viz-title">All 25 subjects we sorted ideas into</p>
       <svg class="fs-map viz" viewBox="0 0 600 340" role="img" aria-label="A store floor plan with 25 aisles, one per subject. The fan shop is one aisle among them."></svg>
       <p class="fs-bridge statement">${C.bridge.text}</p>
-    </div>
-    <p class="note fs-note"><svg viewBox="0 0 16 16" aria-hidden="true" width="14" height="14"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="7.2" y="7" width="1.6" height="5" fill="currentColor"/><circle cx="8" cy="4.6" r="1" fill="currentColor"/></svg><span>${C.note.text}</span></p>` });
+    </div>` });
+  sortingPopover(sec.querySelector('.fs-note'));
   sec.querySelector('.fs-bridge').className = 'fs-bridge statement ' + (C.bridge.src === 'placeholder' ? 'ph' : '');
 
   const boxes = [...sec.querySelectorAll('.fs-box')];
   const open = sec.querySelector('.fs-open'), none = sec.querySelector('.fs-none'), pile = sec.querySelector('.fs-pile');
   const reveal = sec.querySelector('.fs-reveal'), licence = sec.querySelector('.fs-licence'), key = sec.querySelector('.fs-key');
   const input = sec.querySelector('#fs-q');
-  const fmt = (tpl, f) => tpl.replace('{N}', `<b>${num(f.ideas)}</b>`).replace('{IP}', `<b>${esc(f.name)}</b>`).replace('{K}', `<b>${num(f.reached10k)}</b>`).replace('{A}', `<b>${num(f.sets)}</b>`);
+  // three lines, one per sentence; the counts are the big bold numbers
+  const fmt = (tpl, f) => tpl.split(/(?<=\.)\s+/).map((ln) => `<p class="fs-line">${ln.replace('{N}', `<b class="n">${num(f.ideas)}</b>`).replace('{IP}', `<b>${esc(f.name)}</b>`).replace('{K}', `<b class="n">${num(f.reached10k)}</b>`).replace('{A}', `<b class="n">${num(f.sets)}</b>`)}</p>`).join('');
 
   // one brick per idea: gold for sets, blue for ideas that reached 10,000, grey for the rest
   function drawPile(f) {

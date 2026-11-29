@@ -1,14 +1,16 @@
 // Section `stage`: the dark trail-head screen from the guide, revealed as a stage. Footlights flicker on, a spotlight
 // finds the detective and the companion (same poses as #trailhead), the brick marquee lights up "1 in 423"
 // (computed from the stats pack), the three stage.lines appear one per scroll step, and on the last the light
-// widens to show small brick props from the story. Scroll drives it (sticky stage in a tall section).
+// widens: the white dome grows to hold the cast, the props from the story (race track, VIP rope, shop shelves, balance
+// scale, LEGOtron) walk on one at a time and stand evenly beside the pair, then eight little brick people join.
+// Scroll drives it (sticky stage in a tall section).
 import './stage.css';
 import { stage as C } from '../../../content/medium.js';
 import b48 from '../../../data/stats_pack/beats_4_8_numbers.json';
 import b13 from '../../../data/stats_pack/beats_1_3_numbers.json';
 import { t } from '../../lib/section.js';
 import { svgEl } from '../../lib/brick.js';
-import { detective, GUIDES, machine } from '../../lib/figures.js';
+import { detective, GUIDES, machine, person } from '../../lib/figures.js';
 import { reduced } from '../../lib/state.js';
 
 export const id = 'stage';
@@ -75,8 +77,7 @@ export function mount(app) {
     <div class="beam" aria-hidden="true"></div>
     <div class="marquee"><span class="mq-studs" aria-hidden="true"></span><b>1 in ${odds()}</b></div>
     <div class="lines" aria-live="polite">${C.lines.map((l) => t(l, 'p', 'line')).join('')}</div>
-    <div class="props" aria-hidden="true"></div>
-    <div class="party" role="img" aria-label="The brick-built detective and the companion stand centre stage in the spotlight."><span class="det"></span><span class="pal"></span></div>
+    <div class="cast"><div class="party" role="img" aria-label="The brick-built detective and the companion stand centre stage in the spotlight."><span class="det"></span><span class="pal"></span></div></div>
     <div class="footlights" aria-hidden="true">${bulbs}</div>
   </div>`;
   app.appendChild(sec);
@@ -86,8 +87,24 @@ export function mount(app) {
   const pal = sec.querySelector('.pal');
   const setGuide = (name) => pal.replaceChildren(GUIDES[name] ? GUIDES[name](118) : GUIDES.duck(118));
   setGuide(window.__guide); document.addEventListener('guide', (e) => setGuide(e.detail.name));
-  const props = sec.querySelector('.props');
-  [raceTrack(64), vipRope(64), shopShelves(66), balanceScale(66), machine(68, 'LEGOtron')].forEach((p) => { const w = document.createElement('span'); w.appendChild(p); props.appendChild(w); });
+  // The cast, left to right. `k` is the order they arrive in: the five props first (one at a time), then the people.
+  const cast = sec.querySelector('.cast'), party = sec.querySelector('.party');
+  const big = innerWidth >= 1500, H = big ? 86 : 60, PH = big ? 64 : 44;   // bigger cast on big screens
+  const PEOPLE = ['var(--blue)', 'var(--red)', 'var(--green)', 'var(--blue)', 'var(--red)', 'var(--orange)', 'var(--blue)', 'var(--red)'];
+  const bundle = [
+    [person(PH, PEOPLE[0]), 5, -1], [raceTrack(H), 0, -1], [person(PH, PEOPLE[1]), 6, -1], [vipRope(H), 1, -1], [person(PH, PEOPLE[2]), 7, -1], [shopShelves(H), 2, -1], [person(PH, PEOPLE[3]), 8, -1],
+    'PARTY',
+    [person(PH, PEOPLE[4]), 9, 1], [balanceScale(H), 3, 1], [person(PH, PEOPLE[5]), 10, 1], [machine(H, 'LEGOtron'), 4, 1], [person(PH, PEOPLE[6]), 11, 1], [person(PH, PEOPLE[7]), 12, 1],
+  ];
+  bundle.forEach((it) => {
+    if (it === 'PARTY') return;
+    const [svg, k, dir] = it, w = document.createElement('span');
+    w.className = 'walk' + (k >= 5 ? ' ppl' : ''); w.style.setProperty('--k', k); w.style.setProperty('--dir', dir);
+    if (k >= 5) svg.removeAttribute('role'), svg.setAttribute('aria-hidden', 'true');
+    w.appendChild(svg);
+    const at = bundle.indexOf(it), pi = bundle.indexOf('PARTY');
+    if (at < pi) cast.insertBefore(w, party); else cast.appendChild(w);
+  });
 
   const lines = [...sec.querySelectorAll('.line')];
   let idx = -2, wide = null, lit = null;

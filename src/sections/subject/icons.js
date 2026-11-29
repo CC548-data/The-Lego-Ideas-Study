@@ -30,9 +30,11 @@ const DRAW = {
   'Nature, Animals & Plants': ({ R, P, t, d }) => {
     R(-3, 8, 6, 9, '#8B5E3C'); P('-14,9 0,-5 14,9', d); P('-11,1 0,-11 11,1', t); P('-7,-6 0,-18 7,-6', t);
   },
-  'Animation, Anime & Cartoons': ({ C, t, d, path }) => {
-    C(-11, -12, 5.5, d); C(11, -12, 5.5, d); C(0, 0, 15, t); C(-5, -3, 3, '#fff'); C(5, -3, 3, '#fff'); C(-4.5, -2.5, 1.4, INK); C(5.5, -2.5, 1.4, INK);
-    path('M-7 6 Q0 13 7 6', 'none');
+  // pencil and paper: simple and friendly
+  'Animation, Anime & Cartoons': ({ R, P, t, d, g }) => {
+    R(-15, -15, 24, 30, PAPER, 2); R(-10, -8, 14, 2.2, lighter(t), 0.6); R(-10, -2, 14, 2.2, lighter(t), 0.6); R(-10, 4, 9, 2.2, lighter(t), 0.6);
+    const rot = 'rotate(38 9 2)';
+    [R(5, -17, 8, 22, t, 1.2), R(5, -20.5, 8, 4.5, '#E58AA1', 1.2), P('5,5 13,5 9,15', PAPER), P('7.4,11 10.6,11 9,15', INK)].forEach((n) => n.setAttribute('transform', rot));
   },
   'Fantasy, Medieval & Castles': ({ R, d, t, path }) => {
     R(-14, -2, 28, 17, t); R(-14, -9, 7, 7, t); R(-3.5, -9, 7, 7, t); R(7, -9, 7, 7, t); path('M-4.5 15 V7 a4.5 4.5 0 0 1 9 0 V15 Z', d);
@@ -89,8 +91,12 @@ const DRAW = {
     path('M-10 -11 H-16 V-5 A6 6 0 0 0 -10 -1', 'none'); path('M10 -11 H16 V-5 A6 6 0 0 1 10 -1', 'none');
     R(-2.5, 5, 5, 7, d, 0.8); R(-10, 12, 20, 5, d, 1); path('M-10 -15 H10 V-3 A10 10 0 0 1 -10 -3 Z', t);
   },
-  'Food & Drink': ({ R, t, path }) => {
-    path('M-15 -1 A15 13 0 0 1 15 -1 Z', t); R(-16, -1, 32, 4.5, '#6BAA4B', 2); R(-15, 3.5, 30, 5.5, '#6B3E26', 2); R(-15, 9, 30, 6, t, 3);
+  // a cup and a slice of cake, both in the group tint
+  'Food & Drink': ({ R, C, P, t, d, l, path }) => {
+    path('M-17 -3 H-3 V6 a7 7 0 0 1 -7 7 h0 a7 7 0 0 1 -7 -7 Z', t); path('M-3 -0.5 h3.2 a3.6 3.6 0 0 1 0 7.2 h-3.2', 'none');
+    path('M-12 -9 q-2 -3 0 -5 M-8 -9 q-2 -3 0 -5', 'none');
+    R(-18, 14, 36, 3.2, PAPER, 1.4);
+    P('3,13 17,13 17,3 3,6', l); R(3, 7.5, 14, 2.4, d, 0.6); P('3,6 17,3 17,0.5 3,3.5', PAPER); C(14, -1, 2.4, 'var(--red)');
   },
   'Original Stories & Characters': ({ P, t, d }) => {
     P(star(18, 8.5), t);

@@ -11,13 +11,14 @@ import { makeScrolly, t, num, hover } from '../../lib/section.js';
 import { tip } from '../../lib/tip.js';
 import { reduced } from '../../lib/state.js';
 import { icon, stackIcon } from './icons.js';
+import { sortingPopover, boldNums } from '../fanshop/popover.js';
 
 export const id = 'subject';
 
 // 8 group tints, orange leads (Screen & media is the biggest group and the one the story is about).
 const GROUPS = [
   ['Screen & media', 'var(--orange)'], ['Places & buildings', 'var(--blue)'], ['Vehicles & machines', 'var(--red)'],
-  ['History, science & nature', 'var(--green)'], ['Fantasy, sci-fi & festive', 'var(--purple)'], ['Everyday & food', '#2A9BA8'],
+  ['History, science & nature', 'var(--green)'], ['Fantasy, sci-fi & festive', 'var(--purple)'], ['Everyday & food', '#D9A21E'],
   ['Original & LEGO', '#D9709A'], ['Brands & sport', '#8B6B4A'],
 ];
 const TINT = Object.fromEntries(GROUPS);
@@ -40,15 +41,18 @@ const setsWord = (n) => `${num(n)} ${n === 1 ? 'set' : 'sets'}`;
 const tipHtml = (c) => `${c.name}: ${num(c.ideas)} ideas, ${setsWord(c.sets)}`;
 
 export function mount(app) {
+  const para = (b) => t({ ...b, text: boldNums(b.text) });
   const steps = [
-    `<p class="kicker">${C.kicker}</p>${t(C.title, 'h2')}${t(C.paras[0])}`,
-    ...C.paras.slice(1).map((p) => t(p)),
+    `<span class="hunch-badge">${C.kicker}</span>${t(C.title, 'h2', 'hunch-q')}${para(C.paras[0])}<div class="sub-foot">${t(C.foot, 'p', 'foot')}</div>`,
+    ...C.paras.slice(1).map(para),
   ];
   const { sec, stage, start } = makeScrolly(app, { id, steps, legends: C.legends });
   sec.dataset.hunch = '3'; sec.dataset.verdict = C.verdict.join(',');
 
   const top5 = [...cats].sort((a, b) => b.ideas - a.ideas).slice(0, 3).map((c) => `${c.name} ${fmt(c.ideas / TOTAL)} of ideas, ${fmt(c.sets / SETS)} of sets`).join('; ');
-  const box = document.createElement('div'); box.className = 'sbox'; stage.insertBefore(box, stage.firstChild);
+  const vt = document.createElement('p'); vt.className = 'viz-title'; stage.insertBefore(vt, stage.firstChild);
+  const VT = ['25 subjects', `Share of all ${num(TOTAL)} ideas`, `Share of the ${SETS} sets`, `Share of the ${SETS} sets`];
+  const box = document.createElement('div'); box.className = 'sbox'; stage.insertBefore(box, vt.nextSibling);
   const svg = svgEl('svg', { class: 'viz', role: 'img',
     'aria-label': `25 subjects, shown first as a grid, then as bars of each subject's share of all ${num(TOTAL)} ideas, then as its share of the ${SETS} sets. ${top5}. Full counts in the table below.` }, box);
   const key = document.createElement('div'); key.className = 'gkey'; key.setAttribute('aria-hidden', 'true');
@@ -56,7 +60,7 @@ export function mount(app) {
   stage.insertBefore(key, box.nextSibling);
   const more = document.createElement('button'); more.type = 'button'; more.className = 'more'; more.hidden = true;
   stage.insertBefore(more, key.nextSibling);
-  const foot = document.createElement('div'); foot.innerHTML = t(C.foot, 'p', 'foot'); stage.insertBefore(foot.firstElementChild, more.nextSibling);
+  sortingPopover(sec.querySelector('.sub-foot'));
   const tbl = document.createElement('table'); tbl.className = 'sr';
   tbl.innerHTML = `<caption>Ideas and sets by subject</caption><tr><th>Subject</th><th>Ideas</th><th>Sets</th></tr>` +
     cats.map((c) => `<tr><td>${c.name}</td><td>${num(c.ideas)}</td><td>${c.sets}</td></tr>`).join('');
@@ -90,7 +94,7 @@ export function mount(app) {
       const tint = isElse ? 'var(--ink-3)' : TINT[c.group];
       const o = { c, k, g, isElse };
       o.bars = svgEl('g', { class: 'bars' }, g);
-      o.ghost = svgEl('rect', { class: 'ghost', x: G.bx, y: -G.bh / 2, width: 0, height: G.bh, rx: 2, stroke: tint }, o.bars);
+      o.ghost = svgEl('rect', { class: 'ghost', x: G.bx, y: -G.bh / 2, width: 0, height: G.bh, rx: 2 }, o.bars);
       o.bar = svgEl('rect', { class: 'bar', x: G.bx, y: -G.bh / 2, width: 0, height: G.bh, rx: 2, fill: tint }, o.bars);
       o.val = svgEl('text', { class: 'val', x: 0, y: G.bh / 2 - 1.5 }, o.bars);
       o.gl = svgEl('g', { class: 'glab' }, g);
@@ -202,10 +206,11 @@ export function mount(app) {
   mq.addEventListener('change', () => { expanded = false; build(); apply(beat, beat, false); });
 
   build();
+  vt.textContent = VT[0];
   let first = true;
   start((i) => {
     const nb = Math.min(i, 2), from = beat;
-    step = i;
+    step = i; vt.textContent = VT[i] || VT[2];
     sec.classList.toggle('hl', i === 3); sec.classList.toggle('at0', i === 0);
     more.hidden = !(M && nb >= 1);
     if (first) { first = false; beat = nb; apply(nb, nb, false); return; }

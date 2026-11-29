@@ -1,9 +1,10 @@
-.sec-predict{--acc:var(--green)}
+.sec-predict{--acc:var(--yellow)}
 .sec-predict .pd{display:flex;flex-direction:column;gap:14px;width:100%}
 .sec-predict .pd-panels{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,26px)}
 .sec-predict .pd-panel{margin:0;background:var(--plate);border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:12px 12px 10px;display:flex;flex-direction:column;gap:8px}
 .sec-predict figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.sec-predict figcaption .kicker{font-size:12px;color:var(--ink)}
+.sec-predict figcaption{align-items:flex-start;min-height:2.5em}
+.sec-predict figcaption .viz-title{margin:0;line-height:1.15;font-size:clamp(14px,1.1vw,16px);text-wrap:balance}
 .sec-predict .cnt{font-family:var(--display);font-weight:var(--display-w);font-size:clamp(34px,3.6vw,52px);line-height:1;font-variant-numeric:tabular-nums}
 .sec-predict .cnt::after{content:'/100';font:600 12px var(--body);color:var(--ink-2);margin-left:3px}
 .sec-predict .pd-grid{width:100%;height:auto;display:block;overflow:visible}
@@ -24,6 +25,8 @@
 .sec-predict .pd-read{font-size:15px;color:var(--ink-2);min-height:24px;margin-top:-4px}
 .sec-predict .pd-read b{font-family:var(--display);font-weight:var(--display-w);font-size:22px;color:var(--ink);margin-left:6px}
 .sec-predict .pd-coin{display:flex;align-items:center;gap:16px;background:var(--plate);border:1.5px solid var(--ink);padding:8px 16px;box-shadow:4px 4px 0 var(--ink)}
+.sec-predict .pd-coin .viz-title{margin:0;order:-1;flex-basis:100%}
+.sec-predict .pd-coin{flex-wrap:wrap;row-gap:6px}
 .sec-predict .pd-coin .comp{display:flex;align-items:flex-end}
 .sec-predict .coin{width:46px;height:46px;perspective:200px;display:block;flex:none}
 .sec-predict .coin i{display:block;width:100%;height:100%;border-radius:50%;background:var(--yellow);border:1.5px solid var(--ink);position:relative;box-shadow:inset 0 -4px 0 rgba(0,0,0,.14)}
@@ -38,7 +41,7 @@
   .sec-predict .pd-panels{gap:8px}
   .sec-predict .pd-panel{padding:7px 7px 6px;gap:4px;box-shadow:3px 3px 0 var(--ink)}
   .sec-predict figcaption{min-height:2.4em}
-  .sec-predict figcaption .kicker{font-size:9.5px;letter-spacing:.04em;line-height:1.15}
+  .sec-predict figcaption .viz-title{font-size:11.5px;line-height:1.15}
   .sec-predict .cnt{font-size:26px}
   .sec-predict .tag{font-size:12px;padding:5px 8px;min-height:32px}
   .sec-predict .pd-tags{gap:5px;min-height:34px}

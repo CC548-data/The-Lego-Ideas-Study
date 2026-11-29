@@ -4,26 +4,27 @@
 // PIN / PAN / PAUSE: how it works, and why it never traps the reader
 // -------------------------------------------------------------------
 // The <section> is made tall (100vh pin + D px of scroll). Inside it `.pace-pin` is `position: sticky` and holds a
-// 300%-wide `.pace-world`. Scroll offset inside the section maps to a pan position (0..2 screens) through a
-// piecewise curve: [hold at the guess] -> [pan to Gate 1] -> [dwell] -> [pan to Gate 2] -> [dwell].
+// 300%-wide `.pace-world`. Scroll offset inside the section maps to a pan position (0..2 screens) through a piecewise
+// curve: [hold at the guess] -> [pan to Gate 1] -> [heat 1, then heat 2] -> [pan to Gate 2] -> [dwell].
+// We never preventDefault the wheel, lock the scroll position or auto-scroll the reader: the page always scrolls at the
+// browser's own speed. Lock in / Skip store the guess and *offer* the way on with a normal, interruptible smooth
+// scroll; scrolling past the guess without pressing either counts as Skip. Only horizontal-dominant wheel/touch
+// gestures are intercepted (turned into ordinary vertical scrolling). Arrow keys step between screens unless the
+// focus is on the slider.
 //
-// The "pause at the guess" is that first HOLD segment (the pan stays at 0 for P = 0.8 viewport heights of scroll).
-// We deliberately do NOT preventDefault the wheel, lock the scroll position, or auto-scroll the reader around:
-// the page always scrolls, at the browser's own speed, in both directions. While the pan holds, the guess panel
-// stays on screen; Lock in / Skip store the guess and *offer* the way on by smooth-scrolling to Gate 1 (a normal,
-// interruptible scroll). If the reader simply scrolls past the hold without pressing either, that counts as Skip
-// (state.set('paceGuess', null)), and the panel stays usable if they scroll back. The alternatives (a wheel trap,
-// or a section whose height changes on Lock) either steal control or make the scrollbar jump, so a fixed-length
-// hold is the one that cannot strand anyone. Only horizontal-dominant wheel/touch gestures are intercepted, and
-// those are converted into ordinary vertical scrolling so the pan follows a side-swipe; vertical gestures are
-// untouched. Arrow keys step between screens unless the focus is on the slider (which needs them).
+// ONE TRACK: every scene is drawn with the same lane plate (`plate()`): green baseplate, same edge, same dashed lane
+// dividers, same start / 1,000 / 10,000 lines, and full-bleed to the screen edges so the track reads as one road that
+// keeps going as the pan moves. Gate 2 ends in a fork at the LEGO Review stand.
+//
+// ONE THING MOVES AT A TIME: Gate 1 plays Heat 1, and only when the reader has scrolled on, Heat 2. Gate 2 runs as a
+// timeline: runners to the 10,000 line, then the split at the stand, then the stopwatches count, then the medals.
 //
 // Reduced motion: no pin and no pan. The three screens stack vertically as still frames in their end states.
 import './pace.css';
 import { pace as C } from '../../../content/medium.js';
 import d48 from '../../../data/stats_pack/beats_4_8_numbers.json';
-import { t, num, pct } from '../../lib/section.js';
-import { svgEl } from '../../lib/brick.js';
+import { num, pct } from '../../lib/section.js';
+import { svgEl, brickSide } from '../../lib/brick.js';
 import { detective, GUIDES, person } from '../../lib/figures.js';
 import { state, reduced } from '../../lib/state.js';
 
@@ -34,18 +35,16 @@ const SP = d48.beat6.speed_to_10k_approved_vs_not;
 const L = C.labels;
 const DAY1 = (L.heat1.match(/Day \d+/) || ['Day 1'])[0];   // the flag on each runner, taken from the Heat 1 label
 const splitHeat = (s) => s.split(/\s*·\s*/);
-const unit = (n) => C.guessUnit.replace('{n}', n);
+const SHOW = [3, 5, 9];                                    // runners shown at the 1,000 line for each choice (of 10)
+const answerIdx = (v) => (v < 40 ? 0 : v < 60 ? 1 : 2);    // 94.7% is about 9.5 in 10: "Most"
+const REAL = answerIdx(FS.within_1_day.reach_1k);
 const ease = (x) => x * x * (3 - 2 * x);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, f) => a + (b - a) * f;
+const bold = (s) => s.replace(/(\d[\d.,]*%)|(about the same time to reach 10,000)|(more than two weeks)/g, (m) => `<b>${m}</b>`);
+const T = (b, tag, cls = '') => `<${tag} class="${cls}${b.src === 'placeholder' ? ' ph' : ''}">${bold(b.text)}</${tag}>`;
 
-// ---------- geometry for the two layouts (viewBox units) ----------
-const GEO = {
-  wide: { name: 'wide', W: 1000, startX: 320, kX: 800, s: 1, rows: 2, cols: 5, cp: 34, lane: 38, fs: 14, flagW: 34 },
-  tall: { name: 'tall', W: 480, startX: 130, kX: 360, s: 0.7, rows: 3, cols: 4, cp: 24, lane: 32, fs: 13, flagW: 34 },
-};
 const RW = 28, RH = 34;   // runner size at scale 1 (incl. studs)
-
 const text = (parent, x, y, str, o = {}) => {
   const n = svgEl('text', { x, y, class: o.cls || '', 'text-anchor': o.anchor || 'start', 'font-size': o.size || 14 }, parent);
   n.textContent = str; return n;
@@ -53,7 +52,7 @@ const text = (parent, x, y, str, o = {}) => {
 const place = (g, x, y) => { g.style.transform = `translate(${x}px,${y}px)`; };
 
 // An idea runner: a studded brick body with eyes and two leg bricks. Origin = top-left of a 28x34 box.
-function runner(parent, { x, y, s, fill = 'var(--yellow)', ghost = false, flag = false, cls = '' }) {
+function runner(parent, { x, y, s, fill = 'var(--yellow)', ghost = false, flag = 0, cls = '' }) {
   const g = svgEl('g', { class: 'rn ' + cls }, parent);
   place(g, x, y);
   const b = svgEl('g', { transform: `scale(${s})` }, g);
@@ -61,8 +60,9 @@ function runner(parent, { x, y, s, fill = 'var(--yellow)', ghost = false, flag =
   svgEl('rect', { x: 5, y: 0, width: 6, height: 3.4, rx: 0.6, ...st }, b);
   svgEl('rect', { x: 17, y: 0, width: 6, height: 3.4, rx: 0.6, ...st }, b);
   svgEl('rect', { x: 0, y: 3, width: 28, height: 19, rx: 1.4, ...st }, b);
-  svgEl('rect', { x: 4, y: 22, width: 8, height: 11, rx: 1, ...(ghost ? st : { fill: 'var(--ink-2)', stroke: 'var(--ink)', 'stroke-width': 1.2 }) }, b);
-  svgEl('rect', { x: 16, y: 22, width: 8, height: 11, rx: 1, ...(ghost ? st : { fill: 'var(--ink-2)', stroke: 'var(--ink)', 'stroke-width': 1.2 }) }, b);
+  const leg = ghost ? st : { fill: 'var(--ink-2)', stroke: 'var(--ink)', 'stroke-width': 1.2 };
+  svgEl('rect', { x: 4, y: 22, width: 8, height: 11, rx: 1, ...leg }, b);
+  svgEl('rect', { x: 16, y: 22, width: 8, height: 11, rx: 1, ...leg }, b);
   if (!ghost) { svgEl('rect', { x: 7, y: 9, width: 3.2, height: 3.2, fill: 'var(--ink)' }, b); svgEl('rect', { x: 18, y: 9, width: 3.2, height: 3.2, fill: 'var(--ink)' }, b); }
   if (flag) {   // a small flag on a pole, to the runner's left (not scaled, so the text stays legible)
     const f = svgEl('g', { class: 'pflag', 'aria-hidden': 'true' }, g);
@@ -72,8 +72,7 @@ function runner(parent, { x, y, s, fill = 'var(--yellow)', ghost = false, flag =
   }
   return g;
 }
-
-// A companion drawn as a nested <svg> so the figures.js drawings can sit inside a scene.
+// A figures.js drawing sitting inside a scene.
 function figure(parent, node, x, y) {
   node.removeAttribute('role'); node.removeAttribute('aria-label'); node.setAttribute('aria-hidden', 'true');
   node.setAttribute('x', x); node.setAttribute('y', y);
@@ -81,30 +80,34 @@ function figure(parent, node, x, y) {
 }
 const guideName = () => (state.guide && GUIDES[state.guide] ? state.guide : 'duck');
 
-// A lane plate (the track is a baseplate seen from above, studs come from the CSS background of the world).
+// ---- the one track style ----
 const plate = (parent, x, y, w, h) => svgEl('rect', { class: 'lane', x, y, width: w, height: h, rx: 6 }, parent);
-const vline = (parent, x, y1, y2, cls = 'mark') => svgEl('line', { class: cls, x1: x, y1, x2: x, y2 }, parent);
+const vline = (parent, x, y1, y2) => svgEl('line', { class: 'mark', x1: x, y1, x2: x, y2 }, parent);
+const seps = (parent, x1, x2, y, n, pitch) => { for (let i = 1; i < n; i++) svgEl('line', { class: 'sep', x1, y1: y + i * pitch, x2, y2: y + i * pitch }, parent); };
 
 // =====================================================================================
-// Screen 1: the guess
+// Screen 1: the guess. ctx = { w, h, bl, br, tall }
 // =====================================================================================
-function buildGuess(svg, G) {
-  const { W, startX, kX, s, lane } = G;
-  const rw = RW * s, rh = RH * s, top = 36;
-  const bottom = top + lane * 10;
-  plate(svg, 8, top - 4, W - 16, lane * 10 + 8);
-  for (let i = 1; i < 10; i++) svgEl('line', { class: 'sep', x1: 14, y1: top + i * lane, x2: W - 14, y2: top + i * lane }, svg);
+function buildGuess(svg, c) {
+  const { w, h, bl, br, tall } = c;
+  const top = 34, marsh = tall ? 0 : clamp(h * 0.2, 70, 118);
+  const laneH = clamp((h - top - marsh - 12) / 10, 20, 44);
+  const s = laneH * 0.78 / RH, rw = RW * s, rh = RH * s;
+  const bottom = top + laneH * 10;
+  const startX = Math.max(w * 0.3, rw + 60), kX = w * 0.8;
+  plate(svg, tall ? -bl : 0, top - 4, w + br + (tall ? bl : 0), laneH * 10 + 8);
+  seps(svg, tall ? -bl : 4, w + br, top, 10, laneH);
   vline(svg, startX, top - 14, bottom + 4); vline(svg, kX, top - 14, bottom + 4);
-  text(svg, startX, 16, L.start, { anchor: 'middle', size: G.fs, cls: 'lab' });
-  text(svg, kX, 16, L.mid, { anchor: 'middle', size: G.fs + 2, cls: 'lab strong' });
-  // marshals
-  const my = G.name === 'wide' ? 110 : bottom + 8;
-  figure(svg, detective(G.name === 'wide' ? 118 : 66), G.name === 'wide' ? 34 : 24, my);
-  const comp = figure(svg, GUIDES[guideName()](G.name === 'wide' ? 96 : 56), G.name === 'wide' ? 150 : 86, G.name === 'wide' ? my + 24 : my + 8);
+  text(svg, startX, 18, L.start, { anchor: 'middle', size: 14, cls: 'lab' });
+  text(svg, kX, 18, L.mid, { anchor: 'middle', size: 16, cls: 'lab strong' });
+  if (!tall) {   // marshals
+    figure(svg, detective(marsh), 6, bottom + 10);
+    figure(svg, GUIDES[guideName()](marsh * 0.8), 6 + marsh * 0.75 + 14, bottom + 10 + marsh * 0.2).classList.add('companion');
+  }
   const runners = [];
   for (let i = 0; i < 10; i++) {
-    const y = top + i * lane + (lane - rh) / 2 + 1;
-    const r = runner(svg, { x: startX - 8 - rw, y, s, flag: G.flagW, cls: 'fast' });
+    const y = top + i * laneH + (laneH - rh) / 2 + 1;
+    const r = runner(svg, { x: startX - 8 - rw, y, s, flag: 34, cls: 'fast' });
     r._y = y; runners.push(r);
   }
   const setN = (n) => runners.forEach((r, i) => place(r, i < n ? kX + 6 : startX - 8 - rw, r._y));
@@ -114,171 +117,189 @@ function buildGuess(svg, G) {
 // =====================================================================================
 // Screen 2: Gate 1, the two heats
 // =====================================================================================
-function buildGate1(svg, G) {
-  const { W, startX, kX, s, rows, cols, cp } = G;
-  const rw = RW * s, rh = RH * s;
-  const wide = G.name === 'wide';
-  const rp = wide ? 42 : 32;                       // row pitch
-  const b1 = 30, b1h = wide ? 150 : 182, b2 = b1 + b1h + (wide ? 16 : 14), b2h = wide ? 118 : 156;
-  const rowsTop = wide ? 12 : 50;
-  text(svg, startX, 16, L.start, { anchor: 'middle', size: G.fs, cls: 'lab' });
-  text(svg, kX, 16, L.mid, { anchor: 'middle', size: G.fs + 2, cls: 'lab strong' });
+function buildGate1(svg, c) {
+  const { w, h, bl, br, tall } = c;
+  const rows = tall ? 3 : 2, cols = Math.ceil(10 / rows);
+  const top = 30, gap = 12;
+  // plate heights: heat 1 has an extra row for the ghost runners
+  const unit = (h - top - gap) / (rows * 2 + 1 + 0.5 + (tall ? 2.6 : 1.6));
+  const rp = tall ? clamp(unit, 24, 27) : clamp(unit, 28, 52);
+  const s = rp * 0.8 / RH, rw = RW * s, rh = RH * s, cp = rw + 7 * s + 4;
+  const b1h = (rows + 1) * rp + 16, b2h = rows * rp + 16;
+  const b1 = top, b2 = b1 + b1h + gap;
+  const startX = Math.max(w * (tall ? 0.36 : 0.3), cols * cp + 70), kX = w * 0.8;
+  text(svg, startX, 18, L.start, { anchor: 'middle', size: 14, cls: 'lab' });
+  text(svg, kX, 18, L.mid, { anchor: 'middle', size: 16, cls: 'lab strong' });
   const heats = [
     { top: b1, h: b1h, label: L.heat1, val: FS.within_1_day, ghostRow: true },
     { top: b2, h: b2h, label: L.heat2, val: FS.after_14_days, ghostRow: false },
   ];
   const all = [];
-  let ghostY = 0;
+  let ghostY = 0, ghostLab;
   heats.forEach((H, hi) => {
-    plate(svg, 8, H.top, W - 16, H.h);
+    plate(svg, -bl, H.top, w + bl + br, H.h);
     vline(svg, startX, H.top, H.top + H.h); vline(svg, kX, H.top, H.top + H.h);
     const [a, b] = splitHeat(H.label);
-    if (wide) {
-      text(svg, 24, H.top + 24, a, { size: 15, cls: 'lab' }); text(svg, 24, H.top + 43, b || '', { size: 15, cls: 'lab strong' });
-      const p = text(svg, 24, H.top + 86, pct(H.val.reach_1k), { size: 40, cls: 'big pctv' }); p.dataset.heat = hi;
-      text(svg, 24, H.top + 106, `n = ${num(H.val.n)}`, { size: 14, cls: 'lab' });
+    if (!tall) {
+      text(svg, 12, H.top + 24, a, { size: 15, cls: 'lab' }); text(svg, 12, H.top + 43, b || '', { size: 15, cls: 'lab strong' });
+      const p = text(svg, 12, H.top + 84, pct(H.val.reach_1k), { size: 40, cls: 'big pctv' }); p.dataset.heat = hi;
+      text(svg, 12, H.top + 104, `n = ${num(H.val.n)}`, { size: 14, cls: 'lab' });
     } else {
-      text(svg, 16, H.top + 20, H.label, { size: 14, cls: 'lab strong' });
-      const p = text(svg, W - 16, H.top + 30, pct(H.val.reach_1k), { size: 28, cls: 'big pctv', anchor: 'end' }); p.dataset.heat = hi;
-      text(svg, W - 16, H.top + 46, `n = ${num(H.val.n)}`, { size: 13, cls: 'lab', anchor: 'end' });
+      text(svg, 10, H.top + 18, H.label, { size: 13, cls: 'lab strong' });
+      const p = text(svg, w - 10, H.top + 30, pct(H.val.reach_1k), { size: 28, cls: 'big pctv', anchor: 'end' }); p.dataset.heat = hi;
+      text(svg, w - 10, H.top + 46, `n = ${num(H.val.n)}`, { size: 13, cls: 'lab', anchor: 'end' });
     }
     // 10 runners. Heat 1: 9 cross and the tenth stops on the line (94.7% is about 9.5 in 10). Heat 2: all barely leave the start.
     const crossing = Math.floor(H.val.reach_1k / 10);
+    const y0 = H.top + (tall ? 50 : 10);
     for (let i = 0; i < 10; i++) {
       const row = i % rows, col = Math.floor(i / rows);
-      const y = H.top + rowsTop + row * rp + (rp - rh) / 2;
+      const y = y0 + row * rp + (rp - rh) / 2;
       const sx = startX - 8 - rw - col * cp;
-      let fx;
-      if (hi === 0) fx = i < crossing ? kX + 8 + (cols - 1 - col) * cp : kX - rw / 2;
-      else fx = sx + 5 + (i % 3) * 3;
+      const fx = hi === 0 ? (i < crossing ? kX + 8 + (cols - 1 - col) * cp : kX - rw / 2) : sx + 5 + (i % 3) * 3;
       const r = runner(svg, { x: sx, y, s, cls: 'slow' });
       r._to = [fx, y]; r._i = i; r._hi = hi; all.push(r);
     }
     if (H.ghostRow) {
-      const gy = H.top + rowsTop + rows * rp + (rp - rh) / 2;
-      text(svg, wide ? 24 : 16, gy + rh * 0.68, L.ghost, { size: G.fs, cls: 'lab ghost-lab' });
-      ghostY = gy;
+      ghostY = y0 + rows * rp + (rp - rh) / 2;
+      ghostLab = text(svg, tall ? 10 : 12, ghostY + rh * 0.68, '', { size: 14, cls: 'lab ghost-lab strong' });
     }
   });
   const ghosts = svgEl('g', { class: 'ghosts' }, svg);   // appended last so it draws over the lane plates
-  const drawGhosts = (n) => {
+  const drawGhosts = (idx) => {
     ghosts.replaceChildren();
-    const gl = svg.querySelector('.ghost-lab'); if (gl) gl.style.opacity = n ? 1 : 0;
-    for (let k = 0; k < (n || 0); k++) runner(ghosts, { x: kX - 8 - rw - k * cp * (wide ? 1 : 0.78) , y: ghostY, s, ghost: true });
+    const n = idx === null || idx === undefined ? 0 : SHOW[idx];
+    ghostLab.style.opacity = n ? 1 : 0;
+    if (n) ghostLab.textContent = `${L.ghost}: ${C.choices[idx]}${idx === REAL ? ' ✓' : ''}`;
+    for (let k = 0; k < n; k++) runner(ghosts, { x: kX - 8 - rw - k * (cp * (tall ? 0.78 : 1)), y: ghostY, s, ghost: true });
   };
   return {
-    all, drawGhosts,
-    play(instant) {
+    drawGhosts,
+    // one heat at a time
+    playHeat(hi, instant) {
       svg.classList.toggle('instant', !!instant);
-      all.forEach((r) => { r.style.transitionDelay = instant ? '0s' : `${(r._hi ? 0.15 : 0) + (r._i % 5) * 0.12 + Math.floor(r._i / 5) * 0.06}s`; place(r, ...r._to); });
-      svg.classList.add('go');
+      all.filter((r) => r._hi === hi).forEach((r) => { r.style.transitionDelay = instant ? '0s' : `${(r._i % rows) * 0.12 + Math.floor(r._i / rows) * 0.07}s`; place(r, ...r._to); });
+      svg.classList.add('go' + hi);
     },
   };
 }
 
 // =====================================================================================
-// Screen 3: Gate 2, the photo finish
+// Screen 3: Gate 2. One lane to the 10,000 line, then a fork at the LEGO Review stand.
 // =====================================================================================
-function buildGate2(svg, G) {
-  const { W, s, cp } = G;
-  const wide = G.name === 'wide';
-  const rw = RW * s, rh = RH * s, rp = wide ? 34 : 28;
-  const startX = wide ? 260 : 150, finX = wide ? 640 : 330;
-  const laneH = rp * 3 + 8;
-  const A = wide ? 196 : 170, B = wide ? A + laneH + 26 : A + laneH + 26;
-  const lanes = [A, B];
+function buildGate2(svg, c) {
+  const { w, h, bl, br, tall } = c;
+  const rows = tall ? 4 : 3;
+  const aRows = 2, rRows = 3;
+  const watchR = tall ? 27 : clamp(h * 0.1, 30, 44);
+  const free = tall ? 0 : 0;
+  // choose runner scale so the three lanes fit
+  const sr = clamp((h - (tall ? watchR * 2 + 74 : 120) - 30) / ((aRows + rRows) * RH * 1.25 + 40), 0.55, tall ? 0.62 : 1.25);
+  const s = sr, rw = RW * s, rh = RH * s, rp = rh * 1.2, cp = rw + 6 * s + 3;
+  const mainH = rows * rp + 10, aH = aRows * rp + 10, rH = rRows * rp + 10;
+  const aY = tall ? watchR * 2 + 70 : 34, rY = h - rH - 6;
+  const cy = (aY + aH / 2 + rY + rH / 2) / 2, mainY = cy - mainH / 2;
+  const startX = Math.max(w * 0.2, 90), tenX = w * (tall ? 0.5 : 0.47);
+  const X0 = w * (tall ? 0.62 : 0.6), X1 = X0 + w * 0.06, X2 = w * (tall ? 1.0 : 0.85);
+  const stH = (tall ? 3 : 3) * 20 * Math.max(0.8, s), half = Math.min(66, w * 0.11);
+  const aMid = aY + aH / 2, rMid = rY + rH / 2;
   const packs = [
     { key: 'rejected', fill: 'var(--red)', day: SP.median_n, offs: [-34, -26, -18, -10, -4, 4, 10, 18, 26, 34], lab: L.rejected },
     { key: 'approved', fill: 'var(--blue)', day: SP.median_a, offs: [-24, -14, -5, 5, 14, 24], lab: L.approved },
   ];
-  // stopwatches
-  const wr = wide ? 50 : 38, wy = wide ? 62 : 48;
-  const wx = wide ? [230, 560] : [120, 360];
-  const watches = packs.map((P, k) => {
-    const g = svgEl('g', { class: 'watch', transform: `translate(${wx[k]} ${wy})` }, svg);
-    svgEl('rect', { x: -wr * 0.18, y: -wr - 9, width: wr * 0.36, height: 9, rx: 2, fill: 'var(--ink-2)', stroke: 'var(--ink)', 'stroke-width': 1.2 }, g);
-    svgEl('circle', { r: wr, fill: 'var(--page)', stroke: P.fill, 'stroke-width': 7 }, g);
-    svgEl('circle', { r: wr + 3.5, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.2 }, g);
-    for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; svgEl('line', { x1: Math.sin(a) * (wr - 8), y1: -Math.cos(a) * (wr - 8), x2: Math.sin(a) * (wr - 13), y2: -Math.cos(a) * (wr - 13), stroke: 'var(--ink-3)', 'stroke-width': 1.5 }, g); }
-    const hand = svgEl('line', { class: 'hand-l', x1: 0, y1: 0, x2: 0, y2: -(wr - 12), stroke: 'var(--ink-2)', 'stroke-width': 2, 'stroke-linecap': 'round' }, g);
-    const val = text(g, 0, wide ? 14 : 11, '0', { anchor: 'middle', size: wide ? 38 : 30, cls: 'big' });
-    text(g, 0, wr + (wide ? 28 : 24), P.lab, { anchor: 'middle', size: G.fs + 1, cls: 'lab strong' });
-    text(g, 0, wr + (wide ? 46 : 41), L.days, { anchor: 'middle', size: G.fs - 1, cls: 'lab' });
-    return { val, hand, day: P.day };
-  });
-  // lanes + lines
-  lanes.forEach((y, k) => { plate(svg, 8, y, W - 16, laneH); text(svg, 24, y - 7, packs[k].lab, { size: G.fs, cls: 'lab strong' }); });
-  const topY = A - 4, botY = B + laneH + 4;
-  vline(svg, startX, topY, botY); text(svg, startX, A - 8 - (wide ? 0 : 0), L.mid, { anchor: 'middle', size: G.fs + 1, cls: 'lab strong' });
-  // photo-finish frame: a thin camera window across both lanes, with corner ticks and a flash
-  const fr = svgEl('g', { class: 'pf' }, svg);
-  svgEl('rect', { class: 'chk', x: finX - 4, y: topY, width: 8, height: botY - topY }, fr);
-  svgEl('rect', { class: 'pfw', x: finX - 16, y: topY - 6, width: 32, height: botY - topY + 12, rx: 3 }, fr);
-  [[-16, topY - 6, 1, 1], [16, topY - 6, -1, 1], [-16, botY + 6, 1, -1], [16, botY + 6, -1, -1]].forEach(([x, y, dx, dy]) => svgEl('path', { class: 'pfc', d: `M${finX + x} ${y + dy * 9}V${y}H${finX + x + dx * 9}` }, fr));
-  text(fr, finX, topY - 14, L.end, { anchor: 'middle', size: G.fs + 2, cls: 'lab strong' });
-  const flash = svgEl('rect', { class: 'flash', x: finX - 16, y: topY - 6, width: 32, height: botY - topY + 12, rx: 3 }, svg);
-  // the review stand
-  const sx = wide ? 830 : 292, sy = wide ? botY - 66 : botY + 36;
+  // the track: one plate that forks into an approved lane and a rejected lane
+  const pts = [[-bl, mainY], [X0, mainY], [X1, aY], [X2, aY], [X2, aY + aH], [X1, aY + aH], [X1 - w * 0.025, cy], [X1, rY], [X2, rY], [X2, rY + rH], [X1, rY + rH], [X0, mainY + mainH], [-bl, mainY + mainH]];
+  svgEl('polygon', { class: 'lane', points: pts.map((p) => p.join(',')).join(' '), 'stroke-linejoin': 'round' }, svg);
+  seps(svg, -bl, X0 + 4, mainY + 5, rows, rp); seps(svg, X1 + 4, X2, aY + 5, aRows, rp); seps(svg, X1 + 4, X2, rY + 5, rRows, rp);
+  vline(svg, startX, mainY - 12, mainY + mainH + 12); vline(svg, tenX, mainY - 12, mainY + mainH + 12);
+  text(svg, startX, mainY + mainH + 30, L.mid, { anchor: 'middle', size: 16, cls: 'lab strong' });
+  text(svg, tenX, mainY + mainH + 30, L.end, { anchor: 'middle', size: 16, cls: 'lab strong' });
+  text(svg, X1 + 8, aY - 8, L.approved, { size: 14, cls: 'lab strong' });
+  text(svg, X1 + 8, rY - 8, L.rejected, { size: 14, cls: 'lab strong' });
+  // the LEGO Review stand: three side-on bricks, studs on top (brickSide), on the infield above the lane
   const stand = svgEl('g', { class: 'stand' }, svg);
-  [[0, 44, 160], [22, 22, 116], [44, 0, 72]].forEach(([dx, dy, w], i) => {
-    const bw = wide ? w : w * 0.82;
-    const bx = sx + (wide ? 0 : 0) + (wide ? dx : dx * 0.7);
-    svgEl('rect', { x: bx, y: sy + dy, width: bw, height: 22, rx: 2, fill: ['var(--ink-2)', 'var(--green)', 'var(--yellow)'][i], stroke: 'var(--ink)', 'stroke-width': 1.2 }, stand);
-    for (let k = 0; k < Math.floor(bw / 30); k++) svgEl('circle', { cx: bx + 15 + k * 30, cy: sy + dy - 1, r: 4, fill: ['var(--ink-2)', 'var(--green)', 'var(--yellow)'][i], stroke: 'var(--ink)', 'stroke-width': 0.8 }, stand);
+  const tier = 20 * Math.max(0.8, s), bw = [half * 2, half * 1.45, half * 0.9];
+  const sCol = ['var(--ink-2)', 'var(--green)', 'var(--yellow)'];
+  bw.forEach((bwid, i) => brickSide(stand, tenX - bwid / 2, mainY - 6 - tier * (i + 1), bwid, tier, sCol[i], Math.max(1, Math.round(bwid / 26))));
+  const jp = person(tier * 2.3, 'var(--purple)'); jp.removeAttribute('role'); jp.removeAttribute('aria-label'); jp.setAttribute('aria-hidden', 'true');
+  jp.setAttribute('x', tenX - tier * 0.6); jp.setAttribute('y', mainY - 6 - tier * 3 - tier * 2.3 - 3); stand.appendChild(jp);
+  text(stand, tenX + half + 10, mainY - 6 - tier * 2, L.stand, { size: 15, cls: 'lab strong' });
+  const judge = [tenX, mainY - 6 - tier * 3];
+  // runners, ranked by days to 10,000 across both packs: one mixed pack in one lane
+  const list = [];
+  packs.forEach((P, k) => P.offs.forEach((o) => list.push({ k, c: P.day + o })));
+  list.sort((a, b) => a.c - b.c);
+  const N = list.length, cols = Math.ceil(N / rows);
+  const rank = [0, 0]; const runners = [];
+  list.forEach((o, i) => {
+    const row = i % rows, col = Math.floor(i / rows), P = packs[o.k];
+    const y = mainY + 5 + row * rp + (rp - rh) / 2;
+    const r = runner(svg, { x: startX - 8 - rw - col * cp, y, s, fill: P.fill, cls: 'raw' });
+    const pr = rank[o.k]++, nR = P.offs.length, rws = o.k ? aRows : rRows, base = o.k ? aY : rY;
+    const fx = X2 - 12 - rw - Math.floor(pr / rws) * cp, fy = base + 5 + (pr % rws) * rp + (rp - rh) / 2;
+    runners.push({ g: r, i, k: o.k, sx: startX - 8 - rw - col * cp, qx: tenX - 10 - rw - col * cp, y, fx, fy, pr, last: pr === nR - 1 });
   });
-  text(stand, sx + (wide ? 80 : 60), sy - 10, L.stand, { anchor: 'middle', size: G.fs + 1, cls: 'lab strong' });
-  // judges
-  const judges = wide ? [[802, A + 30], [802, B + 30]] : [[236, botY + 30], [264, botY + 30]];
-  judges.forEach(([x, y]) => { const p = person(wide ? 50 : 42, 'var(--purple)'); p.removeAttribute('role'); p.removeAttribute('aria-label'); p.setAttribute('aria-hidden', 'true'); p.setAttribute('x', x); p.setAttribute('y', y); svg.appendChild(p); });
-  // runners
-  const runners = [], medals = [];
+  // stopwatches
+  const wr = watchR;
+  const wpos = tall ? [[w * 0.2, watchR + 12], [w * 0.55, watchR + 12]] : [[w * 0.93, aMid], [w * 0.93, rMid]];
+  const wk = [1, 0];            // watch 0 is Approved (top lane), watch 1 is Rejected
+  const watches = wk.map((k, j) => {
+    const P = packs[k];
+    const g = svgEl('g', { class: 'watch', transform: `translate(${wpos[j][0]} ${wpos[j][1]})` }, svg);
+    svgEl('rect', { x: -wr * 0.18, y: -wr - 8, width: wr * 0.36, height: 8, rx: 2, fill: 'var(--ink-2)', stroke: 'var(--ink)', 'stroke-width': 1.2 }, g);
+    svgEl('circle', { r: wr, fill: 'var(--page)', stroke: P.fill, 'stroke-width': 6 }, g);
+    svgEl('circle', { r: wr + 3, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.2 }, g);
+    for (let q = 0; q < 12; q++) { const a = q * Math.PI / 6; svgEl('line', { x1: Math.sin(a) * (wr - 7), y1: -Math.cos(a) * (wr - 7), x2: Math.sin(a) * (wr - 11), y2: -Math.cos(a) * (wr - 11), stroke: 'var(--ink-3)', 'stroke-width': 1.4 }, g); }
+    const hand = svgEl('line', { class: 'hand-l', x1: 0, y1: 0, x2: 0, y2: -(wr - 10), stroke: 'var(--ink-2)', 'stroke-width': 2, 'stroke-linecap': 'round' }, g);
+    const val = text(g, 0, wr * 0.36, '0', { anchor: 'middle', size: wr * 0.9, cls: 'big' });
+    text(g, 0, wr + 22, P.lab, { anchor: 'middle', size: 14, cls: 'lab strong' });
+    text(g, 0, wr + 38, L.days, { anchor: 'middle', size: 13, cls: 'lab' });
+    return { val, hand, day: Math.round(P.day) };
+  });
+  // medals handed to a runner at the front and one at the back of each pack
+  const medals = [];
   packs.forEach((P, k) => {
-    const order = P.offs.map((o, i) => ({ c: P.day + o, i })).sort((a, b) => a.c - b.c);
-    order.forEach((o, rank) => {
-      const row = rank % 3, col = Math.floor(rank / 3);
-      const y = lanes[k] + 4 + row * rp + (rp - rh) / 2;
-      const sxr = startX - 8 - rw - col * cp;
-      const fxr = finX + 24 + col * cp;
-      const r = runner(svg, { x: sxr, y, s, fill: P.fill, cls: 'raw' });
-      runners.push({ g: r, c: o.c, sx: sxr, fx: fxr, y, rank, k });
-    });
-    [0, order.length - 1].forEach((rank) => {          // medals to the front and the back of the pack
-      const r = runners.find((q) => q.k === k && q.rank === rank);
+    const rs = runners.filter((q) => q.k === k);
+    [rs.find((q) => q.pr === 0), rs.find((q) => q.last)].forEach((r) => {
       const m = svgEl('g', { class: 'medal' }, svg);
       svgEl('path', { d: 'M-5 -2 L-8 9 L-2 6 L0 11 L2 6 L8 9 L5 -2Z', fill: 'var(--red)', stroke: 'var(--ink)', 'stroke-width': 1 }, m);
       svgEl('circle', { cx: 0, cy: -5, r: 6.5, fill: 'var(--yellow)', stroke: 'var(--ink)', 'stroke-width': 1.3 }, m);
       svgEl('path', { d: 'M0 -9 L1.6 -5.6 L5 -5.4 L2.4 -3 L3.2 .5 L0 -1.4 L-3.2 .5 L-2.4 -3 L-5 -5.4 L-1.6 -5.6Z', fill: 'var(--ink)' }, m);
-      m._from = [judges[k][0] + (wide ? 8 : 0), judges[k][1] + 4];
-      m._to = [r.fx + rw / 2, r.y + rh * 0.42];
+      m._from = judge; m._to = [r.fx + rw / 2, r.fy + rh * 0.3];
       place(m, ...m._from); medals.push(m);
     });
   });
-  runners.sort((a, b) => a.c - b.c);
-  const TEND = Math.max(...runners.map((r) => r.c)) + 10, FIRST = runners[0].c;
-  let flashed = false, medalsOn = false;
-  const frame = (T) => {
+  // timeline (seconds): runners to the 10,000 line, split at the stand, stopwatches count, medals
+  const T1 = 2.4, T2a = 2.9, T2b = 5.0, T3a = 5.3, T3b = 7.0, T4 = 7.3, TEND = 8.2;
+  let medalsOn = false;
+  const frame = (t) => {
     runners.forEach((r) => {
-      let x;
-      if (T < r.c) x = lerp(r.sx, finX - rw / 2 - 2, clamp(T / r.c, 0, 1));
-      else x = lerp(finX - rw / 2 - 2, r.fx, ease(clamp((T - r.c) / 9, 0, 1)));
-      place(r.g, x, r.y);
+      let x, y = r.y;
+      const d1 = T1 * (0.7 + 0.3 * r.i / (N - 1));
+      x = lerp(r.sx, r.qx, ease(clamp(t / d1, 0, 1)));
+      const start = T2a + (r.i / (N - 1)) * (T2b - T2a) * 0.55, u = clamp((t - start) / ((T2b - T2a) * 0.45), 0, 1);
+      if (u > 0) {
+        const f = ease(u), cut = 0.45;
+        if (f < cut) x = lerp(r.qx, X0 - rw - 4, ease(f / cut));
+        else { const g2 = ease((f - cut) / (1 - cut)); x = lerp(X0 - rw - 4, r.fx, g2); y = lerp(r.y, r.fy, g2); }
+      }
+      place(r.g, x, y);
     });
-    watches.forEach((w) => {
-      const v = Math.min(T, w.day);
-      w.val.textContent = Math.round(v);
-      w.hand.setAttribute('transform', `rotate(${(v * 3.1) % 360})`);
-    });
-    if (T >= FIRST && !flashed) { flashed = true; flash.classList.add('pop'); setTimeout(() => flash.classList.remove('pop'), 90); }
-    if (T >= TEND - 2 && !medalsOn) { medalsOn = true; medals.forEach((m, i) => { m.style.transitionDelay = `${i * 0.18}s`; place(m, ...m._to); m.classList.add('on'); }); }
+    const f3 = ease(clamp((t - T3a) / (T3b - T3a), 0, 1));
+    watches.forEach((wt) => { const v = wt.day * f3; wt.val.textContent = Math.round(v); wt.hand.setAttribute('transform', `rotate(${(v * 3.1) % 360})`); });
+    const on = t >= T4;
+    if (on !== medalsOn) { medalsOn = on; medals.forEach((m, i) => { m.style.transitionDelay = `${i * 0.18}s`; place(m, ...(on ? m._to : m._from)); m.classList.toggle('on', on); }); }
   };
   frame(0);
+  let raf = 0;
   return {
     frame, TEND,
     play(instant) {
-      if (instant) { svg.classList.add('instant'); frame(TEND + 20); return; }
+      cancelAnimationFrame(raf);
+      if (instant) { svg.classList.add('instant'); frame(TEND + 5); return; }
       let t0 = null;
-      const step = (now) => { if (t0 === null) t0 = now; const T = clamp((now - t0) / 6800, 0, 1) * (TEND + 4); frame(T); if (T < TEND + 4) requestAnimationFrame(step); else frame(TEND + 20); };
-      requestAnimationFrame(step);
+      const step = (now) => { if (t0 === null) t0 = now; const t = (now - t0) / 1000; frame(t); if (t < TEND) raf = requestAnimationFrame(step); else frame(TEND + 5); };
+      raf = requestAnimationFrame(step);
     },
   };
 }
@@ -288,103 +309,148 @@ export function mount(app) {
   const sec = document.createElement('section');
   sec.id = id; sec.className = 'sec-pace pace';
   sec.dataset.verdict = 'yes,no';
+  sec.style.setProperty('--acc', 'var(--green)');
   const dots = [L.start, L.mid, L.end];
+  const gq = C.guessQ;
   sec.innerHTML = `
   <div class="pace-pin">
     <div class="pace-world">
-      <div class="pace-screen" data-i="0"><div class="ps-in">
-        <header class="ps-head">
-          <p class="kicker">${C.kicker}</p>
-          ${t(C.title, 'h2', 'ps-title')}
-          ${t(C.lead, 'p', 'ps-lead')}
-        </header>
-        <div class="pace-viz"><svg class="pace-svg" role="img"></svg></div>
-        <div class="guess" role="group" aria-labelledby="pace-q">
-          <div class="g-q">
-            ${t(C.guessQ, 'p', 'gq').replace('<p ', '<p id="pace-q" ')}
-            <div class="g-row"><input type="range" min="0" max="10" step="1" value="5" aria-labelledby="pace-q"><output class="g-out" aria-live="polite"></output></div>
+      <div class="pace-screen" data-i="0"><div class="ps-in grid">
+        <div class="ps-copy">
+          <span class="hunch-badge">${C.kicker}</span>
+          <h2 class="hunch-q ps-title">${C.title.text}</h2>
+          ${T(C.lead, 'p', 'ps-lead')}
+          <div class="guess" role="group" aria-labelledby="pace-q">
+            <p id="pace-q" class="gq">${gq.text}</p>
+            <div class="g-slider">
+              <input type="range" min="0" max="2" step="1" value="1" aria-labelledby="pace-q">
+              <div class="g-stops" aria-hidden="true">${C.choices.map((c, i) => `<button type="button" tabindex="-1" data-v="${i}">${c}</button>`).join('')}</div>
+            </div>
+            <div class="g-row"><output class="g-out" aria-live="polite"></output>
+              <div class="g-btns"><button type="button" class="btn lock">${C.lock}</button><button type="button" class="link skip">${C.skip}</button></div></div>
           </div>
-          <div class="g-btns"><button type="button" class="btn lock">${C.lock}</button><button type="button" class="link skip">${C.skip}</button></div>
         </div>
+        <div class="ps-slot"><p class="viz-title">Fast starters: how many reach 1,000?</p><div class="pace-viz"><svg class="pace-svg" role="img"></svg></div></div>
       </div></div>
       <div class="pace-screen" data-i="1"><div class="ps-in">
-        <header class="ps-head two">${C.g1.map((b, i) => t(b, 'p', i ? 'ps-lead' : 'ps-big')).join('')}</header>
-        <div class="pace-viz"><svg class="pace-svg" role="img"></svg></div>
+        <div class="ps-copy two">${T(C.g1[0], 'p', 'ps-big beat b1')}${T(C.g1[1], 'p', 'ps-big beat b2 dim')}</div>
+        <div class="ps-slot"><p class="viz-title">Share reaching 1,000 supporters, by how fast they started</p><div class="pace-viz"><svg class="pace-svg" role="img"></svg></div></div>
       </div></div>
       <div class="pace-screen" data-i="2"><div class="ps-in">
-        <header class="ps-head">${t(C.g2, 'p', 'ps-big g2')}</header>
-        <div class="pace-viz"><svg class="pace-svg" role="img"></svg></div>
+        <div class="ps-copy">${T(C.g2, 'p', 'ps-big g2')}</div>
+        <div class="ps-slot"><p class="viz-title">Days to reach 10,000: approved vs rejected</p><div class="pace-viz"><svg class="pace-svg" role="img"></svg></div></div>
       </div></div>
     </div>
-    <nav class="pace-dots" aria-label="${C.title.text}">${dots.map((d, i) => `<button type="button" data-i="${i}" aria-label="${d}"><i></i><span>${d}</span></button>`).join('')}</nav>
+    <nav class="pace-dots" aria-label="${C.title.text}"><i class="fill"></i>${dots.map((d, i) => `<button type="button" data-i="${i}" aria-label="${d}"><i></i><span>${d}</span></button>`).join('')}</nav>
   </div>`;
   app.appendChild(sec);
 
   const pin = sec.querySelector('.pace-pin'), world = sec.querySelector('.pace-world');
   const screens = [...sec.querySelectorAll('.pace-screen')];
   const svgs = [...sec.querySelectorAll('.pace-svg')];
+  const vizs = [...sec.querySelectorAll('.pace-viz')];
   const slider = sec.querySelector('input[type=range]'), out = sec.querySelector('.g-out');
-  const dotBtns = [...sec.querySelectorAll('.pace-dots button')];
+  const stops = [...sec.querySelectorAll('.g-stops button')];
+  const dotBtns = [...sec.querySelectorAll('.pace-dots button')], dotFill = sec.querySelector('.pace-dots .fill');
+  const b2 = sec.querySelector('.beat.b2');
 
   let still = reduced(), tall = innerWidth < 900;
-  let g1, g2, g3, played = [false, false, false], decided = false, cur = 0;
-  let P = 0, S = 0, D2 = 0, D3 = 0, TOTAL = 0;
+  let g1, g2, g3, played = { h0: false, h1: false, g2: false }, decided = false, cur = 0;
+  let P = 0, S = 0, D2a = 0, D2b = 0, D3 = 0, TOTAL = 0, lastW = 0, lastH = 0;
 
-  // ---------- (re)build the three scenes for the current layout ----------
+  // ---------- size the three slots, then (re)build the scenes inside them ----------
   const aria = () => {
-    svgs[0].setAttribute('aria-label', `${unit(slider.value)}. ${L.start}, ${L.mid}.`);
-    svgs[1].setAttribute('aria-label', `${L.heat1}: ${pct(FS.within_1_day.reach_1k)}, n = ${num(FS.within_1_day.n)}. ${L.heat2}: ${pct(FS.after_14_days.reach_1k)}, n = ${num(FS.after_14_days.n)}.`);
-    svgs[2].setAttribute('aria-label', `${L.rejected}: ${Math.round(SP.median_n)} ${L.days}, n = ${SP.n_not}. ${L.approved}: ${Math.round(SP.median_a)} ${L.days}, n = ${SP.n_approved}. ${L.stand}.`);
+    svgs[0].setAttribute('aria-label', `${C.choices[slider.value]}: ${SHOW[slider.value]} of 10 fast starters shown at the ${L.mid} line. ${L.start}, ${L.mid}.`);
+    svgs[1].setAttribute('aria-label', `${L.heat1}: ${pct(FS.within_1_day.reach_1k)} reached ${L.mid}, n = ${num(FS.within_1_day.n)}. ${L.heat2}: ${pct(FS.after_14_days.reach_1k)}, n = ${num(FS.after_14_days.n)}.`);
+    svgs[2].setAttribute('aria-label', `${L.rejected}: ${Math.round(SP.median_n)} ${L.days}, n = ${SP.n_not}. ${L.approved}: ${Math.round(SP.median_a)} ${L.days}, n = ${SP.n_approved}. They run in one lane to ${L.end}, then split at ${L.stand}.`);
+  };
+  const size = () => {
+    const vh = pin.clientHeight || innerHeight, vw = innerWidth;
+    const reserve = tall ? 70 : 124;                         // room for the progress track at the bottom
+    const pad = tall ? 14 : 28;
+    screens.forEach((scr, i) => {
+      const ps = scr.querySelector('.ps-in'), copy = scr.querySelector('.ps-copy'), slot = scr.querySelector('.ps-slot'), viz = vizs[i];
+      const title = slot.querySelector('.viz-title');
+      viz.style.height = '0px';
+      const cs = getComputedStyle(ps), gapY = parseFloat(cs.rowGap) || 0;
+      let h;
+      if (i === 0 && !tall) h = vh - pad * 2 - reserve - title.offsetHeight - 10;
+      else h = vh - pad - reserve - copy.offsetHeight - gapY - title.offsetHeight - 16;
+      h = clamp(h, tall ? 180 : 240, tall ? 520 : 600);
+      if (i === 1 && !tall) h = Math.min(h, 400);
+      if (i === 2 && !tall) h = Math.min(h, 420);
+      viz.style.height = h + 'px';
+    });
   };
   const build = () => {
-    const G = GEO[tall ? 'tall' : 'wide'];
-    svgs.forEach((s) => { s.replaceChildren(); s.classList.remove('go', 'instant'); });
-    const hs = { 0: G.name === 'wide' ? 430 : 432, 1: G.name === 'wide' ? 332 : 392, 2: G.name === 'wide' ? 460 : 494 };
-    svgs.forEach((s, i) => { s.setAttribute('viewBox', `0 0 ${G.W} ${hs[i]}`); s.setAttribute('preserveAspectRatio', 'xMidYMid meet'); });
-    g1 = buildGuess(svgs[0], G); g2 = buildGate1(svgs[1], G); g3 = buildGate2(svgs[2], G);
-    g1.setN(+slider.value); g2.drawGhosts(state.paceGuess);
-    if (still || played[1]) g2.play(true);
-    if (still || played[2]) g3.play(true);
+    size();
+    svgs.forEach((s, i) => {
+      s.replaceChildren(); s.classList.remove('go0', 'go1', 'instant');
+      const r = vizs[i].getBoundingClientRect(), scr = screens[i].getBoundingClientRect();
+      const w = r.width, h = parseFloat(vizs[i].style.height) || r.height;
+      s.setAttribute('viewBox', `0 0 ${w} ${h}`); s.setAttribute('width', w); s.setAttribute('height', h);
+      // how far the slot is from the screen's edges: the track runs to them (full bleed)
+      s._ctx = { w, h, bl: Math.max(0, r.left - scr.left), br: Math.max(0, scr.right - r.right), tall };
+    });
+    g1 = buildGuess(svgs[0], svgs[0]._ctx); g2 = buildGate1(svgs[1], svgs[1]._ctx); g3 = buildGate2(svgs[2], svgs[2]._ctx);
+    g1.setN(SHOW[slider.value]); g2.drawGhosts(state.paceGuess);
+    if (still || played.h0) g2.playHeat(0, true);
+    if (still || played.h1) g2.playHeat(1, true);
+    if (still || played.g2) g3.play(true);
+    b2.classList.toggle('dim', !(still || played.h1));
     aria();
   };
 
-  // ---------- the guess ----------
-  const syncGuess = () => { out.textContent = unit(slider.value); slider.setAttribute('aria-valuetext', unit(slider.value)); slider.style.setProperty('--p', slider.value * 10 + '%'); g1.setN(+slider.value); aria(); };
+  // ---------- the guess: a three-stop slider ----------
+  const syncGuess = () => {
+    const v = +slider.value;
+    out.textContent = C.choices[v]; slider.setAttribute('aria-valuetext', C.choices[v]);
+    slider.style.setProperty('--p', v * 50 + '%');
+    stops.forEach((b, i) => b.classList.toggle('on', i === v));
+    g1.setN(SHOW[v]); aria();
+  };
   slider.addEventListener('input', syncGuess);
+  stops.forEach((b) => b.addEventListener('click', () => { slider.value = b.dataset.v; syncGuess(); }));
   const next = () => (still ? screens[1].scrollIntoView({ behavior: 'auto', block: 'start' }) : goto(1));
-  sec.querySelector('.lock').addEventListener('click', () => { decided = true; state.set('paceGuess', +slider.value); next(); });
+  const lock = sec.querySelector('.lock');
+  lock.addEventListener('click', () => { decided = true; state.set('paceGuess', +slider.value); next(); });
   sec.querySelector('.skip').addEventListener('click', () => { decided = true; state.set('paceGuess', null); next(); });
-  state.on('paceGuess', (n) => { g2.drawGhosts(n); sec.classList.toggle('locked', n !== null && n !== undefined); });
+  state.on('paceGuess', (n) => {
+    g2.drawGhosts(n);
+    const locked = n !== null && n !== undefined;
+    sec.classList.toggle('locked', locked);
+    lock.textContent = locked ? `✓ ${C.lock}` : C.lock;
+  });
 
   // ---------- companion marshal follows the guide choice ----------
   document.addEventListener('guide', (e) => {
     const name = e.detail && GUIDES[e.detail.name] ? e.detail.name : guideName();
-    const old = svgs[0].querySelector('svg:last-of-type'); // the companion is the last nested svg added
-    const n = GUIDES[name](tall ? 56 : 96); n.removeAttribute('role'); n.removeAttribute('aria-label'); n.setAttribute('aria-hidden', 'true');
-    if (old) { n.setAttribute('x', old.getAttribute('x')); n.setAttribute('y', old.getAttribute('y')); old.replaceWith(n); }
+    const old = svgs[0].querySelector('svg.companion'); if (!old) return;
+    const n = GUIDES[name](+old.getAttribute('height')); n.classList.add('companion'); n.removeAttribute('role'); n.removeAttribute('aria-label'); n.setAttribute('aria-hidden', 'true');
+    n.setAttribute('x', old.getAttribute('x')); n.setAttribute('y', old.getAttribute('y')); old.replaceWith(n);
   });
 
-  // ---------- scroll maths ----------
+  // ---------- scroll maths: about 80vh of scroll per beat ----------
   const secTop = () => sec.getBoundingClientRect().top + scrollY;
-  const offsets = () => [P * 0.35, P + S + D2 * 0.5, P + S + D2 + S + D3 * 0.5];
+  const offsets = () => [P * 0.35, P + S + D2a * 0.5, P + S + D2a + D2b + S + D3 * 0.4];
   const goto = (i) => scrollTo({ top: secTop() + offsets()[clamp(i, 0, 2)], behavior: reduced() ? 'auto' : 'smooth' });
   const layout = () => {
     const nowTall = innerWidth < 900, nowStill = reduced();
-    const rebuild = nowTall !== tall || nowStill !== still || !g1;
+    const rebuild = nowTall !== tall || nowStill !== still || !g1 || Math.abs(innerWidth - lastW) > 40 || Math.abs(innerHeight - lastH) > 90;
     tall = nowTall; still = nowStill;
-    sec.classList.toggle('still', still);
-    if (rebuild) build();
+    sec.classList.toggle('still', still); sec.classList.toggle('tall', tall);
+    if (rebuild) { lastW = innerWidth; lastH = innerHeight; build(); syncGuess(); }
     const vh = pin.clientHeight || innerHeight;
-    P = vh * 0.6; S = vh * 0.7; D2 = vh * 0.4; D3 = vh * 0.5;
-    TOTAL = P + S + D2 + S + D3;
+    P = vh * 0.9; S = vh * 0.55; D2a = vh * 0.8; D2b = vh * 0.8; D3 = vh * 1.0;
+    TOTAL = P + S + D2a + D2b + S + D3;
     sec.style.height = still ? '' : `${vh + TOTAL}px`;
     update();
   };
   const panAt = (o) => {
     if (o <= P) return 0;
     if (o <= P + S) return ease((o - P) / S);
-    if (o <= P + S + D2) return 1;
-    if (o <= P + S + D2 + S) return 1 + ease((o - P - S - D2) / S);
+    if (o <= P + S + D2a + D2b) return 1;
+    if (o <= P + S + D2a + D2b + S) return 1 + ease((o - P - S - D2a - D2b) / S);
     return 2;
   };
   let ticking = false;
@@ -394,18 +460,21 @@ export function mount(app) {
     const o = clamp(scrollY - secTop(), 0, TOTAL);
     const pan = panAt(o);
     world.style.transform = `translate3d(${(-pan * 100 / 3).toFixed(4)}%,0,0)`;
+    dotFill.style.width = `${(pan / 2) * 100}%`;
     const idx = Math.round(pan);
-    if (idx !== cur) { cur = idx; }
-    dotBtns.forEach((b, i) => { b.setAttribute('aria-current', i === idx ? 'step' : 'false'); b.classList.toggle('on', i === idx); });
+    if (idx !== cur) cur = idx;
+    dotBtns.forEach((b, i) => { b.setAttribute('aria-current', i === idx ? 'step' : 'false'); b.classList.toggle('on', i <= idx); });
     screens.forEach((s, i) => { s.classList.toggle('here', i === idx); s.inert = Math.abs(pan - i) > 0.6; });
     // scrolling past the guess without locking in counts as a skip
     if (!decided && o > P + S * 0.15) { decided = true; state.set('paceGuess', null); }
-    if (pan > 0.8 && !played[1]) { played[1] = true; g2.play(false); }
-    if (pan > 1.8 && !played[2]) { played[2] = true; g3.play(false); }
+    if (pan > 0.8 && !played.h0) { played.h0 = true; g2.playHeat(0, false); }
+    // Heat 2 starts only once Heat 1 has had its beat
+    if (o > P + S + D2a && !played.h1) { played.h1 = true; g2.playHeat(1, false); b2.classList.remove('dim'); }
+    if (pan > 1.8 && !played.g2) { played.g2 = true; g3.play(false); }
   };
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   addEventListener('scroll', req, { passive: true });
-  addEventListener('resize', layout);
+  addEventListener('resize', () => { layout(); });
   matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', layout);
 
   // ---------- side-swipe, arrow keys, dots ----------
@@ -424,7 +493,7 @@ export function mount(app) {
   pin.addEventListener('focusin', (e) => { const s = e.target.closest('.pace-screen'); if (s && !still) { const i = +s.dataset.i; if (i !== cur) goto(i); } });
   document.addEventListener('keydown', (e) => {
     if (still || e.altKey || e.ctrlKey || e.metaKey || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
-    if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+    if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;   // the slider needs its arrow keys
     const r = sec.getBoundingClientRect();
     if (r.top > innerHeight * 0.3 || r.bottom < innerHeight * 0.7) return;     // only while the race is on screen
     e.preventDefault(); goto(cur + (e.key === 'ArrowRight' ? 1 : -1));
@@ -434,4 +503,6 @@ export function mount(app) {
   layout();
   syncGuess();
   if (state.paceGuess !== null && state.paceGuess !== undefined) { decided = true; slider.value = state.paceGuess; syncGuess(); }
+  // fonts / late layout can change the copy height: measure again once everything has settled
+  addEventListener('load', () => { lastW = 0; layout(); });
 }
