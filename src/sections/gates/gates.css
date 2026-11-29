@@ -17,10 +17,10 @@
 .sec-gates svg.viz{overflow:hidden}
 
 /* scroll-driven line-up: room to read each beat before the next */
-.sec-gates .step{min-height:100vh}
+.sec-gates .step{min-height:85vh}
 .sec-gates .step:first-child{min-height:60vh;justify-content:flex-start;padding-top:10vh}
 @media (min-width:900px){.sec-gates .scrolly .stage{justify-content:flex-start;padding-top:10vh}}
-.sec-gates .steps{padding-bottom:40vh}
+.sec-gates .steps{padding-bottom:12vh}
 @media (max-width:899px){
   .sec-gates .step{min-height:120svh;justify-content:flex-start}
   .sec-gates .step:first-child{min-height:100svh;justify-content:flex-start}
