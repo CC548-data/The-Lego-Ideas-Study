@@ -6,6 +6,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import { journey } from './ui/journey.js';
 import './ui/companion-follow.js';
+import './ui/detective-jump.js';
 
 // Each folder in src/sections/ exports { id, mount(app) }. ORDER is the story order;
 // a section that does not exist yet is skipped. Add ?only=<id> to the URL to mount one.
