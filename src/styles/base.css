@@ -155,8 +155,9 @@ body.on-curtains #draft-toggle,body.on-stage #draft-toggle{display:none}
   .step.on > .card > *:first-child::before{content:'';position:absolute;left:-18px;top:.25em;bottom:.25em;width:5px;border-radius:3px;background:var(--acc, var(--yellow))}
 }
 /* Hunch badge: makes each hunch read as a hypothesis being tested. */
-.hunch-badge{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-family:var(--display);font-weight:var(--display-w);font-size:clamp(16px,1.4vw,20px);letter-spacing:.02em;color:var(--ink);background:var(--acc, var(--yellow));border:1.5px solid var(--ink);border-radius:999px;padding:4px 14px 4px 10px;box-shadow:2px 2px 0 var(--ink)}
-.hunch-badge::before{content:'?';display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--page);border:1.5px solid var(--ink);font-size:14px}
+.hunch-badge{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-family:var(--display);font-weight:var(--display-w);font-size:clamp(16px,1.4vw,20px);letter-spacing:.02em;color:var(--ink);background:color-mix(in srgb,var(--acc, var(--yellow)) 24%,var(--page));border:1.5px solid var(--ink);border-radius:999px;padding:4px 14px 4px 10px;box-shadow:2px 2px 0 var(--acc, var(--ink))}
+/* light tint of the hunch colour behind dark text, so the label reads clearly on every accent (green, blue, orange, purple) */
+.hunch-badge::before{content:'?';display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--page);border:2.5px solid var(--acc, var(--ink));font-size:14px}
 .hunch-q{font-size:clamp(36px,4.4vw,64px);text-wrap:balance}
 /* Every chart gets a title above it. */
 .viz-title{font-family:var(--display);font-weight:var(--display-w);font-size:clamp(15px,1.25vw,19px);color:var(--ink);margin:0 0 8px;letter-spacing:var(--track)}
