@@ -86,3 +86,4 @@
 .det-say.on{opacity:1;transform:none}
 @media (max-width:899px){.det-say{left:62px;bottom:74px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){.det-say{transition:none}}
+.sec-rules .rl-page{width:auto;flex:1 1 auto;min-width:0;grid-template-columns:minmax(0,1fr)}   /* fill the row inside its margins (width:100% + margins made phones scroll sideways) */

@@ -52,3 +52,6 @@
 @media (prefers-reduced-motion:reduce){.sec-fanshop .fs-box.out{animation:none}.sec-fanshop .fs-open.go .pb{animation:none}}
 /* breathing room: the result sits clear of the shelf above and the subject grid below */
 .sec-fanshop .fs-out{margin-top:clamp(28px,5vh,56px);margin-bottom:clamp(48px,9vh,96px)}
+/* round 3: more room after the result, and about 10% more space around the bridge line */
+.sec-fanshop .fs-out{margin-bottom:clamp(64px,12vh,120px)}
+.sec-fanshop .fs-store{margin-top:clamp(53px,9vh,106px);padding-bottom:clamp(20px,4vh,44px)}

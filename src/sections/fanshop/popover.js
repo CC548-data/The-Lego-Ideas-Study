@@ -26,18 +26,17 @@ export function sortingPopover(host) {
   const pop = document.createElement('div');
   pop.id = id; pop.className = 'sort-pop'; pop.hidden = true; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'How the ideas were sorted');
   pop.innerHTML = `<p class="sp-h">How the ideas were sorted</p><ul>${BULLETS.map((b) => `<li>${b}</li>`).join('')}</ul><button type="button" class="sp-x">Close</button>`;
-  host.style.position = host.style.position || 'relative';
-  host.appendChild(pop);
+  // A centred panel on the page itself (not inside the copy), so it is never clipped, never runs off the screen
+  // and never widens the page on phones.
+  document.body.appendChild(pop);
   const set = (on) => {
     pop.hidden = !on; btn.setAttribute('aria-expanded', on);
-    pop.classList.remove('up');
-    if (on) { const r = pop.getBoundingClientRect(); if (r.bottom > innerHeight - 70 && host.getBoundingClientRect().top > r.height + 20) pop.classList.add('up'); }
     if (on) pop.querySelector('.sp-x').focus({ preventScroll: true });
   };
   btn.addEventListener('click', (e) => { e.stopPropagation(); set(pop.hidden); });
   pop.querySelector('.sp-x').addEventListener('click', () => { set(false); btn.focus({ preventScroll: true }); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { set(false); btn.focus({ preventScroll: true }); } });
-  document.addEventListener('click', (e) => { if (!pop.hidden && !pop.contains(e.target)) set(false); });
+  document.addEventListener('click', (e) => { if (!pop.hidden && !pop.contains(e.target) && e.target !== btn) { set(false); btn.focus({ preventScroll: true }); } });
 }
 
 // Wrap the key numbers in <b> (copy hierarchy). Leaves tags alone.

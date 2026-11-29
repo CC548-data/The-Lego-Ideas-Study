@@ -95,7 +95,11 @@ export function mount(app) {
     licence.hidden = !f.legoMakes;
     key.textContent = 'One brick = one idea | Gold = became a set | Blue = reached 10,000 supporters | Grey = the rest';
     open.classList.add('go');
-    sec.querySelector('.fs-out').scrollIntoView({ block: 'end', behavior: reduced() ? 'auto' : 'smooth' });
+    // once the pile has been drawn, nudge the page so the result is in view
+    setTimeout(() => {
+      const r = sec.querySelector('.fs-out').getBoundingClientRect();
+      if (r.top > innerHeight * 0.4) scrollBy({ top: r.top - innerHeight * 0.18, behavior: reduced() ? 'auto' : 'smooth' });
+    }, 250);
   }
   function noMatch() {
     open.hidden = true; none.hidden = false; key.textContent = '';
