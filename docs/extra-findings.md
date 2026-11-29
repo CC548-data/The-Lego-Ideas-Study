@@ -88,21 +88,6 @@ The main story uses the first step only. The same pattern holds at every step. I
 - Of those that took more than two weeks (n 1,223), 0.1% did.
 - Two thirds of all ideas that reached 10,000 had hit 100 supporters within their first day.
 
-## 6. Famous names, franchise by franchise
-
-These are first-pass counts from title matches in the classification workbook, to be checked by hand before they are used on the "favourite IP" screen.
-
-| Franchise | Ideas | Sets |
-|---|---|---|
-| Star Wars | 265 | 0 |
-| Lord of the Rings / The Hobbit | 128 | 0 |
-| Mario / Zelda | 114 | 0 |
-| Minecraft | 107 | 1 |
-| Studio Ghibli | 63 | 0 (4 in review) |
-| Doctor Who | 57 | 1 |
-
-Licences that LEGO already makes draw hundreds of fan ideas and no sets. Since April 2017, the rules don't allow new ideas on those licences.
-
 ---
 
 *See also: Methods, "How the ideas were sorted", for the categorisation model and its rules.*
