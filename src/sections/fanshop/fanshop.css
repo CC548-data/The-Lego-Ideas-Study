@@ -50,3 +50,5 @@
   .sec-fanshop .al{font-size:8.5px}
 }
 @media (prefers-reduced-motion:reduce){.sec-fanshop .fs-box.out{animation:none}.sec-fanshop .fs-open.go .pb{animation:none}}
+/* breathing room: the result sits clear of the shelf above and the subject grid below */
+.sec-fanshop .fs-out{margin-top:clamp(28px,5vh,56px);margin-bottom:clamp(48px,9vh,96px)}
