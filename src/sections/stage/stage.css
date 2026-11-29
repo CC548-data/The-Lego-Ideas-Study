@@ -143,3 +143,7 @@ body.on-stage #journey,body.on-curtains #journey{opacity:0!important;pointer-eve
 @keyframes stg-dance{0%{transform:translateX(-5px) rotate(-7deg)}50%{transform:translateX(0) translateY(-5px) rotate(0)}100%{transform:translateX(5px) rotate(7deg)}}
 .sec-stage .rig.closed .walk.ppl svg,.sec-stage .rig.closed .party span{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.sec-stage .rig.wide .walk.ppl svg,.sec-stage .rig.wide .party span{animation:none}}
+
+/* room between the detective and the companion for the golden egg */
+.sec-stage .party{gap:56px}
+@media (max-width:899px){.sec-stage .party{gap:40px}}
