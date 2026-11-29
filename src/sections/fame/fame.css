@@ -52,3 +52,6 @@
 @media (prefers-reduced-motion:reduce){.sec-fame .club-sign .bulb,.sec-fame .club-sign .spark{animation:none}}
 /* the key sits centred under the queues and door, like the queue labels */
 .sec-fame .viz-legend{text-align:center}
+/* the last beat ("So why do ideas based on third-party IP…") lines up with the middle of the winning-78 panel
+   instead of resting near the bottom of the screen when the section ends */
+@media (min-width:900px){.sec-fame.scrolly .steps{padding-bottom:19vh}}
