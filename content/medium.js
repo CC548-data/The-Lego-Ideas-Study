@@ -56,9 +56,10 @@ export const funnel = {
 // Row 15 · Funnel close (guess result + closing line)
 export const funnelClose = {
   // {X} the guess, {Y} percent, {D} higher/lower, {N} times
-  near: 'Your guess of {X} was almost spot on: the actual result was 78.',
-  times: 'Your guess of {X} was {N} times the actual result: 78.',
-  pct: 'Your guess of {X} was {Y}% {D} than the actual result: 78.',
+  title: 'Where your guess landed',
+  near: 'Your guess was almost spot on.',
+  times: 'Your guess was {N} times the actual result.',
+  pct: 'Your guess was {Y}% {D} than the actual result.',
   close: T('It truly is no small feat to transform from a Lego Idea to an on-shelf Lego&nbsp;Set.<br>Fan odds of success are 1&nbsp;in&nbsp;423.'),
   yourGuess: 'Your guess', actual: 'Actual', more: 'keeps going...',
 };
