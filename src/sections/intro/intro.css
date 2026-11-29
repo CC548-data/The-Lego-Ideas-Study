@@ -45,3 +45,11 @@
 .sec-intro .ip-group.on .ip{opacity:1}
 .sec-intro .intro-h{font-size:clamp(30px,3.4vw,46px);margin-bottom:.15em;text-wrap:balance}
 @media (max-width:899px){.sec-intro .ip-group{min-height:80svh}.sec-intro .intro-h{font-size:28px}}
+
+/* the project paragraphs share the second screen */
+.sec-intro .ip-group2{min-height:70vh}
+.sec-intro .ip-group{gap:1em}
+@media (max-width:899px){.sec-intro .ip-group2{min-height:64svh}}
+.sec-intro .ip-group{min-height:72vh}
+.sec-intro .ip-group2{min-height:64vh}
+@media (max-width:899px){.sec-intro .goose-pop .shrug-q{font-size:26px;top:-20px}.sec-intro .ip-group{min-height:66svh}.sec-intro .ip-group2{min-height:60svh}}

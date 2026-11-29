@@ -17,7 +17,7 @@ export function mount(app) {
   // The first three paragraphs (the 1%, CUUSOO to LEGO Ideas, the question) read together on one screen,
   // under a heading; the project paragraphs that follow keep a screen each.
   const head = `<h2 class="intro-h">${intro.heading.text}</h2>`;
-  const html = `<div class="intro-col"><div class="ip-group">${head}${paras.slice(0, 3).join('')}</div>${paras.slice(3).join('')}</div>`;
+  const html = `<div class="intro-col"><div class="ip-group">${head}${paras.slice(0, 3).join('')}</div><div class="ip-group ip-group2">${paras.slice(3).join('')}</div></div>`;
   const sec = makeSection(app, { id, cls: 'intro-read', html });
   sec.style.setProperty('--acc', 'var(--yellow)');
   const items = [...sec.querySelectorAll('.ip')];
@@ -87,15 +87,18 @@ export function mount(app) {
   const set = (i) => {
     if (i === on) return; on = i;
     items.forEach((el, k) => el.classList.toggle('on', k === i));
-    const grp = sec.querySelector('.ip-group'); if (grp) grp.classList.toggle('on', i >= 0 && i <= 2);
+    const [g1, g2] = sec.querySelectorAll('.ip-group'); if (g1) g1.classList.toggle('on', i >= 0 && i <= 2); if (g2) g2.classList.toggle('on', i >= 3);
     if (i >= 0 && i <= 2 && qEl && qEl._loop && !qEl._loop.classList.contains('drawn')) {   // the question is circled once its screen is being read
       setTimeout(() => { qEl._loop.classList.add('drawn'); qEl._path.style.strokeDashoffset = 0; }, rm ? 0 : 700);
     }
     clearTimeout(tm);
-    if (lay) { lay._place(); lay.classList.toggle('on', i === 3); }
+    if (lay) { lay._place(); lay.classList.toggle('on', i >= 3); if (i < 3) lay.classList.remove('shrug'); }   // the project paragraphs share a screen: goose first, shrug after
     if (shrug) {
       shrug._place(); shrug.classList.remove('on', 'shrug');
-      if (i === items.length - 1) { shrug.classList.add('on'); if (rm) shrug.classList.add('shrug'); else tm = setTimeout(() => shrug.classList.add('shrug'), 700); }
+      if (i >= 3 && lay) {   // one goose: it pops up beside 'golden goose', lays its egg, then shrugs with a '?' (the spoiler)
+        if (!lay.querySelector('.shrug-q')) { const q = document.createElement('span'); q.className = 'shrug-q'; q.textContent = '?'; lay.appendChild(q); }
+        if (rm) lay.classList.add('shrug'); else tm = setTimeout(() => lay.classList.add('shrug'), 1700);
+      }
     }
   };
   // The active paragraph is the one whose middle is nearest the middle of the screen.
