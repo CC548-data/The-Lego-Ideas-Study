@@ -26,18 +26,43 @@ export function mount(app) {
       <p class="status" role="status" aria-live="polite">${C.idle.text}</p>
     </div>
     <div id="trailhead" class="trailhead" hidden>
-      <p class="th-line">${G.trailhead.text}</p>
+      <div class="th-sign"><div class="th-hang"><span class="th-cord l" aria-hidden="true"></span><span class="th-cord r" aria-hidden="true"></span>
+        <div class="marquee"><span class="mq-studs" aria-hidden="true"></span><b class="th-name"></b></div></div></div>
+      <p class="th-line"></p>
       <div class="party" role="img" aria-label="The brick-built detective and the companion stand together at the trail head."><span class="det"></span><span class="pal"></span></div>
       <div class="trail" aria-hidden="true"></div>
     </div>` });
   const head = sec.querySelector('#trailhead');
   head.querySelector('.det').appendChild(detective(150));
   const pal = head.querySelector('.pal');
-  new IntersectionObserver(([e]) => { head.classList.toggle('in', e.isIntersecting); document.body.classList.toggle('on-start', e.isIntersecting); }, { threshold: 0.3 }).observe(head);
+  let headSeen = false;
+  new IntersectionObserver(([e]) => {
+    headSeen = e.isIntersecting;
+    if (e.isIntersecting && !head.classList.contains('in')) setTimeout(() => head.classList.add('dropped'), reduced() ? 0 : 1500);
+    if (e.isIntersecting) head.classList.add('in');
+    document.body.classList.toggle('on-start', e.isIntersecting);
+  }, { threshold: 0.3 }).observe(head);
+  const sign = head.querySelector('.th-hang'), signName = head.querySelector('.th-name'), line = head.querySelector('.th-line');
+  const nameOf = (n) => G.names[n] || G.names.duck;
   const showTrail = (name) => {
     pal.replaceChildren(GUIDES[name] ? GUIDES[name](118) : GUIDES.duck(118));
+    signName.textContent = nameOf(name);
+    line.innerHTML = G.trailhead.text.replace('{NAME}', `<span class="th-n">${nameOf(name)}</span>`);
     head.hidden = false;
+    // a new companion: the sign drops in again next time the screen comes into view
+    head.classList.remove('in'); head.classList.remove('dropped');
+    if (headSeen) requestAnimationFrame(() => requestAnimationFrame(() => {
+      head.classList.add('in'); setTimeout(() => head.classList.add('dropped'), reduced() ? 0 : 1500);
+    }));
   };
+  // Hover (or tap) swings the hanging sign like a sign on two cords; the swing dies away.
+  const swing = () => {
+    if (reduced() || !head.classList.contains('dropped') || sign.getAnimations().length) return;
+    sign.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(5deg)' }, { transform: 'rotate(-3.6deg)' }, { transform: 'rotate(2.4deg)' },
+      { transform: 'rotate(-1.4deg)' }, { transform: 'rotate(.6deg)' }, { transform: 'rotate(0)' }], { duration: 1900, easing: 'ease-in-out' });
+  };
+  sign.addEventListener('pointerenter', swing);
+  sign.addEventListener('click', swing);
 
   // ---------- machine scene (viewBox 300 x 130, ground at y 116) ----------
   const svg = svgEl('svg', { class: 'scene', viewBox: '0 0 310 130', role: 'img', 'aria-label': 'A brick-built machine with a hopper on top and a chute on the side. One brick waits on the ground beside it.' }, null);
@@ -58,7 +83,7 @@ export function mount(app) {
   const setChoice = (name) => {
     current = name; window.__guide = name; showTrail(name);
     document.dispatchEvent(new CustomEvent('guide', { detail: { name } }));
-    status.textContent = C.caption.text.replace('{name}', name);
+    status.textContent = '';
   };
   const placeAnimal = (name) => {
     animalHost.replaceChildren();

@@ -70,7 +70,9 @@ export const guide = {
     T("Now let's go see if there are elements that increase the likelihood of being one of the chosen ones. Pick a companion to come along with you while we go hunt for an answer."),
   ],
   machine: 'LEGOtron 3000',
-  trailhead: N("Meet your partner in crime. Let's go and test some hunches."),
+  // The LEGOtron's companions, by figure. {NAME} in the trail head line is the one the reader got.
+  names: { duck: 'Waddles', dog: 'Biscuit', giraffe: 'Stretch', frog: 'Hopper' },
+  trailhead: N("Meet {NAME}, your detective partner.<br>Now let's go and test some hunches."),
 };
 
 // Row 17 · Gates

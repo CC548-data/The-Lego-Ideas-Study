@@ -26,7 +26,7 @@
 @media (max-width:899px){.sec-guide .btn{font-size:16px;padding:12px 16px}}
 
 /* the trail head: a dark screen, called back as a stage at the end of the story */
-.sec-guide .trailhead{min-height:min(74vh,640px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;padding-top:clamp(28px,7vh,72px);background:var(--ink);color:var(--page);
+.sec-guide .trailhead{min-height:min(84vh,720px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;padding-top:0;border-top:4px solid #000;background:var(--ink);color:var(--page);
   background-image:radial-gradient(circle at 12px 12px,color-mix(in srgb,var(--page) 9%,transparent) 0 4.5px,transparent 5px);background-size:24px 24px}
 .sec-guide .trailhead[hidden]{display:none}
 .sec-guide .trailhead .party{display:flex;align-items:flex-end;gap:22px;margin-top:auto;padding:34px 46px 0;background:var(--page);border-radius:140px 140px 0 0}
@@ -41,3 +41,27 @@
 @media (max-width:899px){.sec-guide .trailhead .party svg{transform:scale(.8);transform-origin:bottom center}.sec-guide .trailhead .party{padding:26px 22px 0;gap:8px}}
 @media (prefers-reduced-motion:reduce){.sec-guide .trailhead .party span,.sec-guide .trailhead .th-line{transition:none}}
 body.on-start #journey{opacity:0!important;pointer-events:none}
+
+/* the companion's name: the stage's brick marquee, hung on two cords from the top edge of the dark screen */
+.sec-guide .th-sign{align-self:center;margin-bottom:3vh;overflow:visible}
+.sec-guide .th-hang{position:relative;padding-top:clamp(36px,8vh,80px);transform-origin:50% 0;cursor:pointer;
+  transform:translateY(-130%);transition:transform 1.1s cubic-bezier(.34,1.45,.55,1)}
+.sec-guide .trailhead.in .th-hang{transform:none}
+.sec-guide .th-cord{position:absolute;top:0;height:calc(clamp(36px,8vh,80px) + 6px);width:0;border-left:2px solid color-mix(in srgb,var(--page) 55%,transparent)}
+.sec-guide .th-cord.l{left:22%}.sec-guide .th-cord.r{right:22%}
+.sec-guide .th-cord::after{content:'';position:absolute;bottom:-3px;left:-5px;width:8px;height:8px;border-radius:50%;background:var(--ink);border:2px solid color-mix(in srgb,var(--page) 70%,transparent)}
+.sec-guide .th-sign .marquee{position:relative;padding:12px clamp(26px,4vw,46px) 9px;background:var(--red);border:3px solid var(--page);border-radius:6px;text-align:center;
+  box-shadow:0 0 38px color-mix(in srgb,var(--hi) 40%,transparent)}
+.sec-guide .th-sign .marquee::after{content:'';position:absolute;inset:5px;border:5px dotted var(--hi);border-radius:4px;pointer-events:none;opacity:.25}
+.sec-guide .th-sign .marquee b{font-family:var(--display);font-weight:var(--display-w);font-size:clamp(36px,5.6vw,76px);line-height:1;letter-spacing:var(--track);color:color-mix(in srgb,var(--page) 40%,var(--red));display:block;white-space:nowrap;background:none;padding:0}
+.sec-guide .th-sign .mq-studs{position:absolute;left:50%;top:-12px;width:60%;height:9px;transform:translateX(-50%);background:radial-gradient(circle at 10px 9px,var(--red) 0 4.5px,transparent 5px) 0 0/20px 9px repeat-x}
+/* lights flicker on once the sign has landed, then stay lit */
+.sec-guide .trailhead.in .th-sign .marquee::after{animation:th-flicker 1.4s steps(1,end) 1s forwards}
+.sec-guide .trailhead.in .th-sign .marquee b{animation:th-text 1.4s steps(1,end) 1s forwards}
+@keyframes th-flicker{0%,100%{opacity:1}12%,40%,60%{opacity:.25}}
+@keyframes th-text{0%,100%{color:var(--page)}15%,42%,63%{color:color-mix(in srgb,var(--page) 40%,var(--red))}}
+.sec-guide .trailhead .th-line .th-n{color:var(--hi)}
+@media (prefers-reduced-motion:reduce){
+  .sec-guide .th-hang{transform:none;transition:none}
+  .sec-guide .th-sign .marquee::after{animation:none;opacity:1}.sec-guide .th-sign .marquee b{animation:none;color:var(--page)}
+}
