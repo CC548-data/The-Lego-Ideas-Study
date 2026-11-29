@@ -9,6 +9,7 @@ const P = (text) => ({ src: 'placeholder', text });
 
 // Row 4 · Intro. One paragraph per beat of the sticky visual.
 export const intro = {
+  heading: N('What this project is about'),
   paras: [
     T('Lego crowd sources ideas from its fans and those that make it to production bring home <b>1%</b> of total net sales for every set sold.'),
     T('Since the inception of its crowd sourcing platform - CUUSOO in <b>2008</b>, later rebranded to LegoIdeas in <b>2014</b>, <b>32,979 fan ideas</b> have ever been submitted.'),

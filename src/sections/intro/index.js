@@ -13,8 +13,12 @@ export function mount(app) {
     const last = i === intro.paras.length - 1;
     const b = last ? { ...p, text: p.text.replace(/^(Spoiler:)/, '<span class="spoiler-mark">$1</span>') } : p;
     return `<div class="ip" data-i="${i}">${t(b)}</div>`;
-  }).join('');
-  const sec = makeSection(app, { id, cls: 'intro-read', html: `<div class="intro-col">${paras}</div>` });
+  });
+  // The first three paragraphs (the 1%, CUUSOO to LEGO Ideas, the question) read together on one screen,
+  // under a heading; the project paragraphs that follow keep a screen each.
+  const head = `<h2 class="intro-h">${intro.heading.text}</h2>`;
+  const html = `<div class="intro-col"><div class="ip-group">${head}${paras.slice(0, 3).join('')}</div>${paras.slice(3).join('')}</div>`;
+  const sec = makeSection(app, { id, cls: 'intro-read', html });
   sec.style.setProperty('--acc', 'var(--yellow)');
   const items = [...sec.querySelectorAll('.ip')];
 
@@ -83,7 +87,10 @@ export function mount(app) {
   const set = (i) => {
     if (i === on) return; on = i;
     items.forEach((el, k) => el.classList.toggle('on', k === i));
-    if (i === 2 && qEl && qEl._loop) { qEl._loop.classList.add('drawn'); qEl._path.style.strokeDashoffset = 0; }
+    const grp = sec.querySelector('.ip-group'); if (grp) grp.classList.toggle('on', i >= 0 && i <= 2);
+    if (i >= 0 && i <= 2 && qEl && qEl._loop && !qEl._loop.classList.contains('drawn')) {   // the question is circled once its screen is being read
+      setTimeout(() => { qEl._loop.classList.add('drawn'); qEl._path.style.strokeDashoffset = 0; }, rm ? 0 : 700);
+    }
     clearTimeout(tm);
     if (lay) { lay._place(); lay.classList.toggle('on', i === 3); }
     if (shrug) {

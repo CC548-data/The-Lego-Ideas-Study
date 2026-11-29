@@ -38,3 +38,10 @@
 .q-loop.drawn path{transition:stroke-dashoffset 1s cubic-bezier(.5,.1,.3,1)}
 @media (prefers-reduced-motion:reduce){.q-loop.drawn path{transition:none}}
 @media (max-width:899px){.q-loop-host{padding:6px 18px}}
+
+/* the first three paragraphs share one screen, under a heading */
+.sec-intro .ip-group{min-height:86vh;display:flex;flex-direction:column;justify-content:center;gap:1.1em}
+.sec-intro .ip-group .ip{min-height:0;display:block}
+.sec-intro .ip-group.on .ip{opacity:1}
+.sec-intro .intro-h{font-size:clamp(30px,3.4vw,46px);margin-bottom:.15em;text-wrap:balance}
+@media (max-width:899px){.sec-intro .ip-group{min-height:80svh}.sec-intro .intro-h{font-size:28px}}
