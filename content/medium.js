@@ -11,7 +11,7 @@ const P = (text) => ({ src: 'placeholder', text });
 export const intro = {
   heading: N('What this project is about'),
   paras: [
-    T('Lego crowd sources ideas from its fans and those that make it to production bring home <b>1%</b> of total net sales for every set sold.'),
+    T('Lego crowd sources ideas from its fans and those that make it to production bring home <b>1%</b> of total net sales for every set sold.<a class="src-ref" href="https://ideas.lego.com/guidelines" target="_blank" rel="noopener" title="LEGO Ideas Product Idea Guidelines, chapter 6, “You Did It!”" aria-label="Source: LEGO Ideas Product Idea Guidelines">source</a>'),
     T('Since the inception of its crowd sourcing platform - CUUSOO in <b>2008</b>, later rebranded to LegoIdeas in <b>2014</b>, <b>32,979 fan ideas</b> have ever been submitted.'),
     T('But how many have ever become officially produced sets?'),
     T('This project analyses all 32k + submissions by category, milestone dates and progression reach as an attempt to predictively model what turns a fan idea into a <span class="goose-mark">golden goose</span>.'),
