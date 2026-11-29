@@ -73,3 +73,5 @@
   .sec-funnel-close .fc-beat,.sec-funnel-close .fc-b{min-height:80svh}
 }
 .sec-funnel-close .fc-result b{font-weight:700;background:linear-gradient(transparent 60%,color-mix(in srgb,var(--yellow) 55%,transparent) 0)}
+/* unit label beside each big number (not the 0.24% stop) */
+.sec-funnel .blk:nth-child(-n+6) .num::after{content:'ideas';font-family:var(--body);font-weight:600;font-size:clamp(17px,1.5vw,22px);letter-spacing:0;color:var(--ink-2);margin-left:.45em}
