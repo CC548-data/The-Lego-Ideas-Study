@@ -179,7 +179,7 @@ export const predict = {
   title: N('How predictable is each gate?'),
   paras: [
     N("Here's a test. Take two ideas, one that made it and one that didn't, and see if the data can tell you which is which."),
-    N('At the crowd gate, it gets it right 92 times out of 100. Speed alone does almost all of the work.'),
+    N('At the crowd gate, it gets it right 92 times out of 100. Our momentum test alone does almost all of the work.'),
     N('At LEGO Review we threw everything at it: type, subject, year, tags, speed, Staff Picks, comments. The best we managed was 64 in 100. The worst was 38, which is statistically worse than guessing.'),
     N('Even a coin flip would get about 50.'),
   ],
