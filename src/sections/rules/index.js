@@ -13,8 +13,9 @@ const COLS = ['var(--blue)', 'var(--red)', 'var(--yellow)', 'var(--green)', 'var
 
 // A tiny side-on stack of n studded bricks: step n gets n bricks, so the stack is "built" as the steps go.
 function icon(n) {
-  const s = svgEl('svg', { viewBox: '0 -4 40 52', width: 40, height: 52, 'aria-hidden': 'true', class: 'ri' });
-  for (let k = 0; k < n; k++) brickSide(s, 5 + (k % 2) * 3, 40 - k * 9 - 8, 28, 8, COLS[k % 5], 2);
+  // room above the top brick for its studs, so the five-brick stack is never clipped
+  const s = svgEl('svg', { viewBox: '0 -6 40 56', width: 40, height: 56, 'aria-hidden': 'true', class: 'ri' });
+  for (let k = 0; k < n; k++) brickSide(s, 5 + (k % 2) * 3, 44 - k * 9 - 8, 28, 8, COLS[k % 5], 2);
   return s.outerHTML;
 }
 // Which bar parts each step lights: [Submit cap, segment index, Review cap]
@@ -85,8 +86,18 @@ export function mount(app) {
       sec.querySelectorAll('.rl-btn').forEach((o) => { o.setAttribute('aria-expanded', 'false'); sec.querySelector('#' + o.getAttribute('aria-controls')).hidden = true; });
       if (!open) { b.setAttribute('aria-expanded', 'true'); sec.querySelector('#' + b.getAttribute('aria-controls')).hidden = false; picked = i; } else picked = -1;
       light();
+      seen.add(i); if (i === 4 || seen.size === 5) cue(true);
     });
   });
+  // Once the reader has clicked through the steps, the little detective (bottom left) says "Keep scrolling".
+  const seen = new Set();
+  const bubble = document.createElement('div'); bubble.className = 'det-say'; bubble.setAttribute('role', 'status');
+  bubble.textContent = 'Keep scrolling ↓'; document.body.appendChild(bubble);
+  let cueOn = false, cueT = 0;
+  // shows for a few seconds (it sits over the page corner, so it doesn't linger)
+  const cue = (on) => { cueOn = on; bubble.classList.toggle('on', on && sec.dataset.beat === '0' && inView());
+    if (on) { clearTimeout(cueT); cueT = setTimeout(() => { cueOn = false; bubble.classList.remove('on'); }, 4000); } };
+  const inView = () => { const r = sec.getBoundingClientRect(); return r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5; };
 
   // Guess box
   const input = sec.querySelector('.rl-in'), status = sec.querySelector('.rl-status'), guess = sec.querySelector('.rl-guess');
@@ -110,10 +121,11 @@ export function mount(app) {
   const update = () => {
     const flow = flowMode();
     sec.classList.toggle('flow', flow);
-    if (flow) { sec.dataset.beat = 'all'; return; }
+    if (flow) { sec.dataset.beat = 'all'; bubble.classList.toggle('on', cueOn && inView()); return; }
     const r = sec.getBoundingClientRect(), span = r.height - innerHeight;
     const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
     sec.dataset.beat = p > 0.5 ? '1' : '0';
+    if (cueOn) cue(sec.dataset.beat === '0');
   };
   let tick = false;
   const req = () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; update(); }); } };
