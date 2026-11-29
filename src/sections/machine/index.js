@@ -83,11 +83,10 @@ export function mount(app) {
     <div class="lt-arr" aria-hidden="false">
       <div class="arr-scene"><div class="arr-all">
         <div class="arr-actor comp"></div><div class="arr-actor det"></div>
-        <div class="arr-mach"><span class="mach-fig"></span><i class="whl l"></i><i class="whl r"></i>
+        <div class="arr-mach"><span class="mach-fig"></span>
           <div class="arr-sign"><span class="sg-w">${C.sign[0]}</span><b class="sg-n">${C.sign[1]}</b></div>
           <div class="dust"></div></div>
       </div></div>
-      <button type="button" class="arr-skip">Skip</button>
     </div>
     <div class="arr-wash" aria-hidden="true"></div>
     <p class="arr-cue" aria-hidden="true">Keep scrolling ↓</p></div></div>
@@ -396,9 +395,9 @@ export function mount(app) {
   // 0.56       its landing knocks 3000 off and 4000 on, with a puff of brick dust; it stays perched on the sign
   // 0.66-0.90  the camera pushes in a little towards the control panel (the scene stays whole and on screen)
   // then the pin lets go and the scene scrolls up like the rest of the page, with the real panel right behind it
-  const intro = $('.lt-intro'), pin = $('.lt-pin'), head = $('.lt-head'), arr = $('.lt-arr'), skipB = $('.arr-skip');
+  const intro = $('.lt-intro'), pin = $('.lt-pin'), head = $('.lt-head'), arr = $('.lt-arr');
   const all = $('.arr-all'), compA = $('.arr-actor.comp'), detA = $('.arr-actor.det'), mach = $('.arr-mach'), sign = $('.arr-sign');
-  const sgN = $('.sg-n'), dust = $('.dust'), wash = $('.arr-wash'), wheels = [...sec.querySelectorAll('.whl')];
+  const sgN = $('.sg-n'), dust = $('.dust'), wash = $('.arr-wash');
   cab.classList.remove('playing');
   const clamp01 = (v) => Math.max(0, Math.min(1, v));
   const seg = (p, a, b) => clamp01((p - a) / (b - a));
@@ -428,7 +427,6 @@ export function mount(app) {
     // A: wheel on
     const a = ease(seg(p, 0.02, 0.34)), x = (1 - a) * -0.75 * w;
     all.style.setProperty('--x', x.toFixed(1) + 'px');
-    wheels.forEach((wh) => { wh.style.transform = `rotate(${(x / 12) * 57.3}deg)`; });
     detA.classList.toggle('walking', lastX !== null && Math.abs(x - lastX) > 0.5 && a < 1);
     lastX = x;
     // B: climb (a little hop arc)
@@ -449,15 +447,11 @@ export function mount(app) {
     if (sw && !puffed) { puffed = true; puff(); }
     if (p < 0.5) puffed = false;
     // D: zoom into the panel, then its blue fills the screen
-    const z = seg(p, 0.66, 0.9);
-    arr.style.transform = z ? `scale(${(1 + ease(z) * 0.35).toFixed(3)})` : '';
     intro.classList.toggle('done', p >= 0.6);
-    skipB.hidden = p > 0.66;
   }
   const progress = () => { const r = intro.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight); return clamp01(-r.top / span); };
   const onScroll = () => frame(reduced() ? 0.62 : progress());
   if (reduced()) intro.classList.add('still');
-  skipB.addEventListener('click', () => $('.lt-main').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }));
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', () => { climb = null; onScroll(); });
   requestAnimationFrame(onScroll);

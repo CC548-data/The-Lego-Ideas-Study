@@ -104,9 +104,9 @@ export const fame = {
   paras: [
     T('A famous name helps, obviously.'),
     T('Right?'),
-    N("At the first gate, yes. Ideas built on existing IP (a film, a game, a band etc.) reach 10,000 supporters about 1.5 times as often as originals: roughly 9 in 100, against 6."),
-    N('At LEGO Review that VIP pass stops working. 7.6% of famous-name ideas are approved vs. 7.5% of originals - statistically insignificant differences.'),
-    N('So why do famous names make up 47 of the 78 sets?<br>Because more of them make it to the door.'),
+    N("<span class=\"ins-lead\">At the first gate, yes.</span><span class=\"pbreak\"></span>Ideas built on existing IP (a film, a game, a band etc.) reach 10,000 supporters about 1.5 times as often as originals: roughly 9 in 100, against 6."),
+    N('At LEGO Review that VIP pass stops working.<span class="pbreak"></span>7.6% of famous-name ideas are approved vs. 7.5% of originals - statistically insignificant differences.'),
+    N('So why do ideas based on third-party IP make up 47 of the 78 sets approved for production?<span class="pbreak"></span>Because more of them make it to the door.'),
   ],
   labels: { famous: '3rd party IP', original: 'Original', door: '10k Creator Club', inside: 'The winning 78 sets' },
   verdict: ['yes', 'no'],
@@ -131,7 +131,7 @@ export const subject = {
   title: T('Does the subject matter?'),
   paras: [
     N('Every idea was sorted into one of 25 subjects.'),
-    N('Everyone\'s favourite thing to build?<br>Towns and modular buildings - 15% of all ideas submitted.<br>Then film and TV (14%).<br>Closely followed by real-world vehicles (12%).'),
+    N('What is everyone\'s favourite thing to build?<br>Towns and modular buildings - 15% of all ideas submitted.<br>Then film and TV (14%).<br>Closely followed by real-world vehicles (12%).'),
     N('The shelves tell a different story.<br>Film and TV is 14% of ideas but 27% of produced sets. Animation doubles too, from 7% to 14%. Towns and vehicles, the crowd\'s favourite things to build, shrink to 8% and 5%.'),
     N("So is LEGO picking favourites?<br>Not really.<br>Screen and media ideas reach 10,000 supporters about 1.5 times as often as the average: the crowd does most of the sorting.<br>At review, no subject group's approval odds stand out from the rest."),
   ],
