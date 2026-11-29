@@ -199,7 +199,7 @@ function markerPath(cx, cy, rx, ry, seed, boxy = 0) {
 
 // Three scenes on one made-up page: (1) the project card, (2) the Filters panel beside it, (3) the homepage strip.
 // Each perk has a marker circle and a taped hand-written note, parented to the scene it belongs to.
-const CARD_X = 195, CARD_Y = 58, SHIFT = -155;
+const CARD_X = 195, CARD_Y = 80, SHIFT = -155;   // card sits evenly between the browser bar and the frame bottom
 function buildScrapbook(parent) {
   const svg = svgEl('svg', { class: 'viz scrap', viewBox: '0 0 640 470', role: 'img',
     'aria-label': 'A made-up project page for an idea called The Lighthouse Café, shown as a mock-up. Three Staff Pick perks are circled in marker one at a time: the ribbon on the project card, the Staff Picks only filter, and the Staff Picks tab and row on the homepage.' }, parent);
