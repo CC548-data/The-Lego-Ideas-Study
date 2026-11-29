@@ -188,7 +188,11 @@ export function mount(app) {
       T(sel(o.val), growDelay, growDur, animate).attr('transform', `translate(${vx} 0)`).style('opacity', b === 0 || hiddenInElse ? 0 : 1);
       // hit area
       const hit = o.hit;
-      if (b === 0) { hit.setAttribute('x', gx - G.gw / 2 + 4); hit.setAttribute('y', gy - 30); hit.setAttribute('width', G.gw - 8); hit.setAttribute('height', G.gh - 4); }
+      if (b === 0) {
+        // the hover box wraps the icon and its name with even padding above and below
+        const pad = G.gh > 80 ? 12 : 5, top = gy - 19 * G.gs - pad, bot = gy + G.ly + 4 + pad;
+        hit.setAttribute('x', gx - G.gw / 2 + 4); hit.setAttribute('y', top); hit.setAttribute('width', G.gw - 8); hit.setAttribute('height', bot - top);
+      }
       else { hit.setAttribute('x', 0); hit.setAttribute('y', y - G.pitch / 2); hit.setAttribute('width', G.W); hit.setAttribute('height', G.pitch); }
       hit.style.pointerEvents = hiddenInElse ? 'none' : '';
       hit.setAttribute('tabindex', hiddenInElse ? -1 : 0);
