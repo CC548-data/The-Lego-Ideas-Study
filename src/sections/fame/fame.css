@@ -50,3 +50,5 @@
 .sec-fame .club-sign .spark{transform-box:fill-box;transform-origin:center;animation:club-twinkle 1.8s ease-in-out infinite}
 .sec-fame .club-sign .spark:last-child{animation-delay:-.9s}
 @media (prefers-reduced-motion:reduce){.sec-fame .club-sign .bulb,.sec-fame .club-sign .spark{animation:none}}
+/* the key sits centred under the queues and door, like the queue labels */
+.sec-fame .viz-legend{text-align:center}
