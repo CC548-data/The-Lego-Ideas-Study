@@ -6,7 +6,7 @@ import './popover.css';
 // The five bullets, copied from src/sections/methods/index.js (SORTING.bullets).
 const BULLETS = [
   '25 subject categories, grouped into the eight groups used in Hunch 3.',
-  "A model trained on ideas I labelled by hand. It reads each idea's title (and the page tags for expired ideas), plus scores from a keyword list of franchise names and subject words.",
+  "I trained a model on ideas I labelled by hand. It reads each idea's title (and the page tags for expired ideas), plus scores from a keyword list of franchise names and subject words.",
   'Rules on top of the model. For example, a franchise with both a book and a screen version counts as screen-inspired if a film or show came out up to 18 months before the idea (or 6 months after).',
   'Low-confidence picks were flagged for a human check, and a human label always wins over the model.',
   "Famous name and original come from the idea's own page, not the model. Franchise counts on the favourite-IP screen come from title matches, checked by hand.",

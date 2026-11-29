@@ -121,7 +121,7 @@ export const fanshop = {
   noMatch: N("No one has pitched that yet. Could be your chance. You're welcome."),
   search: 'Something else?',
   bridge: N("But a name is only one way to sort an idea. What about what it's actually about?"),
-  note: N('How did we sort 32,979 ideas? A model trained on their titles, descriptions and tags, plus a set of hand-written rules. <a href="#methods-sorting">See how it works.</a>'),
+  note: N('How did we sort 32,979 ideas? I trained a model on their titles, descriptions and tags, plus a set of hand-written rules. <a href="#methods-sorting">See how it works.</a>'),
   grid: ['Star Wars', 'Lord of the Rings', 'Disney', 'Batman & DC', 'Zelda', 'Minecraft', 'Studio Ghibli', 'Avatar: The Last Airbender', 'The Simpsons', 'Ghostbusters', 'The Office', 'Doctor Who'],
 };
 
