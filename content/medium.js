@@ -148,7 +148,7 @@ export const staffpick = {
     T('Do I smell Lego-tism here?'),
     T('Staff pick gets you a special ribbon, a separate category in filters AND a dedicated feature on the homepage.<span class="pbreak"></span>Surely that tips the scale?'),
     T('Thankfully not - we support equality for all Lego Ideas here.<span class="pbreak"></span>Staff pick is simply the cherry on top for ideas already gaining traction.'),
-    N('The ribbon follows the crowd. Half of all picks arrive within 4 days of an idea passing 1,000 supporters, and 86% come before 5,000. So when picked ideas go on to reach 10,000 half the time, against 3.6% for the rest, the ribbon is mostly pointing at ideas that were already on their way.'),
+    N('The ribbon follows the crowd.<span class="pbreak"></span>Half of all picks arrive within 4 days of an idea passing 1,000 supporters, and 86% come before 5,000.<span class="pbreak"></span>So when picked ideas go on to reach 10,000 half the time, against 3.6% for the rest, the ribbon is mostly pointing at ideas that were already on their way.'),
     N('At review it may count for a little. Picked ideas had better odds of approval, but with only 78 approvals to go on, the edge could be anywhere from almost nothing to nearly three times the odds.'),
   ],
   whatIs: N('A Staff Pick is a project the LEGO Ideas team chooses to feature on the site\'s homepage. LEGO says picks reward great pictures and presentation as well as the model, that it likes to pick projects with lower support numbers, and that a pick has no impact on the LEGO Review.'),
