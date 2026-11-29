@@ -35,8 +35,8 @@ export function mount(app) {
   const { sec, stage, start } = makeScrolly(app, { id: 'fame', steps, legends });
   sec.dataset.hunch = '2'; sec.dataset.verdict = 'yes,no';
 
-  const svg = svgEl('svg', { class: 'viz fame-viz', viewBox: `0 0 ${W} ${H}`, role: 'img',
-    'aria-label': `Two queues of 100 idea figures at the ${C.labels.door} door, famous names in blue and originals in red. About ${N_FAM} famous-name ideas reach 10,000 supporters against ${N_ORG} originals. At LEGO review ${fix(A_FAM.rate)}% of famous-name ideas and ${fix(A_ORG.rate)}% of originals are approved. Inside are the ${A_FAM.approved + A_ORG.approved} sets: ${A_FAM.approved} famous-name ideas with VIP lanyards (existing IP) and ${A_ORG.approved} originals (without).` }, stage);
+  const svg = svgEl('svg', { class: 'viz fame-viz', viewBox: `0 -44 ${W} ${H + 44}`, role: 'img',
+    'aria-label': `Two queues of 100 idea figures at the ${C.labels.door} door (10,000 supporters), famous names in blue and originals in red. About ${N_FAM} famous-name ideas reach 10,000 supporters against ${N_ORG} originals. At LEGO review ${fix(A_FAM.rate)}% of famous-name ideas and ${fix(A_ORG.rate)}% of originals are approved. Inside are the ${A_FAM.approved + A_ORG.approved} sets: ${A_FAM.approved} famous-name ideas with VIP lanyards (existing IP) and ${A_ORG.approved} originals (without).` }, stage);
   svg.dataset.step = '0';
 
   // ---- reusable figures: 14 x 22 units ----
@@ -97,7 +97,24 @@ export function mount(app) {
   svgEl('rect', { class: 'leaf r', x: 320, y: 40, width: 48, height: 100, fill: 'var(--blue)', stroke: 'var(--ink)', 'stroke-width': 1.2 }, door);
   svgEl('circle', { cx: 314, cy: 94, r: 3, fill: 'var(--yellow)' }, door);
   svgEl('circle', { cx: 326, cy: 94, r: 3, fill: 'var(--yellow)' }, door);
-  svgEl('text', { class: 'doorlab', x: 320, y: 20, 'text-anchor': 'middle' }, door).textContent = C.labels.door;
+  // the club sign over the door: a black-and-gold plaque ringed with marquee bulbs that chase
+  const sign = svgEl('g', { class: 'club-sign' }, door);
+  const SX = 206, SY = -38, SW = 228, SH = 56;
+  svgEl('line', { x1: 280, y1: SY + SH, x2: 280, y2: 28, class: 'sign-rod' }, sign);
+  svgEl('line', { x1: 360, y1: SY + SH, x2: 360, y2: 28, class: 'sign-rod' }, sign);
+  svgEl('rect', { x: SX, y: SY, width: SW, height: SH, rx: 7, class: 'sign-plate' }, sign);
+  svgEl('rect', { x: SX + 5, y: SY + 5, width: SW - 10, height: SH - 10, rx: 4, class: 'sign-inner' }, sign);
+  const bulbs = svgEl('g', { class: 'bulbs' }, sign);
+  let bi = 0;
+  const bulb = (x, y) => svgEl('circle', { cx: x, cy: y, r: 2.3, class: 'bulb ' + (bi++ % 2 ? 'b' : 'a') }, bulbs);
+  for (let x = SX + 10; x <= SX + SW - 10; x += 12) bulb(x, SY + 2.6);
+  for (let y = SY + 12; y <= SY + SH - 12; y += 11) bulb(SX + SW - 2.6, y);
+  for (let x = SX + SW - 10; x >= SX + 10; x -= 12) bulb(x, SY + SH - 2.6);
+  for (let y = SY + SH - 12; y >= SY + 12; y -= 11) bulb(SX + 2.6, y);
+  svgEl('text', { class: 'doorlab club', x: 320, y: SY + SH / 2 + 8, 'text-anchor': 'middle' }, sign).textContent = C.labels.door;
+  // two little sparkles
+  [[SX - 10, SY + 6, 6], [SX + SW + 9, SY + SH - 8, 5]].forEach(([x, y, r]) =>
+    svgEl('path', { class: 'spark', d: `M${x} ${y - r}L${x + r * 0.3} ${y - r * 0.3}L${x + r} ${y}L${x + r * 0.3} ${y + r * 0.3}L${x} ${y + r}L${x - r * 0.3} ${y + r * 0.3}L${x - r} ${y}L${x - r * 0.3} ${y - r * 0.3}Z` }, sign));
 
   // ---- the two queues ----
   const mk = (href, x0, order) => Array.from({ length: 100 }, (_, i) => {
