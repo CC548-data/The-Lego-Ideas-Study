@@ -3,7 +3,7 @@
 import './funnel.css';
 import { initCascade } from './cascade.generated.js';
 import { lines, flagIndex } from '../../../content/funnel.js';
-import { notes } from '../intro/index.js';
+import { notes } from '../../lib/section.js';
 
 export const id = 'funnel';
 

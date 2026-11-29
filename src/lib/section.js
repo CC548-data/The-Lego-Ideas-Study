@@ -5,6 +5,9 @@ import { scrolly } from './scrolly.js';
 export const t = (b, tag = 'p', cls = '') =>
   `<${tag} class="${cls} ${b.src === 'placeholder' ? 'ph' : ''}${b.flag ? ' flag' : ''}">${b.text}</${tag}>`;
 
+// Strip [stage directions] (Tina's working notes, wrapped in <i>[...]</i>) from copy before display.
+export const notes = (s) => s.replace(/\s*<i>\s*\[(.+?)\]\s*<\/i>/g, '');
+
 export const pct = (v, d = 1) => Number(v).toFixed(d) + '%';
 export const num = (v) => Number(v).toLocaleString('en-AU');
 

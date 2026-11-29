@@ -1,0 +1,443 @@
+{
+ "base": 32979,
+ "categories": [
+  {
+   "name": "Towns, Buildings & Modular Scenes",
+   "group": "Places & buildings",
+   "ideas": 5070,
+   "reached10k": 124,
+   "sets": 6
+  },
+  {
+   "name": "Film & TV",
+   "group": "Screen & media",
+   "ideas": 4476,
+   "reached10k": 220,
+   "sets": 21
+  },
+  {
+   "name": "Real-World Vehicles & Transport",
+   "group": "Vehicles & machines",
+   "ideas": 4102,
+   "reached10k": 62,
+   "sets": 4
+  },
+  {
+   "name": "Nature, Animals & Plants",
+   "group": "History, science & nature",
+   "ideas": 2412,
+   "reached10k": 81,
+   "sets": 5
+  },
+  {
+   "name": "Animation, Anime & Cartoons",
+   "group": "Screen & media",
+   "ideas": 2062,
+   "reached10k": 177,
+   "sets": 11
+  },
+  {
+   "name": "Fantasy, Medieval & Castles",
+   "group": "Fantasy, sci-fi & festive",
+   "ideas": 1638,
+   "reached10k": 61,
+   "sets": 1
+  },
+  {
+   "name": "Space & Science",
+   "group": "History, science & nature",
+   "ideas": 1602,
+   "reached10k": 60,
+   "sets": 8
+  },
+  {
+   "name": "Video Games",
+   "group": "Screen & media",
+   "ideas": 1302,
+   "reached10k": 64,
+   "sets": 2
+  },
+  {
+   "name": "Landmarks & Real Places",
+   "group": "Places & buildings",
+   "ideas": 1279,
+   "reached10k": 42,
+   "sets": 0
+  },
+  {
+   "name": "Sci-Fi, Steampunk & Mechs",
+   "group": "Fantasy, sci-fi & festive",
+   "ideas": 1099,
+   "reached10k": 12,
+   "sets": 1
+  },
+  {
+   "name": "Vintage & Everyday Objects",
+   "group": "Everyday & food",
+   "ideas": 1019,
+   "reached10k": 44,
+   "sets": 3
+  },
+  {
+   "name": "Working Mechanisms & Machines",
+   "group": "Vehicles & machines",
+   "ideas": 891,
+   "reached10k": 49,
+   "sets": 3
+  },
+  {
+   "name": "Pirates, Western & Adventure",
+   "group": "Fantasy, sci-fi & festive",
+   "ideas": 789,
+   "reached10k": 17,
+   "sets": 1
+  },
+  {
+   "name": "History, Art & Culture",
+   "group": "History, science & nature",
+   "ideas": 750,
+   "reached10k": 38,
+   "sets": 3
+  },
+  {
+   "name": "LEGO & Brick Culture",
+   "group": "Original & LEGO",
+   "ideas": 729,
+   "reached10k": 8,
+   "sets": 0
+  },
+  {
+   "name": "Board Games & Puzzles",
+   "group": "Screen & media",
+   "ideas": 625,
+   "reached10k": 16,
+   "sets": 1
+  },
+  {
+   "name": "Books & Literature",
+   "group": "Screen & media",
+   "ideas": 599,
+   "reached10k": 52,
+   "sets": 2
+  },
+  {
+   "name": "Music & Performing Arts",
+   "group": "Screen & media",
+   "ideas": 568,
+   "reached10k": 53,
+   "sets": 3
+  },
+  {
+   "name": "Seasonal & Holiday",
+   "group": "Fantasy, sci-fi & festive",
+   "ideas": 476,
+   "reached10k": 11,
+   "sets": 0
+  },
+  {
+   "name": "Comics & Superheroes",
+   "group": "Screen & media",
+   "ideas": 464,
+   "reached10k": 11,
+   "sets": 1
+  },
+  {
+   "name": "Brands & Consumer Products",
+   "group": "Brands & sport",
+   "ideas": 320,
+   "reached10k": 22,
+   "sets": 1
+  },
+  {
+   "name": "Sports & Motorsport",
+   "group": "Brands & sport",
+   "ideas": 244,
+   "reached10k": 10,
+   "sets": 0
+  },
+  {
+   "name": "Food & Drink",
+   "group": "Everyday & food",
+   "ideas": 238,
+   "reached10k": 4,
+   "sets": 1
+  },
+  {
+   "name": "Original Stories & Characters",
+   "group": "Original & LEGO",
+   "ideas": 149,
+   "reached10k": 5,
+   "sets": 0
+  },
+  {
+   "name": "Book Nooks & Bookends",
+   "group": "Everyday & food",
+   "ideas": 76,
+   "reached10k": 16,
+   "sets": 0
+  }
+ ],
+ "franchises": [
+  {
+   "name": "Star Wars",
+   "ideas": 292,
+   "reached10k": 2,
+   "sets": 0,
+   "inReview": 0,
+   "legoMakes": true,
+   "sampleTitles": [
+    "Jedi High Council Chamber",
+    "Star Wars UCS X34 Landspeeder"
+   ]
+  },
+  {
+   "name": "Harry Potter",
+   "ideas": 24,
+   "reached10k": 0,
+   "sets": 0,
+   "inReview": 0,
+   "legoMakes": true,
+   "sampleTitles": []
+  },
+  {
+   "name": "Marvel",
+   "ideas": 94,
+   "reached10k": 2,
+   "sets": 0,
+   "inReview": 0,
+   "legoMakes": true,
+   "sampleTitles": [
+    "Marvel's Agents of S.H.I.E.L.D. \"The Bus\" LEGO Set",
+    "Avengers Helicarrier"
+   ]
+  },
+  {
+   "name": "Batman & DC",
+   "ideas": 122,
+   "reached10k": 0,
+   "sets": 0,
+   "inReview": 0,
+   "legoMakes": true,
+   "sampleTitles": []
+  },
+  {
+   "name": "Lord of the Rings",
+   "ideas": 142,
+   "reached10k": 3,
+   "sets": 0,
+   "inReview": 0,
+   "legoMakes": true,
+   "sampleTitles": [
+    "A Map of Middle-Earth",
+    "The Shire, the Hobbithole of Frodo and Bilbo Baggins",
+    "Lord of the Rings Set: Minas Tirith"
+   ]
+  },
+  {
+   "name": "Super Mario",
+   "ideas": 1,
+   "reached10k": 0,
+   "sets": 0,
+   "inReview": 0,
+   "legoMakes": true,
+   "sampleTitles": []
+  },
+  {
+   "name": "Zelda",
+   "ideas": 112,
+   "reached10k": 7,
+   "sets": 0,
+   "inReview": 0,
+   "legoMakes": true,
+   "sampleTitles": [
+    "Hyrule Castle (The Legend of Zelda)",
+    "Hyrule Castle 30th Anniversary",
+    "The Legend of Zelda BotW: Hyrule Castle",
+    "The Legend of Zelda: BotW Stables",
+    "- The Legend of Zelda Project -",
+    "The Legend of Zelda"
+   ]
+  },
+  {
+   "name": "Minecraft",
+   "ideas": 103,
+   "reached10k": 1,
+   "sets": 1,
+   "inReview": 0,
+   "legoMakes": true,
+   "sampleTitles": [
+    "LEGO Minecraft"
+   ]
+  },
+  {
+   "name": "Jurassic Park",
+   "ideas": 34,
+   "reached10k": 3,
+   "sets": 0,
+   "inReview": 0,
+   "legoMakes": true,
+   "sampleTitles": [
+    "Jurassic Park Visitor Center",
+    "Jurassic Park Explorer (with minifigs)",
+    "Jurassic Park"
+   ]
+  },
+  {
+   "name": "Sonic",
+   "ideas": 38,
+   "reached10k": 1,
+   "sets": 1,
+   "inReview": 0,
+   "legoMakes": true,
+   "sampleTitles": [
+    "Sonic Mania - Green Hill Zone"
+   ]
+  },
+  {
+   "name": "Disney",
+   "ideas": 141,
+   "reached10k": 5,
+   "sets": 1,
+   "inReview": 0,
+   "legoMakes": true,
+   "sampleTitles": [
+    "Perry the Platypus/Agent P From Disney's Phineas and Ferb",
+    "Disney's Phineas and Ferb Doofenshmirtz Evil Incorporated",
+    "Disney's Phineas and Ferb Doofenshmirtz Evil Inc.",
+    "Disney's Phineas and Ferb: Perry the Platypus / Agent P",
+    "Disney Pixar Luxo Jr."
+   ]
+  },
+  {
+   "name": "Studio Ghibli",
+   "ideas": 67,
+   "reached10k": 16,
+   "sets": 0,
+   "inReview": 4,
+   "legoMakes": false,
+   "sampleTitles": [
+    "My Neighbor Totoro - Studio Ghibli 40th Anniversary",
+    "My Neighbor Totoro - The Catbus",
+    "Spirited Away🏮",
+    "My Neighbor Totoro 1988",
+    "The World of Studio Ghibli",
+    "My Neighbor Totoro"
+   ]
+  },
+  {
+   "name": "Doctor Who",
+   "ideas": 34,
+   "reached10k": 2,
+   "sets": 1,
+   "inReview": 0,
+   "legoMakes": false,
+   "sampleTitles": [
+    "Doctor Who",
+    "Doctor Who And Companions"
+   ]
+  },
+  {
+   "name": "Back to the Future",
+   "ideas": 11,
+   "reached10k": 2,
+   "sets": 1,
+   "inReview": 0,
+   "legoMakes": false,
+   "sampleTitles": [
+    "BTTF - UCS DeLorean Time Machine",
+    "Back to the Future(BTTF) - DeLorean Time Machine"
+   ]
+  },
+  {
+   "name": "The Simpsons",
+   "ideas": 41,
+   "reached10k": 3,
+   "sets": 0,
+   "inReview": 0,
+   "legoMakes": false,
+   "sampleTitles": [
+    "Springfield Elementary School Simpsons",
+    "The Simpsons: The Krusty Burger",
+    "The Simpsons - The Krusty Burger "
+   ]
+  },
+  {
+   "name": "Ghostbusters",
+   "ideas": 18,
+   "reached10k": 4,
+   "sets": 1,
+   "inReview": 0,
+   "legoMakes": false,
+   "sampleTitles": [
+    "Ghostbusters: Stay Puft Marshmallow Man",
+    "Ghostbusters HQ",
+    "Ghostbusters",
+    "Ghostbusters 30th Anniversary"
+   ]
+  },
+  {
+   "name": "Friends",
+   "ideas": 3,
+   "reached10k": 1,
+   "sets": 1,
+   "inReview": 0,
+   "legoMakes": false,
+   "sampleTitles": [
+    "The Central Perk Coffee of Friends"
+   ]
+  },
+  {
+   "name": "The Office",
+   "ideas": 15,
+   "reached10k": 5,
+   "sets": 1,
+   "inReview": 0,
+   "legoMakes": false,
+   "sampleTitles": [
+    "The Office",
+    "The Office",
+    "The Office - NBC",
+    "NBC's The Office",
+    "The Office"
+   ]
+  },
+  {
+   "name": "Indiana Jones",
+   "ideas": 25,
+   "reached10k": 2,
+   "sets": 0,
+   "inReview": 0,
+   "legoMakes": false,
+   "sampleTitles": [
+    "Indiana Jones, Raiders of the Lost Ark - 40th Anniversary",
+    "Indiana Jones Trilogy"
+   ]
+  },
+  {
+   "name": "Avatar: The Last Airbender",
+   "ideas": 37,
+   "reached10k": 9,
+   "sets": 0,
+   "inReview": 0,
+   "legoMakes": false,
+   "sampleTitles": [
+    "Avatar: The Last Airbender",
+    "Avatar: The Last Airbender – The Day of Black Sun",
+    "Appa the Sky Bison",
+    "Avatar: The Last Airbender!",
+    "Avatar the Last Airbender - Netflix",
+    "Appa the Sky Bison, From Avatar the Last Airbender."
+   ]
+  },
+  {
+   "name": "Toy Story",
+   "ideas": 6,
+   "reached10k": 0,
+   "sets": 0,
+   "inReview": 0,
+   "legoMakes": true,
+   "sampleTitles": []
+  }
+ ],
+ "note": "Computed 29 Nov 2026 from LEGO_Ideas_Classification_Workbook.xlsx (31 Oct), archived ideas excluded. Franchise counts are title keyword matches, first pass, to be human-checked. legoMakes is a first-pass flag for licences LEGO currently produces, to be checked."
+}

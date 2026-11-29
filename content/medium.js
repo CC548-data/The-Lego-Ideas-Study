@@ -1,0 +1,208 @@
+// Copy for the Medium build (storyboard "LEGO Ideas story: storyboards by length", Medium tab, rev 123, 29 Nov 2026).
+// src: 'tina' = Tina's words; 'new' = written in the storyboard and approved by Tina; 'placeholder' = still to write.
+// Obvious spelling slips fixed on the way in (CUUSOO, competition, insignificant, statistically).
+// Bracketed stage directions in the storyboard are NOT copy and are not here.
+
+const T = (text) => ({ src: 'tina', text });
+const N = (text) => ({ src: 'new', text });
+const P = (text) => ({ src: 'placeholder', text });
+
+// Row 4 · Intro. One paragraph per beat of the sticky visual.
+export const intro = {
+  paras: [
+    T('Lego crowd sources ideas from its fans and those that make it to production bring home 1% of total net sales for every set sold.'),
+    T('Since the inception of its crowd sourcing platform - CUUSOO in 2008, later rebranded to LegoIdeas in 2014, <b>32,979 fan ideas</b> have ever been submitted.'),
+    T('But how many have ever become officially produced sets?'),
+    T('This project analyses all 32k + submissions by category, milestone dates and progression reach as an attempt to predictively model what turns a fan idea into a <span class="goose-mark">golden goose</span>.'),
+    T("Spoiler: Variables I identified for meaningful testing contribute to fan community traction but Lego's own go/no-go formula remains undecipherable. So if you're looking for a way to hack the system I can't help you, but if you like fun stats stick around. :)"),
+  ],
+  jump: { hunches: 'The hunches', tester: 'Test your idea', methods: 'Methods' },
+};
+
+// Row 8 · Rules + guess
+export const rules = {
+  title: N('The rules of the game.'),
+  steps: [
+    { text: 'Submit an idea: 200 to 5,000 pieces.', when: 'Submit', note: 'Ideas have been capped at 3,000 pieces since June 2016. In September 2024 the cap rose to 5,000, with a 200-piece minimum.' },
+    { text: 'Get 100 supporters within 60 days.', when: '60 days', note: 'The 60-day rule came in in September 2016. Before it, every idea started with a full year.' },
+    { text: 'Reach 1,000 within the next year.', when: '+365 days', note: 'Reaching 100 supporters buys a further 365 days.' },
+    { text: 'Reach 5,000 within six more months.', when: '+182 days', note: 'Reaching 1,000 buys 182 more days. The extensions date from 2015.' },
+    { text: 'Reach 10,000 within six more months.', when: '+182 days', note: 'Reaching 5,000 buys a second 182 days: 789 days at most from submission to 10,000.' },
+  ],
+  after: N("Then LEGO's own experts review it, three times a year. Miss a deadline and the idea expires."),
+  house: { title: 'House rules', lines: ['200 to 5,000 pieces', 'No licences LEGO already makes (since April 2017)'] },
+  guessQ: N('Your guess: of 32,979 ideas, how many became LEGO sets?'),
+  lock: 'Lock in my guess',
+  skip: 'Skip',
+  foot: N('Older ideas ran under older rules: one year to reach 10,000 in 2014, the 60-day rule from 2016, the 5,000-piece cap from September 2024.'),
+};
+
+// Rows 9-14 · Funnel (one line per cascade stop, then the 78 stop)
+export const funnel = {
+  lines: [
+    "Here's a brick pile representing the <b>32,979</b>* ideas ever submitted to Lego Ideas.",
+    '<b>20,366</b> (61.8%) found 100 supporters.',
+    '<b>6,044</b> reached 1,000 (28.7% of those at 100; 18.3% overall).',
+    '<b>1,622</b> gathered a following 5,000 strong (26.8%; 4.9% overall).',
+    '<b>1,267</b> unlocked 10,000 creator club status (78.1%; 3.8% overall).',
+    "Once Lego's own team took over the results came in.<br><br><b>78</b> ideas <i>ever</i> have been approved for production.<br><br>Status split: 75.4% not approved, 18.5% still pending judgement.",
+  ],
+  footnote: '*The data for this project was collected up to 25 October 2026. Since then, the total number of ideas submitted has grown to 33,121 (as at 29 November 2026).',
+};
+
+// Row 15 · Funnel close (guess result + closing line)
+export const funnelClose = {
+  // {X} the guess, {Y} percent, {D} higher/lower, {N} times
+  near: 'Your guess of {X} was almost spot on: the actual result was 78.',
+  times: 'Your guess of {X} was {N} times the actual result: 78.',
+  pct: 'Your guess of {X} was {Y}% {D} than the actual result: 78.',
+  close: T('It truly is no small feat to transform from a Lego Idea to an on-shelf Lego Set. Fan odds of success are 1 in 423.'),
+  yourGuess: 'Your guess', actual: 'Actual', more: 'keeps going...',
+};
+
+// Row 16 · Guide + start (machine produces the companion)
+export const guide = {
+  paras: [
+    T('So the data has spoken the competition is tough.'),
+    T("Now let's go see if there are elements that increase the likelihood of being one of the chosen ones. Pick a companion to come along with you while we go hunt for an answer."),
+  ],
+  machine: 'LEGOtron 3000',
+};
+
+// Row 17 · Gates
+export const gates = {
+  kicker: T('How this works'),
+  body: T("Every hypothesis we come across gets tested at both gates. Gate 1 is the crowd - the 10k fans you have to rally with your creation. Gate 2 is Lego Review - getting the green light from Lego's own team that turns your idea to a product."),
+  g1: 'Gate 1 · The Crowd', g2: 'Gate 2 · Lego Review',
+  cards: ['Pace', 'Famous name', 'Subject', 'Staff Pick'],
+};
+
+// Rows 18-20 · Hunch 1 · Pace (horizontal race)
+export const pace = {
+  kicker: 'Hunch 1 of 4',
+  title: T('Pace predicts the outcome.'),
+  lead: T('Ideas that start with momentum have a better chance of reaching the finish line.'),
+  guessQ: N('Guess: of ideas that hit 100 supporters within a day, how many reached 1,000?'),
+  guessUnit: 'I think {n} in 10 make it',
+  lock: 'Lock in', skip: 'Skip',
+  g1: [N('94.7% of ideas with their first 100 within a day reached 1,000.'), N('If it takes you more than two weeks your odds nose-dive to 0.9%.')],
+  g2: N('At the official Lego review stage however, speed and momentum stops mattering: approved and rejected ideas took about the same time to reach 10,000.'),
+  labels: { start: '100 supporters', mid: '1,000', end: '10,000', stand: 'LEGO Review', heat1: 'Heat 1 · Day 1 starters', heat2: 'Heat 2 · After two weeks', ghost: 'Your guess', approved: 'Approved', rejected: 'Rejected', days: 'days to 10,000' },
+  verdict: ['yes', 'no'],
+};
+
+// Row 21 · Hunch 2 · Famous name (VIP line)
+export const fame = {
+  kicker: 'Hunch 2 of 4',
+  title: T('A famous name helps.'),
+  paras: [
+    T('Obviously... right?'),
+    N("At the first gate, yes. Ideas built on someone else's name (a film, a game, a band etc.) reach 10,000 supporters about 1.5 times as often as originals: roughly 9 in 100, against 6."),
+    N('At LEGO Review that VIP pass stops working. 7.6% of famous-name ideas are approved vs. 7.5% of originals - statistically insignificant differences.'),
+    N('So why do famous names make up 47 of the 78 sets? Because more of them make it to the door.'),
+  ],
+  labels: { famous: 'Famous name', original: 'Original', door: '10,000', inside: 'The 78 sets' },
+  verdict: ['yes', 'no'],
+};
+
+// Row 22 · Transition: favourite IP (fan shop)
+export const fanshop = {
+  q: N("Speaking of famous names... what's your bias?"),
+  reveal: N('{N} fans have pitched a {IP} idea. {K} reached 10,000 supporters. {A} became a set.'),
+  revealNone: N('{N} fans have pitched a {IP} idea. {K} reached 10,000 supporters. None became a set.'),
+  licence: N("Since April 2017, new ideas on licences LEGO already makes can't be submitted, so most of these are from before then."),
+  noMatch: N("No one has pitched that yet. Could be your chance. You're welcome."),
+  search: 'Something else?',
+  bridge: N("But a name is only one way to sort an idea. What about what it's actually about?"),
+  note: N('How did we sort 32,979 ideas? A model trained on their titles, descriptions and tags, plus a set of hand-written rules. <a href="#methods-sorting">See how it works.</a>'),
+  grid: ['Star Wars', 'Lord of the Rings', 'Disney', 'Batman & DC', 'Zelda', 'Minecraft', 'Studio Ghibli', 'Avatar: The Last Airbender', 'The Simpsons', 'Ghostbusters', 'The Office', 'Doctor Who'],
+};
+
+// Row 23 · Hunch 3 · Subject (grid to bars)
+export const subject = {
+  kicker: 'Hunch 3 of 4',
+  title: T('The subject matters.'),
+  paras: [
+    N('Every idea was sorted into one of 25 subjects.'),
+    N('The favourite thing to build? Towns and modular buildings: 15% of all ideas. Then film and TV (14%) and real-world vehicles (12%).'),
+    N('The shelves tell a different story. Film and TV is 14% of ideas but 27% of sets. Animation doubles too, from 7% to 14%. Towns and vehicles, the crowd\'s favourite things to build, shrink to 8% and 5%.'),
+    N("So is LEGO picking favourites? Not really. Screen and media ideas reach 10,000 supporters about 1.5 times as often as the average: the crowd does most of the sorting. At review, no subject group's approval odds stand out from the rest."),
+  ],
+  foot: N('Subjects for expired ideas are model estimates. <a href="#methods-sorting">How the ideas were sorted.</a>'),
+  legends: ['', 'Bar: share of all 32,979 ideas.', 'Bar: share of the 78 sets. Faint bar: share of all ideas.', 'Bar: share of the 78 sets. Faint bar: share of all ideas.'],
+  verdict: ['yes', 'no'],
+};
+
+// Row 24 · Hunch 4 · Staff Pick (balance scale)
+export const staffpick = {
+  kicker: 'Hunch 4 of 4',
+  title: T("Lego's own signal."),
+  paras: [
+    T('Do I smell Lego-tism here?'),
+    T('Staff pick gets you a special ribbon, a separate category in filters, a dedicated feature on the homepage AND some even get a creator interview. Surely that tips the scale?'),
+    T('Thankfully not - we support equality for all Lego Ideas here. Staff pick is simply the cherry on top for ideas already gaining traction.'),
+    N('The ribbon follows the crowd. Half of all picks arrive within 4 days of an idea passing 1,000 supporters, and 86% come before 5,000. So when picked ideas go on to reach 10,000 half the time, against 3.6% for the rest, the ribbon is mostly pointing at ideas that were already on their way.'),
+    N('At review it may count for a little. Picked ideas had better odds of approval, but with only 78 approvals to go on, the edge could be anywhere from almost nothing to nearly three times the odds.'),
+  ],
+  whatIs: N('A Staff Pick is a project the LEGO Ideas team chooses to feature on the site\'s homepage. LEGO says picks reward great pictures and presentation as well as the model, that it likes to pick projects with lower support numbers, and that a pick has no impact on the LEGO Review.'),
+  perks: ['Ribbon', 'Homepage spotlight', 'Staff Picks filter', 'Creator interview'],
+  labels: { picked: 'Picked', notPicked: 'Not picked', band: '86% of picks', tag: 'picked after the climb began' },
+  verdict: ['maybe', 'maybe'],
+};
+
+// Row 25 · Scorecard
+export const scorecard = {
+  title: N("Everything we've discovered together today."),
+  rows: [
+    { hunch: 'Pace predicts the outcome.', g1: ['yes', 'Strong'], g2: ['no', 'No difference'], accent: 'var(--green)', target: 'pace' },
+    { hunch: 'A famous name helps.', g1: ['yes', '1.5x'], g2: ['no', 'No difference'], accent: 'var(--blue)', target: 'fame' },
+    { hunch: 'The subject matters.', g1: ['yes', 'Screen & media 1.5x'], g2: ['no', 'No group stands out'], accent: 'var(--orange)', target: 'subject' },
+    { hunch: "Lego's own signal.", g1: ['maybe', 'Follows traction'], g2: ['maybe', 'Faint nudge'], accent: 'var(--yellow)', target: 'staffpick' },
+  ],
+  g1: 'Gate 1 · The Crowd', g2: 'Gate 2 · Lego Review',
+};
+
+// Row 26 · Spot the winner
+export const predict = {
+  title: N('How predictable is each gate?'),
+  paras: [
+    N("Here's a test. Take two ideas, one that made it and one that didn't, and ask the data to tell you which is which."),
+    N('At the crowd gate, it gets it right 92 times out of 100. Speed alone does almost all of the work.'),
+    N('At LEGO Review we threw everything at it: type, subject, year, tags, speed, Staff Picks, comments. The best we managed was 64 in 100. The worst was 38, which is statistically worse than guessing.'),
+    N('Your companion, flipping a coin, gets about 50.'),
+  ],
+  small: N('Based on 436 ideas LEGO decided on, only 23 of them approved, so hold the Gate 2 range loosely.'),
+  factors: [['Type, subject, year', 38], ['+ tags and speed', 43], ['+ Staff Pick', 56], ['+ comments', 64]],
+};
+
+// Rows 27-28 · LEGOtron 4000 tester
+export const machine = {
+  title: N('Test your own idea.'),
+  lead: N('The LEGOtron 4000 is here. Set the controls for your idea and press Run.'),
+  sign: ['LEGOtron', '3000', '4000'],
+  controls: { type: 'Famous name / Original', subject: 'Subject', days: 'Days to your first 100 supporters' },
+  run: 'Run', random: 'Randomise', again: 'Try again', save: 'Save', share: 'Share',
+  screens: { g1: 'Gate 1 · The Crowd', g2: 'Gate 2 · Lego Review' },
+  g1Lines: ['{A}% of {TYPE} ideas reached 10,000.', '{B}% of {SUBJECT} ideas did.', '{C}% of ideas with a {N} start reached 1,000.'],
+  g1Lead: 'Ideas like yours:',
+  g2Line: N('7.6% of ideas LEGO decided on were approved. Nothing you set changes this.'),
+  g2Rotate: ['Still the same. Nothing you picked moved it.', 'Pick anything. This gate does not budge.', 'No change here, whatever you choose.'],
+  small: N('Three separate patterns from ideas submitted June 2021 to June 2024. Not a forecast.'),
+  companion: P('Your companion reacts here (wording to come).'),
+};
+
+// Row 32 · The stage
+export const stage = {
+  marquee: '1 in 423',
+  lines: [
+    T('Look in the end, build what resonates.'),
+    T('Chances are if it moves the Lego lover in you, the community will rally behind you.'),
+    T("There is no 'hack' for imagination."),
+  ],
+};
+
+// Row 33 · Curtains
+export const curtains = {
+  end: N('The End.'),
+  buttons: { again: 'Watch again', share: 'Share your ticket', methods: 'How I did it', extra: 'Extra findings' },
+};
