@@ -53,3 +53,18 @@
 .sec-intro .ip-group{min-height:72vh}
 .sec-intro .ip-group2{min-height:64vh}
 @media (max-width:899px){.sec-intro .goose-pop .shrug-q{font-size:26px;top:-20px}.sec-intro .ip-group{min-height:66svh}.sec-intro .ip-group2{min-height:60svh}}
+
+/* round 3: a wide break before the circled question, which rises in and is then circled */
+.sec-intro .ip[data-i="2"]{margin-top:1.6em;margin-bottom:.6em}
+.sec-intro .ip[data-i="2"] p{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.sec-intro .ip[data-i="2"].shown p{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.sec-intro .ip[data-i="2"] p{opacity:1;transform:none;transition:none}}
+/* the project paragraphs follow on like one continuing passage: no full-screen gap after the question */
+.sec-intro .ip-group{min-height:0;padding:12vh 0 0}
+.sec-intro .ip-group2{min-height:0;padding:3em 0 14vh}
+/* a double break before the spoiler, which reads as an aside: italic, a touch smaller, softer ink */
+.sec-intro .ip[data-i="4"]{margin-top:1.6em}
+.sec-intro .ip[data-i="4"] p{font-style:italic;font-size:clamp(18px,1.6vw,23px);color:var(--ink-2)}
+.sec-intro .ip[data-i="4"] .spoiler-mark{font-style:normal;color:var(--ink)}
+@media (max-width:899px){.sec-intro .ip-group{min-height:0;padding-top:8svh}.sec-intro .ip-group2{min-height:0;padding:2em 0 10svh}.sec-intro .ip[data-i="4"] p{font-size:16.5px}}
+@media (max-width:899px){.sec-intro .goose-pop .shrug-q{left:auto;right:-14px;top:-6px;margin-left:0}}

@@ -37,7 +37,7 @@ export function mount(app) {
       const col = host.querySelector('p').getBoundingClientRect();
       const need = size + (egg ? 44 : 8);
       let left = r.right - hr.left + 10, top = r.top - hr.top - 4;   // beside the last line, hanging into the clear space below
-      if (margin || r.right + need > col.right) {
+      if (margin || innerWidth >= 900 || r.right + need > col.right) {
         if (innerWidth >= 900) { left = margin ? col.left - hr.left - size * 1.2 - 14 : col.right - hr.left + 14; top = r.bottom - hr.top - size + 6; }
         else { left = Math.max(0, col.right - hr.left - need); top = r.top - hr.top - size - 2; }
       }
@@ -88,8 +88,10 @@ export function mount(app) {
     if (i === on) return; on = i;
     items.forEach((el, k) => el.classList.toggle('on', k === i));
     const [g1, g2] = sec.querySelectorAll('.ip-group'); if (g1) g1.classList.toggle('on', i >= 0 && i <= 2); if (g2) g2.classList.toggle('on', i >= 3);
-    if (i >= 0 && i <= 2 && qEl && qEl._loop && !qEl._loop.classList.contains('drawn')) {   // the question is circled once its screen is being read
-      setTimeout(() => { qEl._loop.classList.add('drawn'); qEl._path.style.strokeDashoffset = 0; }, rm ? 0 : 700);
+    if (i >= 0 && i <= 2 && qEl && qEl._loop && !qEl._loop.classList.contains('drawn')) {
+      // the question rises in first, then the marker loop draws round it
+      setTimeout(() => qEl.classList.add('shown'), rm ? 0 : 500);
+      setTimeout(() => { qEl._loop.classList.add('drawn'); qEl._path.style.strokeDashoffset = 0; }, rm ? 0 : 1300);
     }
     clearTimeout(tm);
     if (lay) { lay._place(); lay.classList.toggle('on', i >= 3); if (i < 3) lay.classList.remove('shrug'); }   // the project paragraphs share a screen: goose first, shrug after
