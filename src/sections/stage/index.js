@@ -5,12 +5,12 @@
 // scale, LEGOtron) walk on one at a time, then the story's moving characters hop on beside the pair.
 // Scroll drives it (sticky stage in a tall section).
 import './stage.css';
-import { stage as C } from '../../../content/medium.js';
+import { stage as C , curtains as END } from '../../../content/medium.js';
 import b48 from '../../../data/stats_pack/beats_4_8_numbers.json';
 import b13 from '../../../data/stats_pack/beats_1_3_numbers.json';
 import { t } from '../../lib/section.js';
 import { svgEl } from '../../lib/brick.js';
-import { detective, GUIDES, machine, person } from '../../lib/figures.js';
+import { goose as gooseFig, detective, GUIDES, machine, person } from '../../lib/figures.js';
 import { reduced } from '../../lib/state.js';
 
 export const id = 'stage';
@@ -78,7 +78,17 @@ export function mount(app) {
     <div class="marquee"><span class="mq-studs" aria-hidden="true"></span><b>1 in ${odds()}</b><span class="mq-sub">ideas make it onto shelves</span></div>
     <div class="lines" aria-live="polite">${C.lines.map((l) => t(l, 'p', 'line')).join('')}</div>
     <div class="cast"><div class="party" role="img" aria-label="The brick-built detective and the companion stand centre stage in the spotlight."><span class="det"></span><span class="pal"></span></div></div>
+    <div class="lane" aria-hidden="true"><span class="goose"><span class="waddle"></span></span><span class="egg"></span></div>
     <div class="footlights" aria-hidden="true">${bulbs}</div>
+    <div class="curtain l" aria-hidden="true"></div><div class="curtain r" aria-hidden="true"></div>
+    <div class="plaque"><span class="pl-bricks" aria-hidden="true">${Array.from({ length: 18 }, (_, i) => `<i style="--i:${i};--dx:${Math.round((Math.random() - 0.5) * 900)}px;--dy:${Math.round(-200 - Math.random() * 500)}px;--r:${Math.round((Math.random() - 0.5) * 120)}deg"></i>`).join('')}</span><h2>${END.end.text}</h2></div>
+    <div class="fringe">
+      <div class="btns">
+        <button type="button" class="btn again">${END.buttons.again}</button>
+        <a class="btn" href="#methods">${END.buttons.methods}</a>
+        <a class="btn" href="#extra-findings">${END.buttons.extra}</a>
+      </div>
+    </div>
   </div>`;
   app.appendChild(sec);
 
@@ -125,13 +135,44 @@ export function mount(app) {
   };
   if (reduced()) { sec.classList.add('still'); lines.forEach((el) => el.classList.add('on')); rig.classList.add('wide', 'lit'); }
   else {
-    const T = [0.07, 0.24, 0.41], WIDE = 0.46;   // the last stretch is a long hold so the whole cast gets on stage
+    // One continuous ending on the same stage: lines, then the light widens and the cast comes on and dances,
+    // then the golden goose waddles across and leaves an egg, then the curtains close and the bricks fly in to build "The End."
+    const T = [0.05, 0.16, 0.27], WIDE = 0.3, GOOSE = 0.6, CLOSE = 0.8;
     const onScroll = () => {
       const r = sec.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight);
       const p = Math.max(0, Math.min(1, -r.top / span));
       apply(T.reduce((a, x, k) => (p >= x ? k : a), -1), p >= WIDE, r.top < innerHeight * 0.35);
+      ending(p);
+      document.body.classList.toggle('on-curtains', p >= CLOSE && r.bottom > innerHeight * 0.5);
       document.body.classList.toggle('on-stage', r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4);
     };
+    // the goose plays once each time its moment is reached; scrolling back above it resets
+    let gooseOn = false, closed = false, tm = [];
+    const goose = sec.querySelector('.goose'), waddle = sec.querySelector('.waddle'), egg = sec.querySelector('.egg');
+    waddle.appendChild(gooseFig(72));
+    egg.innerHTML = '<svg viewBox="0 0 24 30" width="24" height="30" role="img" aria-label="A golden egg"><ellipse cx="12" cy="16" rx="10" ry="13" fill="var(--yellow)" stroke="var(--ink)" stroke-width="1.4"/><ellipse cx="8.5" cy="10.5" rx="2.6" ry="4" fill="#fff" opacity=".55" transform="rotate(18 8.5 10.5)"/></svg>';
+    const runGoose = () => {
+      const W = rig.clientWidth, dur = 4200, cx = 0.72, at = (cx * W + 75) / (W + 140);
+      goose.animate([{ transform: 'translateX(-110px)' }, { transform: `translateX(${W + 30}px)` }], { duration: dur, easing: 'linear', fill: 'forwards' });
+      waddle.animate([{ transform: 'rotate(-5deg) translateY(0)' }, { transform: 'rotate(5deg) translateY(-3px)' }], { duration: 340, direction: 'alternate', iterations: Math.ceil(dur / 340) });
+      tm.push(setTimeout(() => { rig.classList.add('egg-on');
+        egg.animate([{ transform: 'translateY(-46px) scale(.5)', opacity: 0 }, { transform: 'translateY(0) scale(1)', opacity: 1, offset: 0.55 }, { transform: 'translateY(-9px)', offset: 0.75 }, { transform: 'translateY(0)' }], { duration: 700, easing: 'ease-in' }); }, at * dur));
+    };
+    const resetGoose = () => { tm.forEach(clearTimeout); tm = []; [goose, waddle, egg].forEach((el) => el.getAnimations().forEach((a) => a.cancel())); rig.classList.remove('egg-on'); };
+    function ending(p) {
+      if (p >= GOOSE && !gooseOn) { gooseOn = true; runGoose(); }
+      if (p < GOOSE - 0.08 && gooseOn) { gooseOn = false; resetGoose(); }
+      const c = p >= CLOSE;
+      if (c !== closed) {
+        closed = c; rig.classList.toggle('closed', c); rig.classList.toggle('dim', c);
+        tm.push(setTimeout(() => rig.classList.toggle('show-end', closed), c ? 1500 : 0));
+        tm.push(setTimeout(() => rig.classList.toggle('done', closed), c ? 2900 : 0));
+      }
+    }
+    sec.querySelector('.again').addEventListener('click', () => {
+      rig.classList.add('lift');
+      setTimeout(() => { scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => rig.classList.remove('lift'), 1600); }, 900);
+    });
     addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
   }
 }

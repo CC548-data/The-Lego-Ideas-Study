@@ -1,4 +1,4 @@
-.sec-stage{height:calc(100vh + 260vh);background:var(--ink);color:var(--page)}
+.sec-stage{height:calc(100vh + 420vh);background:var(--ink);color:var(--page)}
 /* clear space before the stage, so the marquee does not peek in under the LEGOtron above */
 #app > .sec-stage{margin-top:clamp(160px,32vh,340px)}
 .sec-stage .rig{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding-top:clamp(18px,4vh,44px);
@@ -75,3 +75,61 @@ body.on-stage #journey,body.on-curtains #journey{opacity:0!important;pointer-eve
 .sec-stage .marquee .mq-sub{display:block;font-family:var(--display);font-weight:var(--display-w);font-size:clamp(18px,2.4vw,30px);line-height:1.1;margin-top:4px;color:color-mix(in srgb,var(--page) 40%,var(--red));white-space:nowrap}
 .sec-stage .rig.lit .marquee .mq-sub{animation:stg-text 1.4s steps(1,end) .5s forwards}
 .sec-stage.still .rig.lit .marquee .mq-sub{color:var(--page)}
+
+/* ---- the ending, merged into the stage: goose and egg, curtains, brick-built 'The End.', buttons ---- */
+.sec-stage .rig.dim .beam{opacity:.15}
+.sec-stage .rig.dim .marquee{box-shadow:none;opacity:.5}
+/* the goose crosses the front of the stage; the egg waits where it was laid */
+.sec-stage .lane{position:absolute;z-index:2;left:0;right:0;bottom:34px;height:80px;pointer-events:none}
+.sec-stage .goose{position:absolute;left:0;bottom:0;display:block;line-height:0;transform:translateX(-120px)}
+.sec-stage .waddle{display:block;transform-origin:50% 100%}
+.sec-stage .egg{position:absolute;left:72%;bottom:0;line-height:0;opacity:0}
+.sec-stage .rig.egg-on .egg{opacity:1}
+.sec-stage .rig.dim .footlights i{background:var(--ink-3);box-shadow:none}
+/* red brick curtains */
+.sec-stage .curtain{position:absolute;z-index:4;top:0;bottom:30px;width:50.4%;transition:transform 1.8s cubic-bezier(.6,.05,.3,1);border-bottom:10px solid color-mix(in srgb,var(--red) 55%,#000);
+  background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 14%,transparent 86%,rgba(0,0,0,.28)),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='40'%3E%3Crect width='60' height='40' fill='%23D1493F'/%3E%3Cpath d='M0 1.5H60M0 21.5H60M1.5 0V20M31.5 20V40' stroke='%23902E27' stroke-width='3' fill='none'/%3E%3Crect x='6' y='5' width='18' height='3' fill='%23E26B61' opacity='.6'/%3E%3Crect x='36' y='25' width='18' height='3' fill='%23E26B61' opacity='.6'/%3E%3C/svg%3E")}
+.sec-stage .curtain.l{left:0;transform:translateX(-101%)}
+.sec-stage .curtain.r{right:0;transform:translateX(101%)}
+.sec-stage .rig.closed .curtain{transform:none}
+.sec-stage .rig.closed.lift .curtain{transform:translateY(-104%);transition-duration:1s;transition-timing-function:ease-in}
+.sec-stage .rig.nt *{transition:none!important}
+/* "The End." plaque */
+.sec-stage .plaque{position:absolute;z-index:6;left:50%;top:clamp(80px,17vh,170px);transform:translate(-50%,calc(-100% - 40vh));padding:14px clamp(26px,4vw,52px) 10px;background:var(--ink);border:3px solid var(--page);border-radius:5px;text-align:center;transition:transform .7s cubic-bezier(.3,1.5,.5,1);box-shadow:5px 5px 0 rgba(0,0,0,.35)}
+.sec-stage .plaque h2{font-size:clamp(44px,7vw,92px);color:var(--hi);line-height:1}
+.sec-stage .pl-studs{position:absolute;left:50%;top:-11px;width:70%;height:8px;transform:translateX(-50%);background:radial-gradient(circle at 10px 8px,var(--ink) 0 4.5px,transparent 5px) 0 0/20px 8px repeat-x}
+.sec-stage .rig.show-end .plaque{transform:translate(-50%,0)}
+/* fringe with the buttons */
+.sec-stage .fringe{position:absolute;z-index:7;left:0;right:0;bottom:33px;padding:14px 16px 22px;display:flex;flex-direction:column;align-items:center;gap:8px;
+  background:linear-gradient(transparent,color-mix(in srgb,var(--ink) 55%,transparent));visibility:hidden;opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s,visibility 0s .6s}
+.sec-stage .rig.done .fringe{visibility:visible;opacity:1;transform:none;transition:opacity .6s,transform .6s}
+.sec-stage .fringe::before{content:'';position:absolute;left:0;right:0;bottom:0;height:12px;background:radial-gradient(circle at 8px 0,var(--hi) 0 7px,transparent 7.5px) 0 0/16px 12px repeat-x}
+.sec-stage .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.sec-stage .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 20px;border:1.5px solid var(--ink);border-radius:3px;background:var(--page);color:var(--ink);font:600 17px/1.1 var(--body);text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+.sec-stage .btn.again{background:var(--hi)}
+.sec-stage .btn:hover{background:var(--plate)}.sec-stage .btn.again:hover{background:color-mix(in srgb,var(--hi) 85%,#fff)}
+.sec-stage .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.sec-stage .btn:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px var(--blue)}
+.sec-stage .say{min-height:1.4em;font:600 15px/1.3 var(--body);color:var(--page);text-align:center}
+@media (max-width:899px){
+  .sec-stage .btns{display:grid;grid-template-columns:1fr 1fr;width:min(100%,360px);gap:10px}
+  .sec-stage .btn{font-size:15px;padding:10px 8px;min-height:48px}
+}
+@media (prefers-reduced-motion:reduce){.sec-stage .curtain,.sec-stage .plaque{transition:none}}
+
+
+/* "The End." is built from bricks that fly in and snap together, then the words light up */
+.sec-stage .plaque{background:transparent;border:0;box-shadow:none;padding:16px clamp(26px,4vw,52px) 12px}
+.sec-stage .pl-bricks{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(3,1fr);z-index:-1}
+.sec-stage .pl-bricks i{display:block;background:var(--ink-2);border:2px solid var(--page);border-radius:2px;margin:-1px;
+  transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0;transition:transform .7s cubic-bezier(.3,1.3,.5,1),opacity .3s;transition-delay:calc(var(--i) * 45ms)}
+.sec-stage .rig.show-end .pl-bricks i{transform:none;opacity:1}
+.sec-stage .plaque h2{opacity:0;transition:opacity .5s 1.1s}
+.sec-stage .rig.show-end .plaque h2{opacity:1}
+.sec-stage .rig.show-end .plaque{transform:translate(-50%,0)}
+.sec-stage .plaque{transform:translate(-50%,0)}
+.sec-stage .curtain,.sec-stage .plaque,.sec-stage .fringe{pointer-events:none}
+.sec-stage .rig.done .fringe{pointer-events:auto}
+.sec-stage .plaque h2{white-space:nowrap}
+@media (max-width:600px){.sec-stage .plaque h2{font-size:clamp(34px,11vw,48px)}}
