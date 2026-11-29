@@ -1,7 +1,7 @@
 .sec-guide.wrap{max-width:none;padding:0}
 .sec-guide .prose,.sec-guide .part{padding-inline:clamp(20px,4vw,56px)}
 /* copy hierarchy: a lead line, then supporting paragraphs */
-.sec-guide .prose{padding-top:12vh;padding-bottom:4vh;gap:.9em}
+.sec-guide .prose{padding-top:2vh;padding-bottom:2vh;gap:.9em}
 .sec-guide .g-lead{font-family:var(--display);font-weight:var(--display-w);font-size:clamp(32px,4.4vw,64px);line-height:1.1;letter-spacing:var(--track);text-wrap:balance;max-width:16ch}
 .sec-guide .g-p{font-size:clamp(18px,1.6vw,21px);line-height:1.55;max-width:30em;color:var(--ink-2)}
 .sec-guide .g-p b{color:var(--ink)}

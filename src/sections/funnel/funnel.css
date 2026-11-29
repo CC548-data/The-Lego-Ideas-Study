@@ -30,7 +30,7 @@
 .sec-funnel-close{display:block}
 .sec-funnel-close .fc-beat{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .sec-funnel-close.no-guess .fc-a{display:none}
-.sec-funnel-close .fc-b{min-height:80vh}
+.sec-funnel-close .fc-b{min-height:60vh}
 .sec-funnel-close .fc-vis{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
 .sec-funnel-close .fc-vis[hidden]{display:none}
 .sec-funnel-close .fc-svg{width:min(360px,86vw);height:auto;display:block;overflow:visible}

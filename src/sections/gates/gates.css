@@ -18,7 +18,8 @@
 
 /* scroll-driven line-up: room to read each beat before the next */
 .sec-gates .step{min-height:100vh}
-.sec-gates .step:first-child{min-height:80vh}
+.sec-gates .step:first-child{min-height:60vh;justify-content:flex-start;padding-top:10vh}
+@media (min-width:900px){.sec-gates .scrolly .stage{justify-content:flex-start;padding-top:10vh}}
 .sec-gates .steps{padding-bottom:40vh}
 @media (max-width:899px){
   .sec-gates .step{min-height:120svh;justify-content:flex-start}
