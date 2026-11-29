@@ -29,8 +29,7 @@ export function mount(app) {
   const days = [60, 365, 182, 182];
   const total = days.reduce((a, b) => a + b, 0);
   sec.innerHTML = `<div class="rl-pin"><div class="rl-page wrap">
-    <header class="rl-head">${t(rules.title, 'h2')}
-      <aside class="rl-house" aria-label="${rules.house.title}"><b>${rules.house.title}</b><ul>${rules.house.lines.map((l) => `<li>${l}</li>`).join('')}</ul></aside></header>
+    <header class="rl-head">${t(rules.title, 'h2')}</header>
     <div class="rl-body">
       <div class="rl-beat rl-b0">
         <ol class="rl-steps">${rules.steps.map((s, i) => `<li class="rl-step" data-i="${i}">
