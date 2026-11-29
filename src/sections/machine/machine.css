@@ -195,7 +195,7 @@
 
 .lt-key{order:0!important;margin:2px 0 0!important;padding:0!important;color:#c9c5ba!important;min-height:0!important;font-size:12px!important}
 /* arrival: a tall block with a pinned screen; scroll plays the wheel-on, the climb, the sign swap and the zoom */
-.lt-intro{height:300vh;position:relative}
+.lt-intro{height:250vh;position:relative}
 .lt-intro.still{height:auto}
 .lt-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);padding-inline:max(clamp(20px,4vw,56px),calc((100vw - 1180px) / 2));box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,3vw,36px)}
 .lt-intro.still .lt-pin{position:static;height:auto;padding:6vh 0}

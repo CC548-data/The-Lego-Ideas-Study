@@ -394,7 +394,8 @@ export function mount(app) {
   // 0.00-0.34  the detective wheels the LEGOtron 3000 on from the left (wheels turn, legs walk)
   // 0.34-0.54  the companion jumps up onto the '3000' on the sign
   // 0.56       its landing knocks 3000 off and 4000 on, with a puff of brick dust; it stays perched on the sign
-  // 0.68-1.00  the camera zooms into the control panel until its blue fills the screen; the real panel follows
+  // 0.66-0.90  the camera pushes in a little towards the control panel (the scene stays whole and on screen)
+  // then the pin lets go and the scene scrolls up like the rest of the page, with the real panel right behind it
   const intro = $('.lt-intro'), pin = $('.lt-pin'), head = $('.lt-head'), arr = $('.lt-arr'), skipB = $('.arr-skip');
   const all = $('.arr-all'), compA = $('.arr-actor.comp'), detA = $('.arr-actor.det'), mach = $('.arr-mach'), sign = $('.arr-sign');
   const sgN = $('.sg-n'), dust = $('.dust'), wash = $('.arr-wash'), wheels = [...sec.querySelectorAll('.whl')];
@@ -448,11 +449,9 @@ export function mount(app) {
     if (sw && !puffed) { puffed = true; puff(); }
     if (p < 0.5) puffed = false;
     // D: zoom into the panel, then its blue fills the screen
-    const z = seg(p, 0.68, 1);
-    arr.style.transform = z ? `scale(${(1 + ease(z) * 7).toFixed(3)})` : '';
-    head.style.opacity = (1 - seg(p, 0.66, 0.78)).toFixed(3);
-    wash.style.opacity = seg(p, 0.86, 0.99).toFixed(3);
-    intro.classList.toggle('done', p >= 0.6 && p < 0.66);
+    const z = seg(p, 0.66, 0.9);
+    arr.style.transform = z ? `scale(${(1 + ease(z) * 0.35).toFixed(3)})` : '';
+    intro.classList.toggle('done', p >= 0.6);
     skipB.hidden = p > 0.66;
   }
   const progress = () => { const r = intro.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight); return clamp01(-r.top / span); };
