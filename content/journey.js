@@ -8,6 +8,6 @@ export const stops = [
   { id: 'subject', label: 'Hunch 3', short: '3' },
   { id: 'staffpick', label: 'Hunch 4', short: '4' },
   { id: 'scorecard', label: 'Scorecard', short: '★' },
-  { id: 'machine', label: 'LEGOtron 4000', short: 'T' },
+  { id: 'machine', label: 'Testing zone', short: 'T' },
   { id: 'stage', label: 'The end', short: '✓' },
 ];
