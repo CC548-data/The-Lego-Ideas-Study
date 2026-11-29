@@ -197,7 +197,7 @@ export function mount(app) {
       hit.style.pointerEvents = hiddenInElse ? 'none' : '';
       hit.setAttribute('tabindex', hiddenInElse ? -1 : 0);
       hit.setAttribute('aria-label', tipHtml(o.c));
-      // gold glow for growers, fade for shrinkers (CSS transitions do the easing)
+      // bold outline for growers, fade for shrinkers (CSS transitions do the easing)
       const grew = b === 2 && sShare(o) > share(o) && (o.c.sets > 0);
       const shrank = b === 2 && sShare(o) < share(o);
       o.bar.classList.toggle('grow', grew);

@@ -179,3 +179,10 @@ body.on-curtains #draft-toggle,body.on-stage #draft-toggle{display:none}
 /* an insight's lead line, set as a small heading (matches Hunch 3's lead lines) */
 .ins-lead{display:block;font-family:var(--display);font-weight:var(--display-w);font-size:clamp(22px,1.9vw,28px);line-height:1.25;letter-spacing:var(--track);color:var(--ink)}
 .sc-sum .ins-lead{font-size:clamp(20px,1.7vw,24px)}
+/* round 3: one standard gap at the end of every scrolly section (the last beat no longer leaves half a screen empty) */
+@media (min-width:900px){
+  .scrolly .steps{padding-bottom:8vh}
+  .scrolly .step:last-child{min-height:62vh}
+}
+/* small balance-scale icon after "Surely that tips the scale?" */
+.ico-scale{display:inline-block;width:1.25em;height:1em;margin-left:.3em;vertical-align:-.1em;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'%3E%3Cg fill='none' stroke='%231F1F1F' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 4v24M12 29h16M5 8h30'/%3E%3Cpath d='M5 8l-4 10h8zM35 8l-4 10h8z'/%3E%3C/g%3E%3Cpath d='M1 18h8a4 3 0 0 1-8 0zM31 18h8a4 3 0 0 1-8 0z' fill='%23DDA920' stroke='%231F1F1F' stroke-width='1.6'/%3E%3Ccircle cx='20' cy='4' r='2.6' fill='%23D7483E' stroke='%231F1F1F' stroke-width='1.4'/%3E%3C/svg%3E")}

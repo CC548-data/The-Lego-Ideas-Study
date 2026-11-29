@@ -12,7 +12,8 @@
 .sec-subject .val{font-family:var(--display);font-weight:var(--display-w);font-size:13px;fill:var(--ink);font-variant-numeric:tabular-nums}
 .sec-subject .ghost{fill:var(--ink-3);fill-opacity:.22;stroke:var(--ink-3);stroke-opacity:.45;stroke-width:1;stroke-dasharray:3 2.5;opacity:0}
 .sec-subject .bar{stroke:var(--ink);stroke-width:1.1;transition:filter .6s .9s,stroke .4s .9s}
-.sec-subject .bar.grow{stroke:#B98A00;stroke-width:2;filter:drop-shadow(0 0 6px #F2B705) drop-shadow(0 0 2px #F2B705);animation:subj-glow 2.4s ease-in-out 1.5s infinite alternate}
+/* growers stand out with a bold ink outline and a hard brick shadow (no yellow glow against the group colours) */
+.sec-subject .bar.grow{stroke:var(--ink);stroke-width:2.4;filter:drop-shadow(3px 3px 0 rgba(31,31,31,.45))}
 @keyframes subj-glow{from{filter:drop-shadow(0 0 3px #F2B705)}to{filter:drop-shadow(0 0 9px #F7C928) drop-shadow(0 0 3px #F2B705)}}
 .sec-subject .item{transition:opacity .6s .5s}
 .sec-subject .item.shrink{opacity:.4}
