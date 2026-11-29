@@ -6,7 +6,7 @@ export const methods = {
     { label: 'What is counted', src: 'placeholder', text: '32,979 product ideas. 527 archived pages and challenge entries are left out.' },
     { label: 'Category labels', src: 'placeholder', text: 'Labels for expired and still-gathering ideas are machine estimates. Read them as indicative.' },
     { label: 'Comparisons', src: 'placeholder', text: 'They show patterns, not causes, and only 78 ideas have ever been approved.' },
-    { label: 'Collection', src: 'placeholder', text: 'Pages were saved by hand. No automated scraping.' },
+    { label: 'Raw data', src: 'new', text: 'Want to see the raw data?<br>Here you go: <a href="https://github.com/CC548-data/lego-ideas-data-story/blob/production/data/workbook/LEGO_Ideas_Classification_Workbook.xlsx" target="_blank" rel="noopener">the LEGO Ideas classification workbook</a> (GitHub).' },
   ],
   sourcesTitle: { src: 'placeholder', text: 'Sources' },
   sources: [
