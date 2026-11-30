@@ -16,7 +16,7 @@ export const methods = {
       '<span class="mm"><b>How predictable is each gate?</b> Logistic regression models scored by AUC. Gate 1: 0.92 from speed alone. Gate 2: 0.38 to 0.64 across every combination tried, from 436 decided ideas with full data, 23 of them approved.</span>',
       '<span class="mm"><b>A note on the tests.</b> About 20 tests were run in total, so p-values near 0.05 are suggestive only. These are patterns, not causes.</span>',
     ].join('') },
-    { label: 'Raw data', src: 'new', text: 'Want to see the raw data?<br>Here you go: <a href="https://cc548-data.github.io/lego-ideas-data-story/data/LEGO_Ideas_Classification_Workbook.xlsx" download>the LEGO Ideas classification workbook</a> (Excel, 6 MB).' },
+    { label: 'Raw data', src: 'new', text: 'Want to see the raw data?<br>Here you go: <a href="https://cc548-data.github.io/lego-ideas-data-story/data/LEGO_Ideas_Classification_Workbook.xlsx" target="_blank" rel="noopener">the LEGO Ideas classification workbook</a> (Excel, 6 MB).' },
   ],
   sourcesTitle: { src: 'placeholder', text: 'Sources' },
   sources: [
