@@ -245,9 +245,10 @@ function buildGate2(svg, c) {
     const rs = runners.filter((q) => q.k === k);
     [rs.find((q) => q.pr === 0), rs.find((q) => q.last)].forEach((r) => {
       const m = svgEl('g', { class: 'medal' }, svg);
-      svgEl('path', { d: 'M-5 -2 L-8 9 L-2 6 L0 11 L2 6 L8 9 L5 -2Z', fill: 'var(--red)', stroke: 'var(--ink)', 'stroke-width': 1 }, m);
-      svgEl('circle', { cx: 0, cy: -5, r: 6.5, fill: 'var(--yellow)', stroke: 'var(--ink)', 'stroke-width': 1.3 }, m);
-      svgEl('path', { d: 'M0 -9 L1.6 -5.6 L5 -5.4 L2.4 -3 L3.2 .5 L0 -1.4 L-3.2 .5 L-2.4 -3 L-5 -5.4 L-1.6 -5.6Z', fill: 'var(--ink)' }, m);
+      const mk = svgEl('g', { transform: `scale(${clamp(s * 1.05, 0.5, 1.1)})` }, m);   // medal size follows the runner size
+      svgEl('path', { d: 'M-5 -2 L-8 9 L-2 6 L0 11 L2 6 L8 9 L5 -2Z', fill: 'var(--red)', stroke: 'var(--ink)', 'stroke-width': 1 }, mk);
+      svgEl('circle', { cx: 0, cy: -5, r: 6.5, fill: 'var(--yellow)', stroke: 'var(--ink)', 'stroke-width': 1.3 }, mk);
+      svgEl('path', { d: 'M0 -9 L1.6 -5.6 L5 -5.4 L2.4 -3 L3.2 .5 L0 -1.4 L-3.2 .5 L-2.4 -3 L-5 -5.4 L-1.6 -5.6Z', fill: 'var(--ink)' }, mk);
       m._from = judge; m._to = [r.fx + rw * 0.92, r.fy + rh * 0.86]; // bottom-right, clear of the face
       place(m, ...m._from); medals.push(m);
     });
