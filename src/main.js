@@ -9,6 +9,7 @@ import { journey } from './ui/journey.js';
 import './ui/companion-follow.js';
 import './ui/detective-jump.js';
 import { handover } from './ui/handover.js';
+import { endOfDay } from './ui/eod.js';
 
 // Each folder in src/sections/ exports { id, mount(app) }. ORDER is the story order;
 // a section that does not exist yet is skipped. Add ?only=<id> to the URL to mount one.
@@ -44,4 +45,4 @@ journey();
 // Draft markers removed for the shared version (body data-draft="off").
 
 // After The End: the detective and the companion roll the LEGOtron out, and the testing machine follows
-if (!only) handover();
+if (!only) { endOfDay(); handover(); }

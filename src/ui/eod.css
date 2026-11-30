@@ -1,0 +1,12 @@
+/* "At the end of the day....." with a drum roll, before The End */
+.eod{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,26px);padding:clamp(56px,12vh,120px) 20px;flex-wrap:wrap;text-align:center}
+.eod-t{margin:0;font-family:var(--display);font-weight:var(--display-w,600);font-size:clamp(30px,4.2vw,58px);line-height:1.1}
+.eod-drum{flex:none;width:clamp(76px,8vw,120px);height:auto;overflow:visible}
+.eod-stick{transform-box:fill-box}
+.eod-stick.l{transform-origin:0 0;animation:eod-l .16s ease-in-out infinite alternate}
+.eod-stick.r{transform-origin:100% 0;animation:eod-r .16s ease-in-out infinite alternate;animation-delay:-.08s}
+.eod-hit{animation:eod-hit .16s linear infinite alternate}
+@keyframes eod-l{from{transform:rotate(-14deg)}to{transform:rotate(4deg)}}
+@keyframes eod-r{from{transform:rotate(14deg)}to{transform:rotate(-4deg)}}
+@keyframes eod-hit{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.eod-stick,.eod-hit{animation:none}}
