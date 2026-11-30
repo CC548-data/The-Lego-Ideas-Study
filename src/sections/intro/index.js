@@ -23,7 +23,7 @@ export function mount(app) {
   const items = [...sec.querySelectorAll('.ip')];
 
   // A little goose beside a phrase. It sits just after the phrase when there is room on the line, otherwise in the right margin
-  // (or just above the line on phones), so it never covers words. `egg` adds a golden egg laid in clear space beside it.
+  // (or in the gap under the paragraph on phones), so it never covers words. `egg` adds a golden egg laid in clear space beside it.
   function beside(markSel, size, egg, margin) {
     const mark = sec.querySelector(markSel); if (!mark) return null;
     const host = mark.closest('.ip');
@@ -39,7 +39,7 @@ export function mount(app) {
       let left = r.right - hr.left + 10, top = r.top - hr.top - 4;   // beside the last line, hanging into the clear space below
       if (margin || innerWidth >= 900 || r.right + need > col.right) {
         if (innerWidth >= 900) { left = margin ? col.left - hr.left - size * 1.2 - 14 : col.right - hr.left + 14; top = r.bottom - hr.top - size + 6; }
-        else { left = Math.max(0, col.right - hr.left - need); top = r.top - hr.top - size - 2; }
+        else { left = Math.max(0, col.right - hr.left - need); top = col.bottom - hr.top + 10; }   // phones: in the clear space under the paragraph, never on the words
       }
       pop.style.left = left + 'px'; pop.style.top = top + 'px';
     };

@@ -68,3 +68,5 @@
 .sec-intro .ip[data-i="4"] .spoiler-mark{font-style:normal;color:var(--ink)}
 @media (max-width:899px){.sec-intro .ip-group{min-height:0;padding-top:8svh}.sec-intro .ip-group2{min-height:0;padding:2em 0 10svh}.sec-intro .ip[data-i="4"] p{font-size:16.5px}}
 @media (max-width:899px){.sec-intro .goose-pop .shrug-q{left:auto;right:-14px;top:-6px;margin-left:0}}
+/* phones: the goose and its egg sit in the gap under the 'golden goose' paragraph, so leave room for them before Spoiler */
+@media (max-width:899px){.sec-intro .ip[data-i="4"]{margin-top:calc(1.6em + 56px)}}
