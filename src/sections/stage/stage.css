@@ -146,3 +146,25 @@ body.on-stage #journey,body.on-curtains #journey{opacity:0!important;pointer-eve
 /* room between the detective and the companion for the golden egg */
 .sec-stage .party{gap:56px}
 @media (max-width:899px){.sec-stage .party{gap:40px}}
+
+/* the marquee: no studs on top; once lit, its border bulbs chase continuously (like the 10k Creator Club sign) and a
+   shine sweeps across it */
+.sec-stage .mq-studs{display:none}
+.sec-stage .marquee b,.sec-stage .marquee .mq-sub{position:relative;z-index:1}
+.sec-stage .marquee::after{border:0;inset:5px;border-radius:3px;
+  background:
+   radial-gradient(circle at 5.5px 5px,#FFE9A3 0 3.3px,transparent 4px) 0 0/22px 10px repeat-x,
+   radial-gradient(circle at 16.5px 5px,#8a5a24 0 3.3px,transparent 4px) 0 0/22px 10px repeat-x,
+   radial-gradient(circle at 5.5px 5px,#FFE9A3 0 3.3px,transparent 4px) 0 100%/22px 10px repeat-x,
+   radial-gradient(circle at 16.5px 5px,#8a5a24 0 3.3px,transparent 4px) 0 100%/22px 10px repeat-x,
+   radial-gradient(circle at 5px 5.5px,#FFE9A3 0 3.3px,transparent 4px) 0 0/10px 22px repeat-y,
+   radial-gradient(circle at 5px 16.5px,#8a5a24 0 3.3px,transparent 4px) 0 0/10px 22px repeat-y,
+   radial-gradient(circle at 5px 5.5px,#FFE9A3 0 3.3px,transparent 4px) 100% 0/10px 22px repeat-y,
+   radial-gradient(circle at 5px 16.5px,#8a5a24 0 3.3px,transparent 4px) 100% 0/10px 22px repeat-y;
+  filter:drop-shadow(0 0 3px #FFD566)}
+.sec-stage .rig.lit .marquee::after{opacity:1;animation:mq-chase .9s steps(1,end) .5s infinite}
+@keyframes mq-chase{0%,49%{background-position:0 0,0 0,0 100%,0 100%,0 0,0 0,100% 0,100% 0}50%,100%{background-position:11px 0,11px 0,11px 100%,11px 100%,0 11px,0 11px,100% 11px,100% 11px}}
+.sec-stage .marquee::before{content:'';position:absolute;inset:0;border-radius:3px;pointer-events:none;opacity:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.32) 50%,transparent 60%) no-repeat;background-size:260% 100%}
+.sec-stage .rig.lit .marquee::before{opacity:1;animation:mq-shine 3.4s ease-in-out 1.4s infinite}
+@keyframes mq-shine{0%{background-position:130% 0}55%,100%{background-position:-30% 0}}
+@media (prefers-reduced-motion:reduce){.sec-stage .rig.lit .marquee::after,.sec-stage .rig.lit .marquee::before{animation:none}}
