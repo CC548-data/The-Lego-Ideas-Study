@@ -140,7 +140,11 @@ export function mount(app) {
     if (wantCoin) { wantCoin = false; coinGo(); }
   }
   const startSeq = () => { if (seqRunning || seqDone) return; seqRunning = true; seq = setTimeout(seqTick, 500); };
-  tags.forEach((b, i) => b.addEventListener('click', () => { if (seqRunning) return; showFactor(i, 700); }));
+  // a tap on a pill takes over: the automatic run stops (all four pills shown) and that factor's score shows
+  tags.forEach((b, i) => b.addEventListener('click', () => {
+    if (seqRunning) { clearTimeout(seq); seqRunning = false; seqDone = true; FL.forEach((_, k) => revealTag(k)); shown = FL.length; if (wantCoin) { wantCoin = false; coinGo(); } }
+    showFactor(i, 700);
+  }));
 
   // ---- coin ----
   let coinRun = 0;
@@ -163,7 +167,8 @@ export function mount(app) {
   function apply(i) {
     active = i;
     box.classList.toggle('coin-on', i >= 3);
-    box.classList.toggle('g2-on', i >= 2);   // phones show one gate at a time: Gate 1 until the Gate 2 step, back again on the way up
+    box.classList.toggle('g2-on', i >= 2);
+    box.classList.toggle('g1-on', i >= 1);   // phones: the charts wait for the first result card; the intro card stands alone   // phones show one gate at a time: Gate 1 until the Gate 2 step, back again on the way up
     if (reduced()) {
       P1.paint(i >= 1 ? g1 : 0);
       FL.forEach((_, k) => { if (i >= 2) revealTag(k); });

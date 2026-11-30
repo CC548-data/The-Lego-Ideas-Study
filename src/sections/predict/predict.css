@@ -80,3 +80,10 @@
 .sec-predict .step p{font-size:15px;line-height:1.45}
 .sec-predict.scrolly .stage{justify-content:flex-start;padding-top:16px}
 }
+/* phones: the intro card stands alone; the charts fade in with 'At the crowd gate…'. The pill already marks the factor,
+   so the separate read-out line under the chart is dropped */
+@media (max-width:899px){
+.sec-predict .pd{transition:opacity .4s}
+.sec-predict .pd:not(.g1-on){opacity:0;pointer-events:none}
+.sec-predict .pd-read{display:none}
+}
