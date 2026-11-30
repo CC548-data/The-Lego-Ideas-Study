@@ -317,7 +317,7 @@ export function mount(app) {
               <div class="g-stops" aria-hidden="true">${C.choices.map((c, i) => `<button type="button" tabindex="-1" data-v="${i}">${c}</button>`).join('')}</div>
             </div>
             <div class="g-row"><output class="g-out" aria-live="polite"></output>
-              <div class="g-btns"><button type="button" class="btn lock">${C.lock}</button><button type="button" class="link skip">${C.skip}</button></div></div>
+              <div class="g-btns"><button type="button" class="btn lock">${C.lock}</button></div></div>
           </div>
         </div>
         <div class="ps-slot"><p class="viz-title">Fast starters: how many reach 1,000?</p><div class="pace-viz"><svg class="pace-svg" role="img"></svg></div></div>
@@ -410,7 +410,6 @@ export function mount(app) {
   const next = () => (still ? screens[1].scrollIntoView({ behavior: 'auto', block: 'start' }) : goto(1));
   const lock = sec.querySelector('.lock');
   lock.addEventListener('click', () => { decided = true; state.set('paceGuess', +slider.value); next(); });
-  sec.querySelector('.skip').addEventListener('click', () => { decided = true; state.set('paceGuess', null); next(); });
   state.on('paceGuess', (n) => {
     g2.drawGhosts(n);
     const locked = n !== null && n !== undefined;
