@@ -44,3 +44,13 @@ html.ho-open,html.ho-open body{overflow:hidden}
 .ho-x{position:sticky;top:0;float:right;margin:-6px clamp(10px,2vw,24px) 0 0;z-index:3;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);background:var(--page);font:600 24px/1 var(--body);color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
 .ho-modal #machine{margin:0;padding:0 clamp(12px,2.4vw,32px)}
 .ho-modal #machine .lt-intro{display:none}
+/* on The End screen: in front of the closed curtains, between "The End." and its buttons */
+.sec-handover.on-rig{position:absolute;z-index:6;left:0;right:0;bottom:clamp(118px,15vh,150px);min-height:0;padding:0;display:block;pointer-events:none}
+.sec-handover.on-rig .ho-stage{height:auto;margin:0 auto;flex-direction:column;align-items:center;justify-content:flex-end;gap:22px}
+.sec-handover.on-rig .ho-say{position:relative;top:auto;left:auto;transform:translateY(10px) scale(.92);order:0}
+.sec-handover.on-rig.said .ho-say{transform:none;pointer-events:auto}
+.sec-handover.on-rig .ho-ground{display:none}
+.sec-handover.on-rig .ho-train{order:1;margin:0}
+.sec-handover.on-rig:not(.in) .ho-say{visibility:hidden}
+@media (max-width:899px){.sec-handover.on-rig{bottom:clamp(110px,16svh,140px)}.sec-handover.on-rig .ho-stage{gap:16px}}
+@media (max-height:760px){.sec-handover.on-rig .ho-det svg{height:96px}.sec-handover.on-rig .ho-pal svg{height:62px}.sec-handover.on-rig .ho-mach svg{height:118px}.sec-handover.on-rig .ho-dolly{width:126px}}
