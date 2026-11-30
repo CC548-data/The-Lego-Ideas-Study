@@ -6,7 +6,6 @@ import '@fontsource/caveat/latin-600.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import { journey } from './ui/journey.js';
-import './ui/companion-follow.js';
 import './ui/detective-jump.js';
 import { handover } from './ui/handover.js';
 import { endOfDay } from './ui/eod.js';
