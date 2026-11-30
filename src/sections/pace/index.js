@@ -108,40 +108,43 @@ function buildGuess(svg, c) {
 // =====================================================================================
 function buildGate1(svg, c) {
   const { w, h, bl, br, tall } = c;
-  const rows = tall ? 3 : 2, cols = Math.ceil(10 / rows);
+  const rows = tall ? 5 : 2, cols = Math.ceil(10 / rows);
   const top = 30, gap = 12;
-  // plate heights: heat 1 has an extra row for the ghost runners
   const unit = (h - top - gap) / (rows * 2 + 1 + 0.5 + (tall ? 2.6 : 1.6));
-  const rp = tall ? clamp(unit, 24, 27) : clamp(unit, 28, 52);
+  const rp = tall ? clamp((h - top - gap - 100) / (2 * rows + 1), 18, 27) : clamp(unit, 28, 52);
   const s = rp * 0.8 / RH, rw = RW * s, rh = RH * s, cp = rw + 7 * s + 4;
-  const b1h = (rows + 1) * rp + 16, b2h = rows * rp + 16;
+  // phones: a two-row header (heat name + %, starters + n) above the lane; the start and 1,000 lines begin under it
+  const HEAD = 42;
+  const plateH = tall ? 44 + rows * rp + 6 : Math.max(rows * rp + 16, 112);
+  const b1h = plateH, b2h = plateH;
   const b1 = top, b2 = b1 + b1h + gap;
   // desktop: the heat labels sit at the left of each lane, so the start line and the waiting runners keep clear of them
-  const startX = tall ? Math.max(w * 0.36, cols * cp + 70) : Math.max(w * 0.34, cols * cp + 196), kX = w * 0.8;
+  const startX = tall ? Math.max(w * 0.3, cols * cp + 20) : Math.max(w * 0.34, cols * cp + 196), kX = w * 0.8;
   text(svg, startX, 18, L.start, { anchor: 'middle', size: 14, cls: 'lab' });
   text(svg, kX, 18, L.mid, { anchor: 'middle', size: 16, cls: 'lab strong' });
   const heats = [
-    { top: b1, h: b1h, label: L.heat1, val: FS.within_1_day, ghostRow: true },
-    { top: b2, h: b2h, label: L.heat2, val: FS.after_14_days, ghostRow: false },
+    { top: b1, h: b1h, label: L.heat1, val: FS.within_1_day },
+    { top: b2, h: b2h, label: L.heat2, val: FS.after_14_days },
   ];
   const all = [];
-  let ghostY = 0, ghostLab;
   heats.forEach((H, hi) => {
     plate(svg, -bl, H.top, w + bl + br, H.h);
-    vline(svg, startX, H.top, H.top + H.h); vline(svg, kX, H.top, H.top + H.h);
+    const lt = H.top + (tall ? HEAD : 0);
+    vline(svg, startX, lt, H.top + H.h); vline(svg, kX, lt, H.top + H.h);
     const [a, b] = splitHeat(H.label);
     if (!tall) {
       text(svg, 12, H.top + 24, a, { size: 15, cls: 'lab' }); text(svg, 12, H.top + 43, b || '', { size: 15, cls: 'lab strong' });
       const p = text(svg, 12, H.top + 84, pct(H.val.reach_1k), { size: 40, cls: 'big pctv' }); p.dataset.heat = hi;
       text(svg, 12, H.top + 104, `n = ${num(H.val.n)}`, { size: 14, cls: 'lab' });
     } else {
-      text(svg, 10, H.top + 18, H.label, { size: 13, cls: 'lab strong' });
-      const p = text(svg, w - 10, H.top + 30, pct(H.val.reach_1k), { size: 28, cls: 'big pctv', anchor: 'end' }); p.dataset.heat = hi;
-      text(svg, w - 10, H.top + 46, `n = ${num(H.val.n)}`, { size: 13, cls: 'lab', anchor: 'end' });
+      text(svg, 10, H.top + 18, a, { size: 13, cls: 'lab strong' });
+      text(svg, 10, H.top + 35, b || '', { size: 12, cls: 'lab' });
+      const p = text(svg, w - 10, H.top + 21, pct(H.val.reach_1k), { size: 22, cls: 'big pctv', anchor: 'end' }); p.dataset.heat = hi;
+      text(svg, w - 10, H.top + 36, `n = ${num(H.val.n)}`, { size: 11, cls: 'lab', anchor: 'end' });
     }
     // 10 runners. Heat 1: 9 cross and the tenth stops on the line (94.7% is about 9.5 in 10). Heat 2: all barely leave the start.
     const crossing = Math.floor(H.val.reach_1k / 10);
-    const y0 = H.top + (tall ? 50 : 10);
+    const y0 = H.top + (tall ? 44 : 10);
     for (let i = 0; i < 10; i++) {
       const row = i % rows, col = Math.floor(i / rows);
       const y = y0 + row * rp + (rp - rh) / 2;
@@ -150,19 +153,9 @@ function buildGate1(svg, c) {
       const r = runner(svg, { x: sx, y, s, cls: 'slow' });
       r._to = [fx, y]; r._i = i; r._hi = hi; all.push(r);
     }
-    if (H.ghostRow) {
-      ghostY = y0 + rows * rp + (rp - rh) / 2;
-      ghostLab = text(svg, tall ? 10 : 12, ghostY + rh * 0.68, '', { size: 14, cls: 'lab ghost-lab strong' });
-    }
   });
-  const ghosts = svgEl('g', { class: 'ghosts' }, svg);   // appended last so it draws over the lane plates
-  const drawGhosts = (idx) => {
-    ghosts.replaceChildren();
-    const n = idx === null || idx === undefined ? 0 : SHOW[idx];
-    ghostLab.style.opacity = n ? 1 : 0;
-    if (n) ghostLab.textContent = `${L.ghost}: ${C.choices[idx]}${idx === REAL ? ' ✓' : ''}`;
-    for (let k = 0; k < n; k++) runner(ghosts, { x: kX - 8 - rw - k * (cp * (tall ? 0.78 : 1)), y: ghostY, s, ghost: true });
-  };
+  // the 'Your guess' ghost row was dropped (it read as noise and its label crossed the lines on phones)
+  const drawGhosts = () => {};
   return {
     drawGhosts,
     // one heat at a time
