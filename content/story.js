@@ -3,8 +3,8 @@
 //   'placeholder' = stand-in (numbers and captions only) for Tina to rewrite
 // Placeholder blocks get a dashed outline when draft markers are switched on.
 export const hero = {
-  title: { src: 'placeholder', text: 'Can you game your way onto the shelf?' },
-  sub: { src: 'new', text: 'An unserious data project analysing <em>almost</em> every Lego Idea fan submission ever made.' },
+  title: { src: 'placeholder', text: 'The Lego Ideas Study' },
+  sub: { src: 'new', text: 'An unserious data project analysing <em>almost</em> every Lego Ideas fan submission ever made.' },
 };
 
 export const hypotheses = [
