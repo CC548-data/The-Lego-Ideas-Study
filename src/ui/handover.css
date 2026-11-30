@@ -1,0 +1,34 @@
+/* After "The End": the hand-over of the LEGOtron (see handover.js) */
+.sec-handover{min-height:92vh;display:grid;place-items:center;padding:40px 0 24px}
+.ho-stage{position:relative;width:min(1000px,92vw);height:clamp(380px,62vh,520px);display:flex;align-items:flex-end;justify-content:center}
+.ho-ground{position:absolute;left:0;right:0;bottom:0;height:6px;border-radius:3px;background:var(--ink-2)}
+.ho-train{display:inline-flex;align-items:flex-end;gap:10px;margin-bottom:6px;transform:translateX(-120vw)}
+.sec-handover.in .ho-train{transform:none}
+.ho-det svg{height:150px;width:auto;display:block}
+.ho-pal svg{height:96px;width:auto;display:block}
+.ho-cart{display:flex;flex-direction:column;align-items:center;margin-left:6px}
+.ho-mach svg{height:190px;width:auto;display:block;margin-bottom:-4px}
+.ho-dolly{position:relative;display:block;width:200px;height:14px;background:var(--yellow);border:1.5px solid var(--ink);border-radius:3px;margin-bottom:16px}
+.ho-dolly i{position:absolute;bottom:-17px;width:22px;height:22px;border-radius:50%;background:var(--ink-2);border:1.5px solid var(--ink);box-sizing:border-box}
+.ho-dolly i::after{content:'';position:absolute;left:50%;top:2px;bottom:2px;width:2px;margin-left:-1px;background:var(--page)}
+.ho-dolly i:first-child{left:22px}.ho-dolly i:last-child{right:22px}
+.sec-handover.rolling .ho-dolly i{animation:ho-spin .5s linear infinite}
+.sec-handover.rolling .ho-det,.sec-handover.rolling .ho-pal{animation:ho-push .32s ease-in-out infinite alternate}
+.sec-handover.rolling .ho-pal{animation-delay:-.16s}
+@keyframes ho-spin{to{transform:rotate(360deg)}}
+@keyframes ho-push{from{transform:translateY(0) rotate(0)}to{transform:translateY(-4px) rotate(3deg)}}
+/* the speech bubble, from the detective */
+.ho-say{position:absolute;top:0;left:50%;width:min(520px,88vw);margin:0;transform:translate(-50%,10px) scale(.92);opacity:0;transition:opacity .35s,transform .45s cubic-bezier(.3,1.5,.5,1);
+  background:var(--page);border:1.5px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:16px 20px;font:600 clamp(16px,1.5vw,19px)/1.45 var(--body);color:var(--ink);text-align:left}
+.ho-say::after{content:'';position:absolute;left:38%;bottom:-13px;width:20px;height:20px;background:var(--page);border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg)}
+.sec-handover.said .ho-say{opacity:1;transform:translate(-50%,0) scale(1)}
+@media (max-width:899px){
+  .sec-handover{min-height:80svh}
+  .ho-stage{height:clamp(360px,62svh,460px)}
+  .ho-det svg{height:104px}.ho-pal svg{height:66px}.ho-mach svg{height:128px}
+  .ho-dolly{width:136px;height:11px;margin-bottom:14px}.ho-dolly i{width:18px;height:18px;bottom:-15px}
+  .ho-train{gap:6px}
+  .ho-say{font-size:15px;padding:12px 14px}
+  .ho-say::after{left:30%}
+}
+@media (prefers-reduced-motion:reduce){.ho-say{transition:none}}

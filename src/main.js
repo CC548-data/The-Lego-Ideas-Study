@@ -8,10 +8,11 @@ import './styles/base.css';
 import { journey } from './ui/journey.js';
 import './ui/companion-follow.js';
 import './ui/detective-jump.js';
+import { handover } from './ui/handover.js';
 
 // Each folder in src/sections/ exports { id, mount(app) }. ORDER is the story order;
 // a section that does not exist yet is skipped. Add ?only=<id> to the URL to mount one.
-const ORDER = ['hero', 'intro', 'rules', 'funnel', 'guide', 'gates', 'pace', 'fame', 'fanshop', 'subject', 'staffpick', 'scorecard', 'predict', 'machine', 'stage', 'methods'];
+const ORDER = ['hero', 'intro', 'rules', 'funnel', 'guide', 'gates', 'pace', 'fame', 'fanshop', 'subject', 'staffpick', 'scorecard', 'predict', 'stage', 'machine', 'methods'];
 const mods = import.meta.glob('./sections/*/index.js', { eager: true });
 const byId = {};
 for (const k in mods) byId[mods[k].id] = mods[k];
@@ -25,7 +26,7 @@ for (const id of ORDER) {
 
 // Chapter dividers: a small studded plate between chapters, so each change of topic reads as a clean break.
 // Placed before these sections (sections that continue the one above, like fanshop after fame, get none).
-const DIVIDE_BEFORE = ['rules', 'funnel', 'guide', 'pace', 'fame', 'subject', 'staffpick', 'scorecard', 'predict', 'machine', 'methods'];   // none before the stage: it follows the LEGOtron straight on
+const DIVIDE_BEFORE = ['rules', 'funnel', 'guide', 'pace', 'fame', 'subject', 'staffpick', 'scorecard', 'predict', 'stage', 'methods'];   // none before the machine: the hand-over scene after The End leads straight into it
 const PLATE = ['var(--blue)', 'var(--red)', 'var(--green)', 'var(--orange)'];   // no yellow: it clashes with the yellow highlighter on the copy
 DIVIDE_BEFORE.forEach((id, i) => {
   const sec = document.getElementById(id);
@@ -41,3 +42,6 @@ DIVIDE_BEFORE.forEach((id, i) => {
 journey();
 
 // Draft markers removed for the shared version (body data-draft="off").
+
+// After The End: the detective and the companion roll the LEGOtron out, and the testing machine follows
+if (!only) handover();
