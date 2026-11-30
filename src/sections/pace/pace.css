@@ -114,10 +114,14 @@
 /* the guess slider is gone: the first screen is the hunch title, the lead and the start of the race */
 .sec-pace .pace-screen[data-i="0"] .guess{display:none!important}
 .sec-pace .pace-screen[data-i="0"] .viz-title{visibility:hidden}
-@media (max-width:899px){.sec-pace .pace-screen[data-i="0"] .ps-lead{display:block!important}}
 .pace-svg .stand-tier{fill:color-mix(in srgb,var(--ink) 14%,var(--page));stroke:var(--ink);stroke-width:1.2}
 .pace-svg .fan{animation:fanbob 1.8s ease-in-out infinite}
 @keyframes fanbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 .pace-svg .start-flag{transform-box:fill-box;transform-origin:0 50%;animation:flagwave 2.4s ease-in-out infinite}
 @keyframes flagwave{0%,100%{transform:skewY(0)}50%{transform:skewY(-6deg)}}
 @media (prefers-reduced-motion:reduce){.pace-svg .fan,.pace-svg .start-flag{animation:none}}
+.pace-svg .lead-pack .rn>g{transform-box:fill-box;transform-origin:50% 100%}
+.pace-svg .lead-pack.running .rn>g{animation:runbob .32s ease-in-out infinite alternate}
+@keyframes runbob{from{translate:0 0}to{translate:0 -3px}}
+@media (prefers-reduced-motion:reduce){.pace-svg .lead-pack.running .rn>g{animation:none}}
+.pace-svg .lane-join{fill:var(--lane);stroke:none}

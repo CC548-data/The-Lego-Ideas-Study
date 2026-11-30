@@ -84,41 +84,55 @@ const seps = (parent, x1, x2, y, n, pitch) => { for (let i = 1; i < n; i++) svgE
 // =====================================================================================
 const FANS = ['var(--yellow)', 'var(--blue)', 'var(--red)', 'var(--green)', 'var(--purple)', 'var(--orange)'];
 function buildGuess(svg, c) {
-  const { w, h, bl, br, tall } = c;
+  // c.dy: how far the Gate 1 chart sits below this one on screen; c.plates: its two heat lanes. The track here is
+  // drawn at exactly those heights, so the lanes run on unbroken into the next panel. c.sw: one screen's width.
+  const { w, h, bl, br, tall, dy = 0, plates = [{ top: 30, h: 100 }, { top: 142, h: 100 }], sw = w, room = 0 } = c;
   const x0 = tall ? -bl : 0, x1 = w + br;
-  const tiers = 3, sTop = 6, sH = clamp(h * 0.42, 84, 180), tH = sH / tiers;
-  const tY = sTop + sH + 28, tHt = clamp(h - tY - 4, 66, tall ? 150 : 190), lanes = 3, pitch = tHt / lanes;
-  // the stand: back tier first, so each front tier hides the legs of the fans behind it
-  const fs = tH * 0.7 / RH, fw = RW * fs, gapF = Math.max(4, fw * 0.3);
-  const sx0 = Math.max(0, x0 + 4), sx1 = Math.min(w, x1) - 4;
-  for (let t = 0; t < tiers; t++) {
-    const y = sTop + t * tH, inset = (tiers - 1 - t) * tH * 0.35;
-    const n = Math.floor((sx1 - sx0 - inset * 2 - 8) / (fw + gapF));
-    const off = sx0 + inset + (sx1 - sx0 - inset * 2 - n * (fw + gapF) + gapF) / 2;
-    for (let k = 0; k < n; k++) {
-      const fg = svgEl('g', { class: 'fan' }, svg);
-      fg.style.animationDelay = `${((k * 7 + t * 3) % 11) * -0.17}s`;
-      runner(fg, { x: off + k * (fw + gapF), y: y + tH * 0.12 - (k % 2) * 2, s: fs, fill: FANS[(k + t * 2) % FANS.length] });
+  const P = plates.map((p) => ({ top: dy + p.top, h: p.h }));
+  // the stand, sitting above the first lane (back tier first, so each front tier hides the legs behind it)
+  const tiers = 3, sBot = P[0].top - 30, sH = Math.min(clamp(h * 0.42, 84, 180), sBot + room - 4);
+  if (!tall && sH > 54) {   // phones have no room above the lanes: the stand is left out there
+    const tH = sH / tiers, sTop = sBot - sH;
+    const fs = tH * 0.7 / RH, fw = RW * fs, gapF = Math.max(4, fw * 0.3);
+    const sx0 = Math.max(0, x0 + 4), sx1 = Math.min(w, x1) - 4;
+    for (let t = 0; t < tiers; t++) {
+      const y = sTop + t * tH, inset = (tiers - 1 - t) * tH * 0.35;
+      const n = Math.floor((sx1 - sx0 - inset * 2 - 8) / (fw + gapF));
+      const off = sx0 + inset + (sx1 - sx0 - inset * 2 - n * (fw + gapF) + gapF) / 2;
+      for (let k = 0; k < n; k++) {
+        const fg = svgEl('g', { class: 'fan' }, svg);
+        fg.style.animationDelay = `${((k * 7 + t * 3) % 11) * -0.17}s`;
+        runner(fg, { x: off + k * (fw + gapF), y: y + tH * 0.12 - (k % 2) * 2, s: fs, fill: FANS[(k + t * 2) % FANS.length] });
+      }
+      svgEl('rect', { class: 'stand-tier', x: sx0 + inset - 4, y: y + tH * 0.62, width: sx1 - sx0 - inset * 2 + 8, height: tH * 0.38 + (t === tiers - 1 ? 6 : 0), rx: 3 }, svg);
     }
-    svgEl('rect', { class: 'stand-tier', x: sx0 + inset - 4, y: y + tH * 0.62, width: sx1 - sx0 - inset * 2 + 8, height: tH * 0.38 + (t === tiers - 1 ? 6 : 0), rx: 3 }, svg);
   }
-  // the track, full bleed to the right so it carries on into the next screen
-  plate(svg, x0, tY, x1 - x0, tHt);
-  seps(svg, x0, x1, tY, lanes, pitch);
-  // chequered start line
-  const sX = Math.max(w * (tall ? 0.34 : 0.3), 70), q = Math.max(5, Math.min(8, pitch / 5));
-  for (let r = 0; r * q < tHt - 0.5; r++) for (let cc = 0; cc < 2; cc++) svgEl('rect', { x: sX + cc * q, y: tY + r * q, width: q, height: Math.min(q, tHt - r * q), fill: (r + cc) % 2 ? 'var(--page)' : 'var(--ink)' }, svg);
-  text(svg, sX - 6, tY - 8, L.start, { anchor: 'end', size: tall ? 13 : 14, cls: 'lab strong' });
-  // the flag, planted just past the line
-  const fx = sX + q * 2 + 16, fTop = tY - 46;
-  svgEl('line', { x1: fx, y1: fTop, x2: fx, y2: tY + 6, stroke: 'var(--ink)', 'stroke-width': 2, 'stroke-linecap': 'round' }, svg);
+  // the two lanes, full bleed to the right, at the heights of the Gate 1 heats
+  P.forEach((p) => plate(svg, x0, p.top, x1 - x0 + 14, p.h));   // runs 14px under the next panel's lane, where a patch hides the join
+  // chequered start line across both lanes
+  const sX = Math.max(w * (tall ? 0.34 : 0.3), 70), q = 6;
+  P.forEach((p) => { for (let r = 0; r * q < p.h - 0.5; r++) for (let cc = 0; cc < 2; cc++) svgEl('rect', { x: sX + cc * q, y: p.top + r * q, width: q, height: Math.min(q, p.h - r * q), fill: (r + cc) % 2 ? 'var(--page)' : 'var(--ink)' }, svg); });
+  // phones: the label and flag sit inside the first lane, clear of the copy above
+  text(svg, sX - 6, tall ? P[0].top + 16 : P[0].top - 8, L.start, { anchor: 'end', size: tall ? 12 : 14, cls: 'lab strong' });
+  const fx = sX + q * 2 + 16, fTop = tall ? P[0].top + 8 : P[0].top - 46;
+  svgEl('line', { x1: fx, y1: fTop, x2: fx, y2: tall ? fTop + 40 : P[0].top + 6, stroke: 'var(--ink)', 'stroke-width': 2, 'stroke-linecap': 'round' }, svg);
   const flag = svgEl('g', { class: 'start-flag' }, svg);
   for (let r = 0; r < 3; r++) for (let cc = 0; cc < 4; cc++) svgEl('rect', { x: fx + cc * 6, y: fTop + r * 5, width: 6, height: 5, fill: (r + cc) % 2 ? 'var(--page)' : 'var(--ink)' }, flag);
   svgEl('rect', { x: fx, y: fTop, width: 24, height: 15, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.2 }, flag);
-  // runners on their marks
-  const rs = Math.min(pitch * 0.72 / RH, 1.1), rw = RW * rs, rh = RH * rs;
-  for (let i = 0; i < lanes; i++) runner(svg, { x: sX - 6 - rw - (i % 2) * 4, y: tY + i * pitch + (pitch - rh) / 2, s: rs, cls: 'fast' });
-  return { setN() {} };
+  // three runners on their marks, two in the first lane and one in the second; they run along with the side-scroll
+  const pack = svgEl('g', { class: 'lead-pack' }, svg);
+  const rs = Math.min((P[0].h - 16) / 2 * 0.8 / RH, 1.1), rw = RW * rs, rh = RH * rs;
+  [[0, 0.3], [0, 0.72], [1, 0.5]].forEach(([li, f], i) => runner(pack, { x: sX - 6 - rw - (i % 2) * 6, y: P[li].top + P[li].h * f - rh / 2, s: rs, cls: 'fast' }));
+  return {
+    setN() {},
+    // pan 0..1 across to Gate 1: the pack keeps pace with the screen, then hands over to the Gate 1 runners
+    pan(t) {
+      const f = clamp(t, 0, 1);
+      pack.style.transform = `translateX(${(f * sw).toFixed(1)}px)`;
+      pack.style.opacity = String(1 - clamp((f - 0.8) / 0.2, 0, 1));
+      pack.classList.toggle('running', f > 0.01 && f < 0.99);
+    },
+  };
 }
 
 // =====================================================================================
@@ -147,6 +161,7 @@ function buildGate1(svg, c) {
   const all = [];
   heats.forEach((H, hi) => {
     plate(svg, -bl, H.top, w + bl + br, H.h);
+    svgEl('rect', { class: 'lane-join', x: -bl - 2, y: H.top + 1, width: 18, height: H.h - 2 }, svg);   // hides the join with the start panel's lane
     const lt = H.top + (tall ? HEAD : 0);
     vline(svg, startX, lt, H.top + H.h); vline(svg, kX, lt, H.top + H.h);
     const [a, b] = splitHeat(H.label);
@@ -175,6 +190,7 @@ function buildGate1(svg, c) {
   // the 'Your guess' ghost row was dropped (it read as noise and its label crossed the lines on phones)
   const drawGhosts = () => {};
   return {
+    plates: heats.map((H) => ({ top: H.top, h: H.h })),
     drawGhosts,
     // one heat at a time
     playHeat(hi, instant) {
@@ -401,7 +417,8 @@ export function mount(app) {
     const topPx = Math.min(low + 18, pin.clientHeight - nav.offsetHeight - 16);
     const dl = nav.querySelector('.dl'); nav.style.setProperty('--dl-w', (dl && dl.offsetWidth ? dl.offsetLeft + dl.offsetWidth + 4 : 0) + 'px');
     nav.style.setProperty('--dots-top', topPx + 'px'); nav.style.setProperty('--dots-bottom', 'auto');
-    g1 = buildGuess(svgs[0], svgs[0]._ctx); g2 = buildGate1(svgs[1], svgs[1]._ctx); g3 = buildGate2(svgs[2], svgs[2]._ctx);
+    g2 = buildGate1(svgs[1], svgs[1]._ctx);
+    g1 = buildGuess(svgs[0], { ...svgs[0]._ctx, dy: svgs[1].getBoundingClientRect().top - svgs[0].getBoundingClientRect().top, plates: g2.plates, sw: screens[0].offsetWidth, room: svgs[0].getBoundingClientRect().top - screens[0].getBoundingClientRect().top - 12 }); g3 = buildGate2(svgs[2], svgs[2]._ctx);
     g1.setN(SHOW[slider.value]); g2.drawGhosts(state.paceGuess);
     if (still || played.h0) g2.playHeat(0, true);
     if (still || played.h1) g2.playHeat(1, true);
@@ -460,6 +477,7 @@ export function mount(app) {
     const o = clamp(scrollY - secTop(), 0, TOTAL);
     const pan = panAt(o);
     world.style.transform = `translate3d(${(-pan * 100 / 3).toFixed(4)}%,0,0)`;
+    if (g1 && g1.pan) g1.pan(pan);
     dotFill.style.width = `calc((100% - var(--dl-w, 0px)) * ${(pan / 2).toFixed(4)})`;
     const idx = Math.round(pan);
     if (idx !== cur) cur = idx;
