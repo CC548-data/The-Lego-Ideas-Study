@@ -111,3 +111,8 @@
 @media (max-width:899px){.pace-dots .dl{display:none}}
 .pace-dots button span{white-space:nowrap}
 .pace-dots .dl{border-right:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);padding-right:12px;margin-right:2px}
+/* the guess slider and its runner line-up are gone: the first screen is just the hunch title and lead */
+.sec-pace .pace-screen[data-i="0"] .guess,.sec-pace .pace-screen[data-i="0"] .ps-slot{display:none!important}
+.sec-pace .pace-screen[data-i="0"] .ps-in.grid{flex-direction:column;align-items:flex-start;justify-content:center}
+.sec-pace .pace-screen[data-i="0"] .ps-in.grid .ps-copy{flex:none;max-width:min(760px,100%)}
+@media (max-width:899px){.sec-pace .pace-screen[data-i="0"] .ps-in.grid{justify-content:center;padding-bottom:120px}.sec-pace .pace-screen[data-i="0"] .ps-lead{display:block!important}}
