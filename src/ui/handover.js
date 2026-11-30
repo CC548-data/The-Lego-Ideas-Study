@@ -6,7 +6,7 @@ import './handover.css';
 export function handover() {
   const stage = document.getElementById('stage'), mach = document.getElementById('machine');
   if (!stage || !mach || document.getElementById('handover')) return;
-  const LINE = 'Thanks for getting to the end of the project. We tinkered with the machine so you can use it to test your idea as a token of our appreciation.';
+  const LINE = 'Thanks for getting to the end of the project. We tinkered with the machine so you can use it to test your ideas too.';
   // On The End screen itself: once "The End." is up, the pair roll the machine onto the stage in front of the
   // closed curtains. (Without the stage rig, it falls back to a scene of its own after the stage.)
   const rig = stage.querySelector('.rig');
