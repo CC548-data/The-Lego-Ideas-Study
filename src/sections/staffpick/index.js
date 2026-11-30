@@ -532,11 +532,21 @@ export function mount(app) {
     const pin = innerHeight * (M ? 0.3 : 0.36);
     return (pin - r.top) / Math.max(1, r.height - ph - (M ? innerHeight * 0.1 : 0));
   };
+  // the perks play one at a time: scrolling fast queues the next one until the current circle has been drawn
+  let perkWant = -1, perkTimer = 0, perkAt = 0;
+  const PERK_DWELL = 2200;
+  function nextPerk() {
+    clearTimeout(perkTimer);
+    if (perkWant < perkIdx) { perkIdx = perkWant; perkAt = performance.now(); setScrap(perkIdx, true); return; }   // going back: at once
+    if (perkWant === perkIdx) return;
+    const wait = perkIdx < 0 ? 0 : Math.max(0, perkAt + PERK_DWELL - performance.now());
+    perkTimer = setTimeout(() => { perkIdx++; perkAt = performance.now(); setScrap(perkIdx, true); nextPerk(); }, wait);
+  }
   function onScroll() {
     if (step === 1) {
       const pr = progress(stepEls[1]);
       const ni = pr < -0.02 ? -1 : Math.min(2, Math.floor(Math.max(0, pr) * 3));
-      if (ni !== perkIdx) { perkIdx = ni; setScrap(ni, true); }
+      if (ni !== perkWant) { perkWant = ni; nextPerk(); }
     } else if (step === 3) {
       const ns = progress(stepEls[3]) > 0.5 ? 1 : 0;
       if (ns !== sub) { sub = ns; apply(true); }
@@ -548,7 +558,7 @@ export function mount(app) {
   build();
   start((i) => {
     step = i; sub = 0;
-    if (i === 0) { perkIdx = -1; setScrap(-1, true); }
+    if (i === 0) { clearTimeout(perkTimer); perkWant = -1; perkIdx = -1; setScrap(-1, true); }
     if (i === 3) sub = progress(stepEls[3]) > 0.5 ? 1 : 0;
     apply(true);
     if (i === 1) onScroll();
