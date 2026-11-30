@@ -125,3 +125,5 @@
 @keyframes runbob{from{translate:0 0}to{translate:0 -3px}}
 @media (prefers-reduced-motion:reduce){.pace-svg .lead-pack.running .rn>g{animation:none}}
 .pace-svg .lane-join{fill:var(--lane);stroke:none}
+/* the supporter-milestone legend is gone: it sat over the copy and the race already marks its milestones */
+.sec-pace .pace-dots{display:none!important}
