@@ -162,7 +162,8 @@ export function mount(app) {
   let gate1Done = false, coinDone = false;
   function apply(i) {
     active = i;
-    box.classList.toggle('coin-on', i >= 3);   // the coin flip only appears with 'Even a coin flip would get about 50'
+    box.classList.toggle('coin-on', i >= 3);
+    box.classList.toggle('g2-on', i >= 2);   // phones show one gate at a time: Gate 1 until the Gate 2 step, back again on the way up
     if (reduced()) {
       P1.paint(i >= 1 ? g1 : 0);
       FL.forEach((_, k) => { if (i >= 2) revealTag(k); });

@@ -61,9 +61,9 @@
    tidy 2 x 2 grid, and each text card pinned under the chart so it never scrolls across it */
 @media (max-width:899px){
 .sec-predict .pd-panels{grid-template-columns:1fr}
-.sec-predict .pd:has(.tag.on) .pd-panel[data-g="1"]{display:none}
-.sec-predict .pd:not(:has(.tag.on)) .pd-panel[data-g="2"]{display:none}
-.sec-predict .pd:not(:has(.tag.on)) .pd-tags{display:none}
+.sec-predict .g2-on .pd-panel[data-g="1"]{display:none}
+.sec-predict .pd:not(.g2-on) .pd-panel[data-g="2"]{display:none}
+.sec-predict .pd:not(.g2-on) .pd-tags{display:none}
 .sec-predict .pd-panel{align-items:center}
 .sec-predict .pd-panel figcaption{min-height:0;width:100%;align-items:center}
 .sec-predict .pd-panel figcaption .viz-title{font-size:13px}
