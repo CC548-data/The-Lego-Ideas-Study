@@ -243,3 +243,6 @@
 .lt-panel legend{float:left;margin:0}
 /* no results screens on the cabinet anywhere: the printed ticket beside it gives the same results */
 .sec-machine .lt-screens{display:none}
+/* lever labels: same width, text centred */
+.lv-o{display:block}
+.lv-t{justify-content:center;text-align:center;width:100%;box-sizing:border-box}
