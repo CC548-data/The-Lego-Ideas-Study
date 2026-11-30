@@ -241,3 +241,5 @@
 
 /* fieldset legends sit inside their control box like the other labels, not on its top edge */
 .lt-panel legend{float:left;margin:0}
+/* no results screens on the cabinet anywhere: the printed ticket beside it gives the same results */
+.sec-machine .lt-screens{display:none}
