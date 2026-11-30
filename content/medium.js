@@ -181,7 +181,7 @@ export const predict = {
     N("Here's a test. Take two ideas, one that made it and one that didn't, and see if the data can tell you which is which."),
     N('At the crowd gate, it gets it right 92 times out of 100. Our momentum test alone does almost all of the work.'),
     N('At LEGO Review we threw everything at it: type, subject, year, tags, speed, Staff Picks, comments. The best we managed was 64 in 100. The worst was 38, which is statistically worse than guessing.'),
-    N('Even a coin flip would get about 50.'),
+    N('I mean, even a coin flip would get you about 50 for odds.'),
   ],
   small: N('Based on 436 ideas LEGO decided on, only 23 of them approved, so hold the Gate 2 range loosely.'),
   factors: [['Type, subject, year', 38], ['+ tags and speed', 43], ['+ Staff Pick', 56], ['+ comments', 64]],
