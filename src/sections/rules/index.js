@@ -106,7 +106,7 @@ export function mount(app) {
     if (input.value === '' || !isFinite(n) || n < 0) { status.textContent = ''; input.focus(); input.setAttribute('aria-invalid', 'true'); return; }
     input.removeAttribute('aria-invalid');
     state.set('guessSkipped', false); state.set('guess', n);
-    guess.dataset.state = 'locked'; done('Locked in: ' + n.toLocaleString('en-AU'), true);
+    guess.dataset.state = 'locked'; done('Guess recorded', true);
   });
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter') sec.querySelector('.rl-lock').click(); });
 

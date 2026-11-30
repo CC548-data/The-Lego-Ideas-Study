@@ -98,8 +98,24 @@ export function mount(app) {
     return { x, y: bob(x) };
   };
   let prog = 0;
+  // phones: the scene is drawn about 1.9x wider than the screen (so the walkers and labels are readable)
+  // and pans across as you scroll: the queue at Gate 1, the stretch between the gates, then past Gate 2
+  const ZOOM = 1.9;
+  // the camera follows the middle of the walking group, so nobody gets cut off at the screen edge
+  const pan = (p) => {
+    if (innerWidth >= 900) { svg.style.width = ''; svg.style.maxWidth = ''; svg.style.transform = ''; return; }
+    const w = stage.clientWidth, k = w * ZOOM / 1045;
+    svg.style.width = (w * ZOOM) + 'px'; svg.style.maxWidth = 'none';
+    const xs = walkers.map((_, j) => pose(j, p).x).sort((a, b) => a - b);
+    const mid = xs[Math.floor(xs.length / 2)] + 14;                   // centre on the middle of the group (+14: half a walker)
+    let tx = w / 2 - (mid + 100) * k;
+    tx = Math.min(tx, w - 10 - (xs[xs.length - 1] + 28 + 100) * k);   // but always keep the leader on screen
+    tx = Math.max(w - w * ZOOM, Math.min(0, tx));
+    svg.style.transform = `translateX(${tx.toFixed(1)}px)`;
+  };
   function draw() {
     const p = prog;
+    pan(p);
     walkers.forEach((w, k) => { const o = pose(k, p); w.g.setAttribute('transform', `translate(${o.x.toFixed(1)} ${(GY + 4 + o.y).toFixed(1)})`); });
     // each turnstile turns a third of a turn for every person it lets through
     const turn = (ts) => ts.reduce((d, t0) => d + 120 * sm((p - t0) / 0.04), 0);
