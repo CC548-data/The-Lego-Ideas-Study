@@ -29,5 +29,5 @@ export const methods = {
     ['LEGO Ideas blog: "Welcome to LEGO Ideas!" (CUUSOO in 2008, relaunched as LEGO Ideas in 2014)', 'https://ideas.lego.com/blogs/a4ae09b6-0d4c-4307-9da8-3ee9f3d368d6/post/bcaec371-d9ae-4a7e-a68d-0b0a6944d9ad'],
     ['LEGO History: LEGO Ideas (from CUUSOO to LEGO Ideas)', 'https://www.lego.com/history/articles/j-lego-ideas'],
   ],
-  disclaimer: { src: 'placeholder', text: 'An independent fan data project, not affiliated with or endorsed by the LEGO Group.' },
+  disclaimer: { src: 'placeholder', text: 'An independent fan data project by Christina Chen, not affiliated with or endorsed by the LEGO Group.' },
 };
