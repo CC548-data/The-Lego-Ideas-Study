@@ -26,7 +26,7 @@ for (const id of ORDER) {
 
 // Chapter dividers: a small studded plate between chapters, so each change of topic reads as a clean break.
 // Placed before these sections (sections that continue the one above, like fanshop after fame, get none).
-const DIVIDE_BEFORE = ['rules', 'funnel', 'guide', 'pace', 'fame', 'subject', 'staffpick', 'scorecard', 'predict', 'stage', 'methods'];   // none before the machine: the hand-over scene after The End leads straight into it
+const DIVIDE_BEFORE = ['rules', 'funnel', 'guide', 'pace', 'fame', 'subject', 'staffpick', 'scorecard', 'predict', 'methods'];   // none before the stage (it follows the predict section straight on) or the machine (the hand-over leads into it)
 const PLATE = ['var(--blue)', 'var(--red)', 'var(--green)', 'var(--orange)'];   // no yellow: it clashes with the yellow highlighter on the copy
 DIVIDE_BEFORE.forEach((id, i) => {
   const sec = document.getElementById(id);
