@@ -176,6 +176,7 @@ export function mount(app) {
       tallyEl.textContent = i >= 3 ? flips.filter(Boolean).length : 0;
       return;
     }
+    if (i < 1 && gate1Done) { gate1Done = false; P1.paint(0); }   // back above it: Gate 1 sweeps again next time
     if (i >= 1 && !gate1Done) { gate1Done = true; P1.sweep(g1, 2300); }
     if (i >= 2) startSeq();
     if (i >= 3 && !coinDone) { coinDone = true; if (seqDone) coinGo(); else wantCoin = true; }

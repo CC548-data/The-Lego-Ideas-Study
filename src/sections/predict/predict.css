@@ -95,3 +95,10 @@
 .sec-predict .pd-coin .viz-title{flex-basis:auto;order:0;font-size:12px;line-height:1.2;max-width:8em}
 .sec-predict .pd-coin .comp svg{height:36px}
 }
+/* phones: the gate cards are square like on desktop; less scroll after the intro card */
+@media (max-width:899px){
+.sec-predict .pd-panel{width:min(88vw,34svh);aspect-ratio:1;justify-self:center;box-sizing:border-box}
+.sec-predict .pd-panel .host{flex:1;min-height:0;align-items:center}
+.sec-predict .pd-grid,.sec-predict .coin-on .pd-grid{height:100%;width:auto;max-width:100%}
+.sec-predict .step:first-child{min-height:55svh}
+}
