@@ -100,3 +100,5 @@
 .sec-staffpick .viz-legend{text-align:center}
 /* phones: in the timing view the chart ends well above its box, so the key moves up to sit just under the axis caption */
 @media (max-width:899px){.sec-staffpick .stage:has(.sp-vis svg > g.view:first-of-type:not(.off)) .viz-legend{margin-top:-70px}}
+/* phones: the opening title card sits under the made-up project page, not across it */
+@media (max-width:899px){.sec-staffpick .step:first-child{justify-content:flex-end;padding-bottom:84px}}
