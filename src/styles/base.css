@@ -196,15 +196,3 @@ html,body{overflow-x:clip}   /* characters walk in from off-screen without makin
 /* a small inline source link after a claim */
 .src-ref{display:inline-block;margin-left:.4em;padding:0 .45em;font:600 .68em/1.6 var(--body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;text-decoration:none;vertical-align:.18em}
 .src-ref:hover,.src-ref:focus-visible{color:var(--ink);border-color:var(--ink)}
-
-/* phones: text first. Each card shows in a band at the top of the screen and the visual sits under it, so the two never
-   overlap (cards slide up from under the visual). Predict and Gates keep their own phone layouts. */
-@media (max-width:899px){
-  body .scrolly:not(.sec-predict):not(.sec-gates){--txt:clamp(250px,36svh,330px);--rev:1}
-  body .scrolly:not(.sec-predict):not(.sec-gates) .stage{padding:calc(var(--txt) + 6px) 0 12px;justify-content:center;z-index:3;pointer-events:none}
-  body .scrolly:not(.sec-predict):not(.sec-gates) .stage>*{pointer-events:auto}
-  body .scrolly:not(.sec-predict):not(.sec-gates) .stage::before{content:'';position:absolute;left:-16px;right:-16px;top:var(--txt);bottom:0;background:var(--page);border-top:1.5px dashed color-mix(in srgb,var(--ink) 18%,transparent);z-index:-1;pointer-events:none}
-  body .scrolly:not(.sec-predict):not(.sec-gates) .steps{z-index:2}
-  body .scrolly:not(.sec-predict):not(.sec-gates) .step,body .scrolly:not(.sec-predict):not(.sec-gates) .step:first-child{justify-content:flex-start;padding-top:12px;padding-bottom:0}
-  body .scrolly:not(.sec-predict):not(.sec-gates) .step>.card{max-height:calc(var(--txt) - 20px);overflow:auto}
-}
