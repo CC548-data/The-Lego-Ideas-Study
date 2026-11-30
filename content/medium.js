@@ -81,7 +81,7 @@ export const gates = {
   kicker: T('How this works'),
   body: T("Every hypothesis we come across gets tested at both gates. Gate 1 is the crowd - the 10k fans you have to rally with your creation. Gate 2 is Lego Review - getting the green light from Lego's own team that turns your idea to a product."),
   g1: 'Gate 1 · The Crowd', g2: 'Gate 2 · Lego Review',
-  cards: ['Pace', 'Famous name', 'Subject', 'Staff Pick'],
+  cards: ['Pace', '3rd Party IP', 'Subject', 'Staff Pick'],
 };
 
 // Rows 18-20 · Hunch 1 · Pace (horizontal race)
