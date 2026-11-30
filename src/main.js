@@ -40,9 +40,4 @@ DIVIDE_BEFORE.forEach((id, i) => {
 
 journey();
 
-// Draft markers on/off (outlines placeholder copy).
-const btn = document.createElement('button');
-btn.id = 'draft-toggle'; btn.type = 'button';
-const sync = () => { btn.textContent = 'Draft markers: ' + document.body.dataset.draft; };
-btn.onclick = () => { document.body.dataset.draft = document.body.dataset.draft === 'on' ? 'off' : 'on'; sync(); };
-sync(); document.body.appendChild(btn);
+// Draft markers removed for the shared version (body data-draft="off").
