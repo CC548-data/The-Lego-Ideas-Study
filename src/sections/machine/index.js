@@ -378,6 +378,11 @@ export function mount(app) {
 
   // ---------- Run / Randomise ----------
   $('.run').addEventListener('click', run);
+  // phones have no results screens on the cabinet, so after Run the page scrolls down to the ticket as it prints
+  $('.run').addEventListener('click', () => {
+    if (innerWidth >= 900) return;
+    setTimeout(() => sec.querySelector('.tk-hold').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'center' }), 250);
+  });
   $('.rnd').addEventListener('click', () => {
     S.type = TYPES[Math.floor(Math.random() * 2)].key; syncLever();
     S.subject = Math.floor(Math.random() * groups.length); syncDrum();

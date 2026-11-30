@@ -214,3 +214,27 @@
 .lt-how li b{color:var(--ink)}
 .lt-how li::before{content:counter(how);position:absolute;left:12px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--yellow);border:1.5px solid var(--ink);display:grid;place-items:center;font:700 14px/1 var(--body);color:var(--ink)}
 @media (max-width:899px){.lt-how{grid-template-columns:1fr;gap:8px}.lt-how li{font-size:14px;padding:10px 12px 10px 46px}.lt-how li::before{top:9px}}
+
+/* phones: no results screens on the cabinet (the printed ticket shows the same results, and the page scrolls to it after
+   Run); controls packed tighter: Famous name / Original is a two-way toggle like Staff Pick, subject and dial side by side */
+@media (max-width:899px){
+.lt-screens{display:none}
+.lt-cab{padding:22px 10px 10px}
+.lt-panel{grid-template-columns:1fr 1fr;gap:12px 10px;padding:10px}
+.lt-panel .lever,.lt-panel .staff,.lt-panel .acts{grid-column:1/-1}
+.lt-panel .drum{grid-column:1}
+.lt-panel .dial{grid-column:2}
+.lv-svg{display:none}
+.lv-wrap{display:block}
+.lv-opts{height:auto;padding:0;display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:300px;margin:0 auto;border:2px solid var(--ink);border-radius:999px;background:var(--page);box-shadow:2px 2px 0 var(--ink);overflow:hidden}
+.lv-t{border:0;box-shadow:none;border-radius:999px;justify-content:center;text-align:center;min-height:40px;margin:3px;font-size:13px;color:var(--ink-2);background:transparent}
+.lv-o.on .lv-t{background:var(--yellow);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.lt-sw{max-width:300px}
+.lt-sw-o span{min-height:40px;font-size:13px}
+.dr-win{max-width:none}
+.dr-btns{display:none}
+.dl-wrap{max-width:150px;margin:0 auto}
+.dl-out{font-size:13px}
+.lt-panel .lab,.lt-panel legend{font-size:11px}
+.run,.rnd{min-height:52px}
+}
