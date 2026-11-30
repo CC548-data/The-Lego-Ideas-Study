@@ -168,3 +168,6 @@ body.on-stage #journey,body.on-curtains #journey{opacity:0!important;pointer-eve
 .sec-stage .rig.lit .marquee::before{opacity:1;animation:mq-shine 3.4s ease-in-out 1.4s infinite}
 @keyframes mq-shine{0%{background-position:130% 0}55%,100%{background-position:-30% 0}}
 @media (prefers-reduced-motion:reduce){.sec-stage .rig.lit .marquee::after,.sec-stage .rig.lit .marquee::before{animation:none}}
+
+/* bulb ring clearance: text sits clear of the bulbs on every side (bulbs take ~15px from each edge) */
+.sec-stage .marquee{padding:24px clamp(32px,5vw,62px) 22px}

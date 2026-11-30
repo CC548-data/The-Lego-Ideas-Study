@@ -91,3 +91,6 @@ body.on-start #journey{opacity:0!important;pointer-events:none}
 .sec-guide .th-sign .marquee::before{content:'';position:absolute;inset:0;border-radius:3px;pointer-events:none;opacity:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.32) 50%,transparent 60%) no-repeat;background-size:260% 100%}
 .sec-guide .trailhead.in .th-sign .marquee::before{opacity:1;animation:mq-shine 3.4s ease-in-out 2.4s infinite}
 @media (prefers-reduced-motion:reduce){.sec-guide .trailhead.in .th-sign .marquee::after,.sec-guide .trailhead.in .th-sign .marquee::before{animation:none}}
+
+/* bulb ring clearance, matching the stage marquee */
+.sec-guide .th-sign .marquee{padding:19px clamp(24px,3vw,38px) 17px}
