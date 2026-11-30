@@ -107,3 +107,7 @@
 .sec-predict .pd-coinline{display:flow-root}
 .sec-predict .pd-coinline .coin{float:left;width:54px;height:54px;margin:2px 16px 4px 0}
 @media (max-width:899px){.sec-predict .pd-coinline .coin{width:40px;height:40px;margin-right:12px}}
+/* the coin keeps spinning on its edge beside the line */
+.sec-predict .pd-coinline .coin i{animation:pdspin 1.4s linear infinite}
+@keyframes pdspin{to{transform:rotateY(360deg)}}
+@media (prefers-reduced-motion:reduce){.sec-predict .pd-coinline .coin i{animation:none}}
