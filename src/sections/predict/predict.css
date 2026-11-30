@@ -87,3 +87,11 @@
 .sec-predict .pd:not(.g1-on){opacity:0;pointer-events:none}
 .sec-predict .pd-read{display:none}
 }
+/* phones: when the coin joins, the grid shrinks and the coin box packs into one row, so chart + pills + coin + note stay above the card */
+@media (max-width:899px){
+.sec-predict .pd-grid{transition:height .4s}
+.sec-predict .coin-on .pd-grid{height:15svh}
+.sec-predict .pd-coin{flex-wrap:nowrap;padding:4px 10px;gap:10px}
+.sec-predict .pd-coin .viz-title{flex-basis:auto;order:0;font-size:12px;line-height:1.2;max-width:8em}
+.sec-predict .pd-coin .comp svg{height:36px}
+}
