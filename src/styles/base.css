@@ -208,3 +208,7 @@ html,body{overflow-x:clip}   /* characters walk in from off-screen without makin
   body .scrolly:not(.sec-predict):not(.sec-gates) .step,body .scrolly:not(.sec-predict):not(.sec-gates) .step:first-child{justify-content:flex-start;padding-top:12px;padding-bottom:0}
   body .scrolly:not(.sec-predict):not(.sec-gates) .step>.card{max-height:calc(var(--txt) - 20px);overflow:auto}
 }
+@media (max-width:899px){
+  body .scrolly.sec-staffpick .step.perks>.card,body .scrolly.sec-staffpick .step.tall>.card{position:sticky;top:12px;bottom:auto;margin-top:0}
+  body .scrolly.sec-staffpick .step.perks>.card>p,body .scrolly.sec-staffpick .step.tall>.card>p{position:static}
+}
