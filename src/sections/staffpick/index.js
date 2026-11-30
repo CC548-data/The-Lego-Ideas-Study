@@ -199,7 +199,7 @@ function markerPath(cx, cy, rx, ry, seed, boxy = 0) {
 
 // Three scenes on one made-up page: (1) the project card, (2) the Filters panel beside it, (3) the homepage strip.
 // Each perk has a marker circle and a taped hand-written note, parented to the scene it belongs to.
-const CARD_X = 195, CARD_Y = 80, SHIFT = -155;   // card sits evenly between the browser bar and the frame bottom
+const CARD_X = 195, CARD_Y = 80, SHIFT = -169;   // filter scene: card at x 26 and panel at 326, so both sit an even ~20px in from the frame
 function buildScrapbook(parent) {
   const svg = svgEl('svg', { class: 'viz scrap', viewBox: '0 0 640 470', role: 'img',
     'aria-label': 'A made-up project page for an idea called The Lighthouse Café, shown as a mock-up. Three Staff Pick perks are circled in marker one at a time: the ribbon on the project card, the Staff Picks only filter, and the Staff Picks tab and row on the homepage.' }, parent);
@@ -223,7 +223,7 @@ function buildScrapbook(parent) {
   drawCard(card, { bg: '#CFE0EE', lighthouse: true, ribbon: true, tab: true, text: true, av: 'var(--purple)' });
 
   // --- scene 2: the Filters panel ---
-  const px = 340, py = CARD_Y, pw = 280, ph = 330;   // same top and height as the card beside it, so the two line up
+  const px = 326, py = CARD_Y, pw = 280, ph = 330;   // same top and height as the card beside it, so the two line up
   rect(gFilter, px + 5, py + 5, pw, ph, INK, 6, 0);
   rect(gFilter, px, py, pw, ph, '#fff', 6, 1.5);
   svgEl('text', { class: 'sp-fh', x: px + pw / 2 - 8, y: py + 28, 'text-anchor': 'middle' }, gFilter).textContent = 'Filters';
