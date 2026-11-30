@@ -193,7 +193,7 @@ export const machine = {
   lead: N('The LEGOtron 4000 is here. Set the controls for your idea and press Run.'),
   sign: ['LEGOtron', '3000', '4000'],
   controls: { type: 'Famous name / Original', subject: 'Subject', days: 'Days to your first 100 supporters', staff: 'Staff Pick' },
-  typeLabels: ['Existing IP', 'Original idea'], staffLabels: ['Picked', 'Not picked'],
+  typeLabels: ['3rd Party IP', 'Original idea'], staffLabels: ['Picked', 'Not picked'],
   run: 'Run', random: 'Randomise', again: 'Try again',
   // how to play, shown as three steps right above the control panel (replaces the old 'Keep scrolling' cue)
   how: [N('<b>Set the controls</b> to match your idea: famous name or original, subject, how fast it found 100 supporters, Staff Pick.'),
