@@ -61,7 +61,7 @@ function ribbonIcon(parent, r = 9, cls = '') {
 const rect = (p, x, y, w, h, fill, rx = 2, sw = 1.2) => svgEl('rect', { x, y, width: w, height: h, rx, fill, stroke: INK, 'stroke-width': sw }, p);
 
 // The balance scale in its own local units: pivot at 0,0; beam half-length LB; the post runs down 170.
-const LB = 135, HANG = 56;
+const LB = 135, HANG = 85;   // the plates hang about halfway down the post (170)
 function makeScale(parent, labels) {
   const g = svgEl('g', { class: 'scale' }, parent);
   const body = svgEl('g', {}, g);
@@ -73,14 +73,14 @@ function makeScale(parent, labels) {
   const sides = [-1, 1].map((sgn) => {
     const hang = [svgEl('line', { stroke: INK, 'stroke-width': 1.3 }, g), svgEl('line', { stroke: INK, 'stroke-width': 1.3 }, g)];
     const pan = svgEl('g', { class: 'pan' }, g);
-    brickSide(pan, -54, -2, 108, 12, 'var(--plate)', 7);   // pans ~35% larger than before so they read as weighing plates
+    brickSide(pan, -62, -2, 124, 13, 'var(--plate)', 8);   // pans ~35% larger than before so they read as weighing plates
     return { sgn, hang, pan };
   });
   // left pan: the ribbon (picked). right pan: a plain grey brick (not picked).
   const ribbon = ribbonIcon(sides[0].pan, 11, 'on-pan');
-  ribbon.setAttribute('transform', 'translate(0 -25) scale(1.6)');
-  brickSide(sides[1].pan, -23, -20, 46, 18, 'var(--ink-3)', 3);
-  const lab = labels.map((txt, i) => { const tx = svgEl('text', { class: 'panlab', y: 30, 'text-anchor': 'middle', opacity: 0 }, sides[i].pan); tx.textContent = txt; return tx; });
+  ribbon.setAttribute('transform', 'translate(0 -28) scale(1.8)');
+  brickSide(sides[1].pan, -26, -22, 52, 20, 'var(--ink-3)', 3);
+  const lab = labels.map((txt, i) => { const tx = svgEl('text', { class: 'panlab', y: 33, 'text-anchor': 'middle', opacity: 0 }, sides[i].pan); tx.textContent = txt; return tx; });
   let cur = 0;
   const draw = (a) => {
     cur = a;
@@ -88,8 +88,8 @@ function makeScale(parent, labels) {
     const rad = (a * Math.PI) / 180;
     sides.forEach(({ sgn, hang, pan }) => {
       const ex = sgn * LB * Math.cos(rad), ey = sgn * LB * Math.sin(rad), py = ey + HANG;
-      hang[0].setAttribute('x1', ex); hang[0].setAttribute('y1', ey); hang[0].setAttribute('x2', ex - 49); hang[0].setAttribute('y2', py);
-      hang[1].setAttribute('x1', ex); hang[1].setAttribute('y1', ey); hang[1].setAttribute('x2', ex + 49); hang[1].setAttribute('y2', py);
+      hang[0].setAttribute('x1', ex); hang[0].setAttribute('y1', ey); hang[0].setAttribute('x2', ex - 56); hang[0].setAttribute('y2', py);
+      hang[1].setAttribute('x1', ex); hang[1].setAttribute('y1', ey); hang[1].setAttribute('x2', ex + 56); hang[1].setAttribute('y2', py);
       pan.setAttribute('transform', `translate(${ex} ${py})`);
     });
   };
