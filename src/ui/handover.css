@@ -18,10 +18,13 @@
 @keyframes ho-spin{to{transform:rotate(360deg)}}
 @keyframes ho-push{from{transform:translateY(0) rotate(0)}to{transform:translateY(-4px) rotate(3deg)}}
 /* the speech bubble, from the detective */
-.ho-say{position:absolute;top:0;left:50%;width:min(520px,88vw);margin:0;transform:translate(-50%,10px) scale(.92);opacity:0;transition:opacity .35s,transform .45s cubic-bezier(.3,1.5,.5,1);
+.ho-say{position:absolute;top:0;left:50%;width:min(540px,88vw);margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;transform:translate(-50%,10px) scale(.92);opacity:0;transition:opacity .35s,transform .45s cubic-bezier(.3,1.5,.5,1);
   background:var(--page);border:1.5px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:16px 20px;font:600 clamp(16px,1.5vw,19px)/1.45 var(--body);color:var(--ink);text-align:left}
 .ho-say::after{content:'';position:absolute;left:38%;bottom:-13px;width:20px;height:20px;background:var(--page);border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg)}
 .sec-handover.said .ho-say{opacity:1;transform:translate(-50%,0) scale(1)}
+.ho-say p{margin:0}
+.sec-handover:not(.said) .ho-say{pointer-events:none}
+.ho-say .ho-go{font-size:16px;padding:10px 18px;background:var(--yellow);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:8px;font-weight:600;cursor:pointer;color:var(--ink)}
 @media (max-width:899px){
   .sec-handover{min-height:80svh}
   .ho-stage{height:clamp(360px,62svh,460px)}
@@ -32,3 +35,12 @@
   .ho-say::after{left:30%}
 }
 @media (prefers-reduced-motion:reduce){.ho-say{transition:none}}
+/* the testing machine lives in a pop-up, opened from 'Give it a whirl' */
+html:not(.ho-open) #machine{display:none}
+html.ho-open,html.ho-open body{overflow:hidden}
+.ho-modal{position:fixed;inset:0;z-index:200;background:color-mix(in srgb,var(--ink) 55%,transparent);display:grid;place-items:center;padding:clamp(8px,3vw,32px)}
+.ho-modal[hidden]{display:none}
+.ho-panel{position:relative;width:min(1240px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;background:var(--page);border:1.5px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink);padding:clamp(14px,2.4vw,32px) 0}
+.ho-x{position:sticky;top:0;float:right;margin:-6px clamp(10px,2vw,24px) 0 0;z-index:3;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);background:var(--page);font:600 24px/1 var(--body);color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.ho-modal #machine{margin:0;padding:0 clamp(12px,2.4vw,32px)}
+.ho-modal #machine .lt-intro{display:none}

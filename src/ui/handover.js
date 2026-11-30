@@ -11,13 +11,29 @@ export function handover() {
   sec.id = 'handover'; sec.className = 'sec-handover';
   sec.setAttribute('aria-label', 'The detective and the companion roll out the LEGOtron');
   sec.innerHTML = `<div class="ho-stage">
-      <p class="ho-say" role="status"><span>${LINE}</span></p>
+      <div class="ho-say" role="status"><p>${LINE}</p><button type="button" class="btn ho-go">Give it a whirl</button></div>
       <div class="ho-train"><span class="ho-pal"></span><span class="ho-det"></span>
         <span class="ho-cart"><span class="ho-mach"></span><span class="ho-dolly"><i></i><i></i></span></span></div>
       <div class="ho-ground"></div>
     </div>`;
-  // the stage, then this scene, then the testing machine
+  // the stage, then this scene. The testing machine is kept off the page and opens in a pop-up from the button.
   stage.after(sec); sec.after(mach);
+  const modal = document.createElement('div');
+  modal.className = 'ho-modal'; modal.hidden = true;
+  modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); modal.setAttribute('aria-label', 'Test your own idea');
+  modal.innerHTML = '<div class="ho-panel"><button type="button" class="ho-x" aria-label="Close">×</button><div class="ho-body"></div></div>';
+  document.body.appendChild(modal);
+  const body = modal.querySelector('.ho-body'), go = sec.querySelector('.ho-go'), x = modal.querySelector('.ho-x');
+  const open = () => {
+    body.appendChild(mach); modal.hidden = false; document.documentElement.classList.add('ho-open');
+    modal.querySelector('.ho-panel').scrollTop = 0; x.focus();
+    dispatchEvent(new Event('resize'));   // the machine measures itself on resize
+  };
+  const close = () => { modal.hidden = true; document.documentElement.classList.remove('ho-open'); sec.after(mach); go.focus(); };
+  go.addEventListener('click', open);
+  x.addEventListener('click', close);
+  modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) close(); });
 
   const clone = (sel) => { const el = document.querySelector(sel); return el ? el.cloneNode(true) : null; };
   const fill = () => {
