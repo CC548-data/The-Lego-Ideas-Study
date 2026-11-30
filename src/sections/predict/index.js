@@ -117,6 +117,8 @@ export function mount(app) {
 
   const tags = [...box.querySelectorAll('.tag')], read = box.querySelector('.pd-read');
   const coinEl = box.querySelector('.coin'), tallyEl = box.querySelector('.tally b');
+  // the coin sits beside the last line of copy ('…even a coin flip would get you about 50…'), not in a card of its own
+  { const lastP = [...sec.querySelectorAll('.step .card')].pop()?.querySelector('p'); if (lastP) { lastP.classList.add('pd-coinline'); lastP.prepend(coinEl); } }
   const flips = coinFlips();
 
   // companion (follows the guide event; defaults to the duck)
