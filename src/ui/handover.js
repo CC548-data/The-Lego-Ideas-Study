@@ -25,7 +25,7 @@ export function handover() {
   const modal = document.createElement('div');
   modal.className = 'ho-modal'; modal.hidden = true;
   modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); modal.setAttribute('aria-label', 'Test your own idea');
-  modal.innerHTML = '<div class="ho-panel"><button type="button" class="ho-x" aria-label="Close">×</button><div class="ho-body"></div></div>';
+  modal.innerHTML = '<div class="ho-panel"><div class="ho-bar"><b>LEGOtron 4000</b><button type="button" class="ho-x" aria-label="Close">Close ×</button></div><div class="ho-body"></div></div>';
   document.body.appendChild(modal);
   const body = modal.querySelector('.ho-body'), go = sec.querySelector('.ho-go'), x = modal.querySelector('.ho-x');
   const open = () => {
