@@ -212,7 +212,7 @@ export const machine = {
 export const stage = {
   marquee: '1 in 423',
   lines: [
-    T('Look, in the end<span class="pbreak"></span>build what resonates.'),
+    T('So you should always build what resonates with you.'),
     T('Chances are if it moves the Lego lover in you, the community will rally behind you.'),
     T("There is no 'formula' for imagination."),
   ],
