@@ -111,8 +111,13 @@
 @media (max-width:899px){.pace-dots .dl{display:none}}
 .pace-dots button span{white-space:nowrap}
 .pace-dots .dl{border-right:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);padding-right:12px;margin-right:2px}
-/* the guess slider and its runner line-up are gone: the first screen is just the hunch title and lead */
-.sec-pace .pace-screen[data-i="0"] .guess,.sec-pace .pace-screen[data-i="0"] .ps-slot{display:none!important}
-.sec-pace .pace-screen[data-i="0"] .ps-in.grid{flex-direction:column;align-items:flex-start;justify-content:center}
-.sec-pace .pace-screen[data-i="0"] .ps-in.grid .ps-copy{flex:none;max-width:min(760px,100%)}
-@media (max-width:899px){.sec-pace .pace-screen[data-i="0"] .ps-in.grid{justify-content:center;padding-bottom:120px}.sec-pace .pace-screen[data-i="0"] .ps-lead{display:block!important}}
+/* the guess slider is gone: the first screen is the hunch title, the lead and the start of the race */
+.sec-pace .pace-screen[data-i="0"] .guess{display:none!important}
+.sec-pace .pace-screen[data-i="0"] .viz-title{visibility:hidden}
+@media (max-width:899px){.sec-pace .pace-screen[data-i="0"] .ps-lead{display:block!important}}
+.pace-svg .stand-tier{fill:color-mix(in srgb,var(--ink) 14%,var(--page));stroke:var(--ink);stroke-width:1.2}
+.pace-svg .fan{animation:fanbob 1.8s ease-in-out infinite}
+@keyframes fanbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.pace-svg .start-flag{transform-box:fill-box;transform-origin:0 50%;animation:flagwave 2.4s ease-in-out infinite}
+@keyframes flagwave{0%,100%{transform:skewY(0)}50%{transform:skewY(-6deg)}}
+@media (prefers-reduced-motion:reduce){.pace-svg .fan,.pace-svg .start-flag{animation:none}}
