@@ -6,7 +6,7 @@ Staff Pick) are each tested at two gates: the crowd, then LEGO Review.
 
 Used Claude for building but idea and writing is all human. :)
 
-**Live site:** https://cc548-data.github.io/lego-ideas-data-story/
+**Live site:** https://cc548-data.github.io/The-Lego-Ideas-Study/
 
 Static site: plain HTML/CSS/JS built with Vite into one self-contained `dist/index.html`.
 
