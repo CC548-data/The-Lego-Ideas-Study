@@ -98,3 +98,5 @@
 .sec-staffpick .ctitle{font:var(--display-w) 17px var(--display);fill:var(--ink)!important}
 @media (max-width:899px){.sec-staffpick .ctitle{font-size:14px}}
 .sec-staffpick .viz-legend{text-align:center}
+/* phones: in the timing view the chart ends well above its box, so the key moves up to sit just under the axis caption */
+@media (max-width:899px){.sec-staffpick .stage:has(.sp-vis svg > g.view:first-of-type:not(.off)) .viz-legend{margin-top:-70px}}
