@@ -48,3 +48,6 @@ body[data-draft="on"] .sec-methods .inner>.ph{margin-top:14px}
 /* the Methodology row: one short paragraph per part, each led by a bold label */
 .sec-methods dd .mm{display:block;line-height:1.5}
 .sec-methods dd .mm + .mm{margin-top:10px}
+/* clear space between The End and the methods, now that no divider sits between them */
+#methods{margin-top:clamp(64px,12vh,128px)}
+@media (max-width:899px){#methods{margin-top:56px}}
