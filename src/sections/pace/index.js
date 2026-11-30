@@ -41,7 +41,7 @@ const REAL = answerIdx(FS.within_1_day.reach_1k);
 const ease = (x) => x * x * (3 - 2 * x);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, f) => a + (b - a) * f;
-const bold = (s) => s.replace(/(\d[\d.,]*%)|(about the same time to reach 10,000(?: supporters)?)|(more than two weeks)/g, (m) => `<b>${m}</b>`);
+const bold = (s) => s.replace(/(\d[\d.,]*%)|(about the same time to reach 10,000)|(more than two weeks)/g, (m) => `<b>${m}</b>`);
 const T = (b, tag, cls = '') => `<${tag} class="${cls}${b.src === 'placeholder' ? ' ph' : ''}">${bold(b.text)}</${tag}>`;
 
 const RW = 28, RH = 34;   // runner size at scale 1 (incl. studs)
