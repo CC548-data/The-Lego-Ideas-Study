@@ -214,7 +214,7 @@ function buildGate2(svg, c) {
   const sr = clamp((h - (tall ? watchR * 2 + 74 : 120) - 30) / ((aRows + rRows) * RH * 1.25 + 40), 0.55, tall ? 0.62 : 1.25);
   const s = sr, rw = RW * s, rh = RH * s, rp = rh * 1.2, cp = rw + 6 * s + 3;
   const mainH = rows * rp + 10, aH = aRows * rp + 10, rH = rRows * rp + 10;
-  const aY = tall ? watchR * 2 + 70 : 34, rY = h - rH - 6;
+  const aY = tall ? watchR * 2 + 102 : 34, rY = h - rH - 6;
   const cy = (aY + aH / 2 + rY + rH / 2) / 2, mainY = cy - mainH / 2;
   const startX = Math.max(w * 0.2, 90), tenX = w * (tall ? 0.5 : 0.47);
   const X0 = w * (tall ? 0.62 : 0.6), X1 = X0 + w * 0.06, X2 = w * (tall ? 1.0 : 0.85);
@@ -258,7 +258,7 @@ function buildGate2(svg, c) {
   });
   // stopwatches
   const wr = watchR;
-  const wpos = tall ? [[w * 0.2, watchR + 12], [w * 0.55, watchR + 12]] : [[w * 0.93, aMid], [w * 0.93, rMid]];
+  const wpos = tall ? [[w * 0.18, watchR + 30], [w * 0.82, watchR + 30]] : [[w * 0.93, aMid], [w * 0.93, rMid]];
   const wk = [1, 0];            // watch 0 is Approved (top lane), watch 1 is Rejected
   const watches = wk.map((k, j) => {
     const P = packs[k];
@@ -269,8 +269,10 @@ function buildGate2(svg, c) {
     for (let q = 0; q < 12; q++) { const a = q * Math.PI / 6; svgEl('line', { x1: Math.sin(a) * (wr - 7), y1: -Math.cos(a) * (wr - 7), x2: Math.sin(a) * (wr - 11), y2: -Math.cos(a) * (wr - 11), stroke: 'var(--ink-3)', 'stroke-width': 1.4 }, g); }
     const hand = svgEl('line', { class: 'hand-l', x1: 0, y1: 0, x2: 0, y2: -(wr - 10), stroke: 'var(--ink-2)', 'stroke-width': 2, 'stroke-linecap': 'round' }, g);
     const val = text(g, 0, wr * 0.36, '0', { anchor: 'middle', size: wr * 0.9, cls: 'big' });
-    text(g, 0, wr + 22, P.lab, { anchor: 'middle', size: 14, cls: 'lab strong' });
-    text(g, 0, wr + 38, L.days, { anchor: 'middle', size: 13, cls: 'lab' });
+    // reads as a sentence: 'Approved ideas took' [watch] 'days to reach 10k supporters'
+    text(g, 0, -wr - 16, `${P.lab} ideas took`, { anchor: 'middle', size: 13, cls: 'lab strong' });
+    text(g, 0, wr + 20, 'days to reach', { anchor: 'middle', size: 13, cls: 'lab' });
+    text(g, 0, wr + 35, '10k supporters', { anchor: 'middle', size: 13, cls: 'lab' });
     return { val, hand, day: Math.round(P.day) };
   });
   // medals handed to a runner at the front and one at the back of each pack
