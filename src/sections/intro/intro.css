@@ -70,3 +70,20 @@
 @media (max-width:899px){.sec-intro .goose-pop .shrug-q{left:auto;right:-14px;top:-6px;margin-left:0}}
 /* phones: the goose and its egg sit in the gap under the 'golden goose' paragraph, so leave room for them before Spoiler */
 @media (max-width:899px){.sec-intro .ip[data-i="4"]{margin-top:calc(1.6em + 56px)}}
+
+/* the golden goose waddles in from the edge of the screen (left on phones, right on desktop, facing the way it walks),
+   stops on its spot, then lays its egg; the shrug waits until it has arrived */
+.sec-intro .goose-pop{--from:-100vw}
+.sec-intro .goose-pop.on{animation:gwalk 2.2s linear both}
+@keyframes gwalk{0%{transform:translateX(var(--from))}86%{transform:translateX(0)}93%{transform:translateY(-7px)}100%{transform:none}}
+.sec-intro .goose-pop.on>svg{transform-origin:50% 100%;animation:gwad .3s ease-in-out 6 alternate}
+@keyframes gwad{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.sec-intro .goose-pop.on .pop-egg{animation-delay:2.3s}
+.sec-intro .goose-pop.shrug .shrug-q{animation-delay:1.3s}
+.sec-intro .goose-pop.shrug .gs-wing,.sec-intro .goose-pop.shrug .gs-head{animation-delay:1s}
+@media (min-width:900px){
+.sec-intro .goose-pop{--from:32vw}
+.sec-intro .goose-pop.on>svg{animation-name:gwadL}
+@keyframes gwadL{from{transform:scaleX(-1) rotate(-6deg)}to{transform:scaleX(-1) rotate(6deg)}}
+}
+@media (prefers-reduced-motion:reduce){.sec-intro .goose-pop.on,.sec-intro .goose-pop.on>svg{animation:none;transform:none}}
