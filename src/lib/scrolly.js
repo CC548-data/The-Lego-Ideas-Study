@@ -28,7 +28,11 @@ export function scrolly(root, onStep) {
   };
   const update = () => {
     ticking = false;
-    const vh = innerHeight, line = vh * (innerWidth < 900 ? TRIGGER_PHONE : TRIGGER), lo = vh * BAND[0], hi = vh * BAND[1], fade = vh * FADE;
+    const vh = innerHeight;
+    // phones, text-first sections (--rev:1): the card sits in a band above the visual, so a step starts as its card enters that band
+    let line = vh * (innerWidth < 900 ? TRIGGER_PHONE : TRIGGER);
+    if (innerWidth < 900 && getComputedStyle(root).getPropertyValue('--rev').trim() === '1') { const st = root.querySelector('.stage'); line = st ? parseFloat(getComputedStyle(st).paddingTop) || line : line; }
+    const lo = vh * BAND[0], hi = vh * BAND[1], fade = vh * FADE;
     let active = 0;
     steps.forEach((s, i) => {
       const { top, bottom } = textBox(s);
