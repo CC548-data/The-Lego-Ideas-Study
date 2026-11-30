@@ -56,7 +56,7 @@ export function mount(app) {
 
   const top5 = [...cats].sort((a, b) => b.ideas - a.ideas).slice(0, 3).map((c) => `${c.name} ${fmt(c.ideas / TOTAL)} of ideas, ${fmt(c.sets / SETS)} of sets`).join('; ');
   const vt = document.createElement('p'); vt.className = 'viz-title'; stage.insertBefore(vt, stage.firstChild);
-  const VT = ['25 categories', `Share of all ${num(TOTAL)} ideas`, `Share of the ${SETS} sets`, `Share of the ${SETS} sets`];
+  const VT = ['25 categories', `Share of all ${num(TOTAL)} ideas`, `Share of the ${SETS} produced sets`, `Share of the ${SETS} produced sets`];
   const box = document.createElement('div'); box.className = 'sbox'; stage.insertBefore(box, vt.nextSibling);
   const svg = svgEl('svg', { class: 'viz', role: 'img',
     'aria-label': `25 categories, shown first as a grid, then as bars of each subject's share of all ${num(TOTAL)} ideas, then as its share of the ${SETS} sets. ${top5}. Full counts in the table below.` }, box);
