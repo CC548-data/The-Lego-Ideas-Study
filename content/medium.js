@@ -93,7 +93,7 @@ export const pace = {
   choices: ['Fewer than half', 'About half', 'Most'],
   lock: 'Lock in', skip: 'Skip',
   g1: [N('94.7% of ideas that found their first 100 supporters within a day reached the 1,000 supporter milestone.'), N('If it takes you more than two weeks your odds nose-dive to 0.9%.')],
-  g2: N('At the official Lego review stage however, initial speed and momentum stops mattering. Approved and rejected ideas took about the same time to reach 10,000.'),
+  g2: N('At the official Lego review stage however, initial speed and momentum stops mattering. Both approved and rejected ideas took about the same time to reach 10,000.'),
   labels: { start: '100 supporters', mid: '1,000 supporters', end: '10,000 supporters', stand: 'LEGO Review', heat1: 'Heat 1 · Day 1 starters', heat2: 'Heat 2 · After two weeks', ghost: 'Your guess', approved: 'Approved', rejected: 'Rejected', days: 'days to 10,000' },
   verdict: ['yes', 'no'],
 };
