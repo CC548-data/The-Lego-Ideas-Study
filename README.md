@@ -2,7 +2,9 @@
 
 Scrollytelling data story on what happens to ideas submitted to LEGO Ideas: of 32,979 fan submissions, which
 reach 100, 1,000 and 10,000 supporters, and which become sets. Four hunches (pace, 3rd party IP, category,
-Staff Pick) are each tested at two gates: the crowd, then LEGO Review.
+Staff Pick) are each tested at two gates: the crowd, then LEGO Review. 
+
+Used Claude for building but idea and writing is all human. :)
 
 **Live site:** https://cc548-data.github.io/lego-ideas-data-story/
 
