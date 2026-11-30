@@ -238,3 +238,6 @@
 .lt-panel .lab,.lt-panel legend{font-size:11px}
 .run,.rnd{min-height:52px}
 }
+
+/* fieldset legends sit inside their control box like the other labels, not on its top edge */
+.lt-panel legend{float:left;margin:0}
