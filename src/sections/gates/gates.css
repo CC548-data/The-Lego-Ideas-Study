@@ -60,3 +60,6 @@
 }
 /* phones: the line-up is drawn wider than the screen and pans with the scroll (see pan() in index.js) */
 @media (max-width:899px){.sec-gates .stage{overflow:hidden}.sec-gates svg.viz{flex:none;transition:transform .15s linear}}
+
+/* name tags: white text on the strong blue and green tags (black stays on yellow and orange) */
+.sec-gates svg.viz .tagbg[style*="--blue"] + .wname,.sec-gates svg.viz .tagbg[style*="--green"] + .wname{fill:#fff!important}
