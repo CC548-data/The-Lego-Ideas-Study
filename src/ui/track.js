@@ -4,9 +4,11 @@
 export function track() {
   if (window.__lisTrack) return; window.__lisTrack = true;
   const dl = (window.dataLayer = window.dataLayer || []);
+  // Clarity now loads through GTM: a queue stub keeps events sent before it arrives (Clarity's own snippet reuses it)
+  window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
   const send = (name, params = {}) => {
     dl.push({ event: 'lis_' + name, ...params });
-    try { if (window.clarity) { window.clarity('event', name); Object.entries(params).forEach(([k, v]) => v != null && window.clarity('set', k, String(v))); } } catch (e) { /* tracking never breaks the page */ }
+    try { { window.clarity('event', name); Object.entries(params).forEach(([k, v]) => v != null && window.clarity('set', k, String(v))); } } catch (e) { /* tracking never breaks the page */ }
   };
   const once = new Set();
   const sendOnce = (key, name, params) => { if (once.has(key)) return; once.add(key); send(name, params); };
