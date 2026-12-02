@@ -4,6 +4,9 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MT9BRP2C');</script>
+<!-- End Google Tag Manager -->
 <!-- Microsoft Clarity -->
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -570,6 +573,9 @@ The main story uses the first step only. The same pattern holds at every step. I
 <style>#cfollow{display:none!important}</style>
 </head>
 <body data-draft="off">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MT9BRP2C" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <div id="app"></div>
 <script>document.addEventListener('click',function(e){if(innerWidth>=900||!e.target.closest('#machine .run'))return;setTimeout(function(){var t=document.querySelector('#machine .tk-hold');if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})},250)});</script>
 <script type="module">(()=>{function I(){const i=document.getElementById("stage"),r=document.getElementById("machine");if(!i||!r||document.getElementById("handover"))return;const E="Thanks for getting to the end of the project. We tinkered with the machine so you can use it to test your ideas too.",o=i.querySelector(".rig"),t=document.createElement("div");t.id="handover",t.className="sec-handover"+(o?" on-rig":""),t.setAttribute("aria-label","The detective and the companion roll out the LEGOtron"),t.innerHTML=`<div class="ho-stage">
@@ -594,5 +600,6 @@ The main story uses the first step only. The same pattern holds at every step. I
     <g class="eod-hit" stroke="var(--ink-2)" stroke-width="2" stroke-linecap="round"><line x1="40" y1="30" x2="34" y2="22"/><line x1="60" y1="26" x2="60" y2="16"/><line x1="80" y1="30" x2="86" y2="22"/></g>
   </svg>`,r.before(e)}t();})();</script>
 <script type="module">(()=>{const s=document.getElementById("predict");if(!s)return;const c=s.querySelector(".pd-coin .coin"),p=[...s.querySelectorAll(".step .card")].pop()?.querySelector("p");if(c&&p){p.classList.add("pd-coinline");p.prepend(c)}})();</script>
+<script type="module">(()=>{function w(){if(window.__lisTrack)return;window.__lisTrack=!0;const _=window.dataLayer=window.dataLayer||[],n=(t,e={})=>{_.push({event:"lis_"+t,...e});try{window.clarity&&(window.clarity("event",t),Object.entries(e).forEach(([o,i])=>i!=null&&window.clarity("set",o,String(i))))}catch{}},h=new Set,g=(t,e,o)=>{h.has(t)||(h.add(t),n(e,o))},a=(t,e=document)=>e.querySelector(t),l=["hero","intro","rules","funnel","guide","gates","pace","fame","fanshop","subject","staffpick","scorecard","predict","stage","methods"],p=new IntersectionObserver(t=>t.forEach(e=>{if(!e.isIntersecting)return;const o=e.target.id;g("sec:"+o,"section_view",{section:o,section_index:l.indexOf(o)+1,sections_total:l.length})}),{rootMargin:"-50% 0px -50% 0px"});l.forEach(t=>{const e=document.getElementById(t);e&&p.observe(e)});const u=a("#stage .rig");u&&new MutationObserver(()=>{u.classList.contains("done")&&g("done","story_complete",{})}).observe(u,{attributes:!0,attributeFilter:["class"]}),document.addEventListener("guide",t=>{const e=t.detail&&t.detail.name;e&&n("companion_pick",{companion:e})});const c=document.getElementById("fs-q");if(c){const t=()=>{const e=c.value.trim();e&&n("fanshop_lookup",{franchise:e.slice(0,60),via:"search"})};c.form&&c.form.addEventListener("submit",t,!0),c.addEventListener("change",t)}document.addEventListener("click",t=>{const e=t.target.closest?t.target:t.target.parentElement;if(!e)return;if(e.closest(".rl-lock")){setTimeout(()=>{const s=a(".rl-guess"),r=Math.round(Number((a(".rl-in")||{}).value));s&&s.dataset.state==="locked"&&isFinite(r)&&n("funnel_guess",{guess:r,guess_bucket:r<=50?"0-50":r<=100?"51-100":r<=500?"101-500":r<=2e3?"501-2000":"2000+"})},0);return}const o=e.closest("#predict .tag");if(o)return n("predict_factor_tap",{factor:o.textContent.trim()});if(e.closest(".ho-go"))return n("legotron_open",{});if(e.closest(".ho-x"))return n("legotron_close",{});if(e.closest(".sec-machine .run")){const s=r=>{const m=document.querySelector(`input[name="${r}"]:checked`);return m?m.value:null};return n("legotron_run",{idea_type:s("lt-type"),staff_pick:s("lt-staff")})}if(e.closest(".sec-machine .rnd"))return n("legotron_randomise",{});const i=e.closest(".sec-fanshop [data-name]");if(i)return n("fanshop_lookup",{franchise:i.dataset.name,via:"shelf"});const d=e.closest(".sc-row");if(d)return n("scorecard_row_open",{row:(d.querySelector("h3, .sc-name, b")||d).textContent.trim().slice(0,60)});if(e.closest("#stage .again"))return n("replay_click",{});const f=e.closest("a[href]");if(f){const s=new URL(f.href,location.href);s.host&&s.host!==location.host&&n("outbound_click",{link_url:s.href,link_domain:s.host,link_text:f.textContent.trim().slice(0,80)})}},!0)}w();})();</script>
 </body>
 </html>
